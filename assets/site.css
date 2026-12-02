@@ -511,3 +511,6 @@ body:has(:where(#theme-light:checked)) .approach [fill="oklch(0.903 0.006 95)"]{
 .contact .fcols nav a{display:block}
 body:has(:where(#theme-light:checked)) .approach [stroke="oklch(0.77 0.006 95)"]{stroke:oklch(0.37 0.006 95)}
 body:has(:where(#theme-light:checked)) .approach [fill="oklch(0.77 0.006 95)"]{fill:oklch(0.37 0.006 95)}
+
+/* About→contact gap (2026-12-02) */
+.about{padding-bottom:64px}.traj .module{padding-bottom:8px}
