@@ -514,3 +514,10 @@ body:has(:where(#theme-light:checked)) .approach [fill="oklch(0.77 0.006 95)"]{f
 
 /* About→contact gap (2026-12-02) */
 .about{padding-bottom:64px}.traj .module{padding-bottom:8px}
+/* "Read case study" text link under each work card (2026-12-04) */
+.read-case{justify-self:start;display:inline-flex;align-items:center;gap:10px;margin-top:-8px;padding-block:8px;color:oklch(0.97 0.006 95)}
+.read-case span{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:3px;transition:background-size .35s var(--ease)}
+.read-case:hover span{background-size:0 1px;background-position:100% 100%}
+.read-case svg{transition:transform .35s var(--ease)}.read-case:hover svg{transform:translate(3px,-3px)}
+body:has(:where(#theme-light:checked)) .read-case{color:oklch(0.17 0.006 95)}
+@media(prefers-reduced-motion:reduce){.read-case span,.read-case svg{transition:none}}
