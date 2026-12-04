@@ -90,3 +90,10 @@
 body:has(:where(#theme-light:checked)) .pv-note{border-color:oklch(0.85 0.006 95);color:oklch(0.37 0.006 95)}
 .stage.prevayl .pv-aura{z-index:2;mix-blend-mode:screen}.stage.prevayl .pv-grain{z-index:3}.stage.prevayl .pv-trio,.stage.prevayl .fig{z-index:4}
 .pv-after{padding-bottom:96px}@media(max-width:600px){.pv-after{padding-bottom:64px}}
+/* Part 2 row sits inside the dark product zone: blend pine (lifecycle) into the hardware section, no warm band */
+.pv-life{overflow:clip}.pv-after{background:linear-gradient(180deg,#0D1714 0%,#0B110F 100%);padding-bottom:clamp(64px,7vw,120px)}
+.pv-after .story .scope p,.pv-after .story .d{color:oklch(0.84 0.015 160)}
+.pv-after .mono{color:oklch(0.82 0.03 160)}
+body:has(:where(#theme-light:checked)) .pv-after{background:none}
+body:has(:where(#theme-light:checked)) .pv-after .story .scope p,body:has(:where(#theme-light:checked)) .pv-after .story .d{color:oklch(0.303 0.006 95)}
+body:has(:where(#theme-light:checked)) .pv-after .mono{color:oklch(0.303 0.006 95)}
