@@ -521,3 +521,6 @@ body:has(:where(#theme-light:checked)) .approach [fill="oklch(0.77 0.006 95)"]{f
 .read-case svg{transition:transform .35s var(--ease)}.read-case:hover svg{transform:translate(3px,-3px)}
 body:has(:where(#theme-light:checked)) .read-case{color:oklch(0.17 0.006 95)}
 @media(prefers-reduced-motion:reduce){.read-case span,.read-case svg{transition:none}}
+/* 2026-12-04 fixes: sticky header needs no overflow:hidden ancestor; solid sRGB page background avoids colour bands between layers */
+body{background:#100f0c}
+.page{overflow-x:clip}
