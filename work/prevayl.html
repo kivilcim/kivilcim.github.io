@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/prevayl.css">
 </head>
 <body>
-<div class="page" style="position:relative;isolation:isolate;background:oklch(0.17 0.006 95);color:oklch(0.903 0.006 95);font:350 1rem/var(--lh) var(--sans);letter-spacing:.01em;overflow-x:clip">
+<div class="page" style="position:relative;isolation:isolate;background:#100f0c;color:oklch(0.903 0.006 95);font:350 1rem/var(--lh) var(--sans);letter-spacing:.01em;overflow-x:clip">
 <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="kk" viewBox="0 0 50 31"><path d="M0 0V31H6.92V19.12L19.35 31H28.45L12.05 14.6L19.45 8.06L19.5 14.89L27 8.29Q28.72 6.76 28.72 4V0H19.42L6.93 11.15V0ZM36.78 0L20.62 15.81Q19.48 16.93 20.61 18.06L28.7 26.15V20.02L39.46 31H50L33.38 14.64L48.37 0Z" fill="currentColor"></path></symbol></svg>
 <a class="skip" href="#prevayl">Skip to case study</a>
 <div class="wrap top-bar">
@@ -113,7 +113,7 @@
   </div>
 </section>
 
-<section class="wrap project" aria-label="The reinterpretation">
+<section class="wrap project pv-after" aria-label="The reinterpretation">
   <div class="story">
     <div class="scope"><div class="mono">Starting point</div><p>I went back to the minute before a run: a shirt processing a thousand data points a second, and an athlete with about three seconds of attention.</p></div>
     <div><div class="mono">What changed</div><p class="q">The app now follows the session instead of the feature list. It changes shape with where you are in a workout and how good the signal is.</p></div>
@@ -193,5 +193,6 @@ size();draw();window.addEventListener('resize',function(){size();draw()});
 if(!reduce){new IntersectionObserver(function(e){run=e[0].isIntersecting;if(run)loop()}).observe(cv)}
 })();
 </script>
+<script>(function(){var t=document.querySelector(".top-bar");if(!t)return;var f=function(){t.classList.toggle("is-stuck",scrollY>8)};f();addEventListener("scroll",f,{passive:true})})();</script>
 </body>
 </html>
