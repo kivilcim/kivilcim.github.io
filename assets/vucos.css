@@ -80,13 +80,7 @@
 .vc-note{margin-top:64px;padding-top:16px;border-top:1px solid oklch(0.3 0.006 95);color:oklch(0.77 0.006 95)}
 .ask{background:rgba(255,204,3,.14);outline:1px dashed rgba(255,204,3,.6);padding:0 4px;border-radius:3px}
 
-/* accent step: TV and phone together, both in the operator's new colour */
-.vc-combo{position:relative;padding-bottom:6%}
-.vc-combo .vc-tv{width:84%}
-.vc-combo .vc-shot.phone{position:absolute;right:0;bottom:0;width:21%;height:auto;border-radius:24px}
-.vc-device .stack>.vc-combo{height:fit-content;width:100%}
 @media(prefers-reduced-motion:reduce){.vc-device .stack>*,.vc-step{transition:none}}
 body:has(:where(#theme-light:checked)) .vc-after{background:none}
 body:has(:where(#theme-light:checked)) .vc-after .story .scope p,body:has(:where(#theme-light:checked)) .vc-after .story .d,body:has(:where(#theme-light:checked)) .vc-after .mono{color:oklch(0.303 0.006 95)}
 body:has(:where(#theme-light:checked)) .vc-note{border-color:oklch(0.85 0.006 95);color:oklch(0.37 0.006 95)}
-.vc-step[data-img=accent] .tag i{background:#58b7e8;box-shadow:0 0 12px #58b7e8}
