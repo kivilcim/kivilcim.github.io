@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&amp;family=Schibsted+Grotesk:wght@400..700&amp;family=DM+Mono:wght@400&amp;family=Archivo:wdth,wght@62..100,400..700&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=8">
-<link rel="stylesheet" href="../assets/prevayl.css?v=4">
+<link rel="stylesheet" href="../assets/site.css?v=9">
+<link rel="stylesheet" href="../assets/prevayl.css?v=5">
 </head>
 <body>
-<div class="page" style="position:relative;isolation:isolate;background:#100f0c;color:oklch(0.903 0.006 95);font:350 1rem/var(--lh) var(--sans);letter-spacing:.01em;overflow-x:clip">
+<div class="page" style="position:relative;isolation:isolate;background:oklch(0.17 0.006 95);color:oklch(0.903 0.006 95);font:350 1rem/var(--lh) var(--sans);letter-spacing:.01em;overflow-x:clip">
 <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="kk" viewBox="0 0 50 31"><path d="M0 0V31H6.92V19.12L19.35 31H28.45L12.05 14.6L19.45 8.06L19.5 14.89L27 8.29Q28.72 6.76 28.72 4V0H19.42L6.93 11.15V0ZM36.78 0L20.62 15.81Q19.48 16.93 20.61 18.06L28.7 26.15V20.02L39.46 31H50L33.38 14.64L48.37 0Z" fill="currentColor"></path></symbol></svg>
 <a class="skip" href="#prevayl">Skip to case study</a>
 <div class="wrap top-bar">
@@ -184,10 +184,10 @@ function beat(x){var p=((x%140)+140)%140;
   if(p>56&&p<80)return Math.sin((p-56)/24*Math.PI)*9; // T
   return 0}
 function draw(){ctx.clearRect(0,0,w,h);var mid=h*.6,g=ctx.createLinearGradient(0,0,w,0);
-  g.addColorStop(0,'rgba(111,211,166,0)');g.addColorStop(.55,'rgba(111,211,166,.55)');g.addColorStop(1,'rgba(200,240,60,.95)');
-  ctx.strokeStyle=g;ctx.lineWidth=1.6;ctx.lineJoin='round';ctx.shadowColor='rgba(111,211,166,.6)';ctx.shadowBlur=8;ctx.beginPath();
+  g.addColorStop(0,'transparent');g.addColorStop(.55,'oklch(0.794 0.1154 162.7 / 0.55)');g.addColorStop(1,'oklch(0.896 0.1986 121.8 / 0.95)');
+  ctx.strokeStyle=g;ctx.lineWidth=1.6;ctx.lineJoin='round';ctx.shadowColor='oklch(0.794 0.1154 162.7 / 0.6)';ctx.shadowBlur=8;ctx.beginPath();
   for(var x=0;x<=w;x+=2){var y=mid-beat(x+t)*(h/110);x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
-  var hx=w-2,hy=mid-beat(hx+t)*(h/110);ctx.shadowBlur=18;ctx.fillStyle='#C8F03C';ctx.beginPath();ctx.arc(hx,hy,3,0,7);ctx.fill()}
+  var hx=w-2,hy=mid-beat(hx+t)*(h/110);ctx.shadowBlur=18;ctx.fillStyle='oklch(0.896 0.1986 121.8)';ctx.beginPath();ctx.arc(hx,hy,3,0,7);ctx.fill()}
 function loop(){if(!run)return;t+=1.4;draw();requestAnimationFrame(loop)}
 size();draw();window.addEventListener('resize',function(){size();draw()});
 if(!reduce){new IntersectionObserver(function(e){run=e[0].isIntersecting;if(run)loop()}).observe(cv)}
