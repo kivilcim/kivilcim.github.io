@@ -5,8 +5,8 @@
 /* ---------- shared atmosphere ---------- */
 .pv-grain{position:absolute;inset:0;background:var(--pv-grain);opacity:.09;mix-blend-mode:overlay;pointer-events:none;z-index:3}
 .pv-aura{position:absolute;inset:-20%;pointer-events:none;z-index:1;background:radial-gradient(40% 45% at var(--ax,70%) var(--ay,40%),color-mix(in oklab,var(--aura,var(--pv-mint)) 34%,transparent),transparent 70%);transition:background .9s var(--ease),--aura .9s;filter:blur(10px)}
-.pv-knit{background-image:repeating-linear-gradient(90deg,oklch(1 0 0 / 0.025) 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,oklch(0 0 0 / 0.18) 0 1px,transparent 1px 4px)}
-.pv-phone{border-radius:44px;display:block;width:100%;height:auto;box-shadow:0 40px 80px -30px oklch(0 0 0 / 0.8),0 0 0 1px oklch(1 0 0 / 0.04)}
+.pv-knit{background-image:repeating-linear-gradient(90deg,oklch(0.985 0.0012 80 / 0.025) 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,oklch(0.155 0.0017 80 / 0.18) 0 1px,transparent 1px 4px)}
+.pv-phone{border-radius:44px;display:block;width:100%;height:auto;box-shadow:0 40px 80px -30px oklch(0.155 0.0017 80 / 0.8),0 0 0 1px oklch(0.985 0.0012 80 / 0.04)}
 
 /* ---------- homepage card ---------- */
 .stage.prevayl{background:var(--pv-bg);display:block;min-height:0;padding:72px clamp(24px,4.4vw,64px) 64px;isolation:isolate}
@@ -16,7 +16,7 @@
 .pv-trio{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);max-width:1040px;margin-inline:auto;align-items:center}
 .pv-trio figure{display:grid;gap:16px;transition:transform .8s var(--ease)}
 .pv-trio figure:nth-child(2){transform:translateY(-24px)}
-.pv-trio figure:nth-child(2) .pv-phone{box-shadow:0 40px 80px -30px oklch(0 0 0 / 0.8),0 0 90px -10px color-mix(in oklab,var(--pv-lime) 30%,transparent)}
+.pv-trio figure:nth-child(2) .pv-phone{box-shadow:0 40px 80px -30px oklch(0.155 0.0017 80 / 0.8),0 0 90px -10px color-mix(in oklab,var(--pv-lime) 30%,transparent)}
 .pv-trio figcaption{display:grid;gap:4px;font-size:.875rem;color:oklch(0.84 0.02 160)}
 .pv-trio figcaption b{color:oklch(0.96 0.02 160);font-weight:400}
 .stage.prevayl .fig{position:relative;z-index:2;margin-top:48px;color:oklch(0.78 0.03 160)}
