@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&amp;family=Schibsted+Grotesk:wght@400..700&amp;family=DM+Mono:wght@400&amp;family=Archivo:wdth,wght@62..100,400..700&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=4">
 <link rel="stylesheet" href="../assets/vucos.css?v=1">
-<link rel="stylesheet" href="../assets/pet.css?v=3">
+<link rel="stylesheet" href="../assets/pet.css?v=5">
 </head>
 <body>
 <div class="page pet" style="position:relative;isolation:isolate;background:#0E0E13;color:oklch(0.903 0.006 95);font:350 1rem/var(--lh) var(--sans);letter-spacing:.01em;overflow-x:clip">
@@ -68,6 +68,7 @@
   <div class="wrap vc-life-head"><span class="mono">Part 2 · The concept</span><h2 id="life-h">One plan drives every screen. Change the dog, and the bowl, the box and the bill follow.</h2></div>
   <div class="wrap vc-life-grid">
     <div class="vc-steps">
+      <div class="pet-copy">
       <article class="vc-step" data-img="pdp">
         <div class="pin">
         <span class="mono tag"><i></i>Product page</span><h3>The plan starts on the product</h3>
@@ -124,6 +125,15 @@
         </div>
         <img class="inline vc-shot phone" src="../assets/work/pet/cancel.webp?v=2" width="780" height="1688" alt="Before you cancel: skip this delivery or pause 4 weeks, optional reasons, Keep subscription and Cancel anyway." loading="lazy" decoding="async">
       </article>
+      </div>
+      <div class="pet-spacer" data-img="pdp" aria-hidden="true"></div>
+      <div class="pet-spacer" data-img="profile" aria-hidden="true"></div>
+      <div class="pet-spacer" data-img="plan" aria-hidden="true"></div>
+      <div class="pet-spacer" data-img="sub" aria-hidden="true"></div>
+      <div class="pet-spacer" data-img="pay" aria-hidden="true"></div>
+      <div class="pet-spacer" data-img="hub" aria-hidden="true"></div>
+      <div class="pet-spacer" data-img="manage" aria-hidden="true"></div>
+      <div class="pet-spacer" data-img="cancel" aria-hidden="true"></div>
     </div>
     <div class="vc-device" aria-hidden="true"><div class="stack">
       <img class="vc-shot phone on" src="../assets/work/pet/pdp.webp?v=2" width="780" height="1688" alt="" decoding="async" data-k="pdp">
@@ -175,11 +185,10 @@ document.querySelectorAll('.copy[data-copy]').forEach(function(b){var l=b.queryS
 (function(){
 var life=document.querySelector('.vc-life');
 if(!life||!('IntersectionObserver' in window))return;
-var steps=life.querySelectorAll('.vc-step'),shots=life.querySelectorAll('.vc-device [data-k]');
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var s=e.target;
-  steps.forEach(function(x){x.classList.toggle('on',x===s)});
-  shots.forEach(function(i){i.classList.toggle('on',i.dataset.k===s.dataset.img)})})},{rootMargin:'-50% 0px -50% 0px'});
-steps.forEach(function(s){io.observe(s)});steps[0].classList.add('on');
+var steps=life.querySelectorAll('.vc-step'),shots=life.querySelectorAll('.vc-device [data-k]'),sp=life.querySelectorAll('.pet-spacer');
+function show(k){steps.forEach(function(x){x.classList.toggle('on',x.dataset.img===k)});shots.forEach(function(i){i.classList.toggle('on',i.dataset.k===k)})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(e.target.dataset.img)})},{rootMargin:'-50% 0px -50% 0px'});
+sp.forEach(function(s){io.observe(s)});show(steps[0].dataset.img);
 })();
 </script>
 <script>(function(){var t=document.querySelector(".top-bar");if(!t)return;var f=function(){t.classList.toggle("is-stuck",scrollY>8)};f();addEventListener("scroll",f,{passive:true})})();</script>

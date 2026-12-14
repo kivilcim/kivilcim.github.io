@@ -20,12 +20,17 @@
 .pet-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,13,10,.9) 0%,rgba(16,13,10,.62) 42%,rgba(16,13,10,.18) 75%,rgba(16,13,10,.1) 100%),linear-gradient(180deg,rgba(16,13,10,.35) 0%,transparent 30%,transparent 55%,rgba(16,13,10,.85) 80%,#100D0A 100%)}
 @media(max-width:700px){.pet-bg img{object-position:65% 20%;height:70%}.pet-bg::after{background:linear-gradient(180deg,rgba(16,13,10,.55) 0%,rgba(16,13,10,.8) 45%,#100D0A 70%)}}
 
-/* scrolly: each step holds its text beside its screen for a full reading span */
-@media(min-width:901px){
- .pet .vc-step{min-height:150vh;align-content:start;opacity:1;max-width:none}
- .pet .vc-step .pin{position:sticky;top:calc(50vh - 9rem);display:grid;gap:14px;max-width:30rem;opacity:.22;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
- .pet .vc-step.on .pin{opacity:1;transform:none}
- .pet .vc-step:last-child{min-height:110vh}
-}
+/* scrolly: one fixed text slot beside the phone; text and screen crossfade together */
+.pet-spacer{display:none}
 .pet .vc-step .pin{display:grid;gap:14px}
-@media(prefers-reduced-motion:reduce){.pet .vc-step .pin{transition:none;transform:none}}
+@media(min-width:901px){
+ .pet .vc-steps{display:block}
+ .pet .pet-copy{position:sticky;top:0;height:100vh;display:grid;align-items:center}
+ .pet .pet-copy .vc-step{grid-area:1/1;min-height:0;max-width:30rem;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s linear .45s}
+ .pet .pet-copy .vc-step.on{opacity:1;visibility:visible;transition:opacity .45s var(--ease) .1s,visibility 0s}
+ .pet .pet-spacer{display:block;height:120vh}
+ .pet .pet-spacer:last-child{height:80vh}
+}
+@media(prefers-reduced-motion:reduce){.pet .pet-copy .vc-step{transition:none}}
+/* page background: the site's warm neutral dark, not the Vucos blue-black */
+.page.pet{background:oklch(0.17 0.006 95)!important}
