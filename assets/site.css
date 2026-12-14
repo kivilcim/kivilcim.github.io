@@ -524,7 +524,6 @@ body:has(:where(#theme-light:checked)) .read-case{color:oklch(0.17 0.006 95)}
 /* 2026-12-04 fixes: sticky header needs no overflow:hidden ancestor; solid sRGB page background avoids colour bands between layers */
 body{background:#100f0c}
 .page{overflow-x:clip}
-/* 2026-12-14: sticky header uses the same warm near-black as the page, so header and content read as one tone */
-.top-bar{background:color-mix(in srgb,#100f0c 88%,transparent)}
-.top-bar.is-stuck{background:color-mix(in srgb,#100f0c 96%,transparent);box-shadow:0 1px 0 rgba(255,255,255,.06)}
-body:has(:where(#theme-light:checked)) .top-bar.is-stuck{box-shadow:0 1px 0 rgba(0,0,0,.08)}
+/* 2026-12-14: sticky header is painted with exactly the page colour, solid, no blur and no divider line, in both states */
+.top-bar,.top-bar.is-stuck{background:#100f0c;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:0}
+body:has(:where(#theme-light:checked)) .top-bar,body:has(:where(#theme-light:checked)) .top-bar.is-stuck{background:oklch(0.97 0.006 95);box-shadow:none}
