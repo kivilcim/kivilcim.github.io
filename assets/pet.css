@@ -26,7 +26,8 @@
  /* one text at a time: the outgoing step fades out fully before the next fades in, so two headings never overlap */
  .pet .vc-step .pin{position:sticky;top:calc(50vh - 9rem);display:grid;gap:14px;max-width:30rem;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s .25s}
  .pet .vc-step.on .pin{opacity:1;visibility:visible;transition:opacity .45s var(--ease) .2s,visibility 0s}
- .pet .vc-step:last-child{min-height:110vh}
+ /* last step: release the text together with the phone, so the two leave the screen aligned instead of the phone sliding away first */
+ .pet .vc-step:last-child{min-height:150vh;padding-bottom:calc(50vh - 5rem - 16px)}
 }
 .pet .vc-step .pin{display:grid;gap:14px}
 @media(prefers-reduced-motion:reduce){.pet .vc-step .pin,.pet .vc-step.on .pin{transition:none}}
