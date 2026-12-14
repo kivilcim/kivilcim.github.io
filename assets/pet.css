@@ -35,3 +35,11 @@
 /* warm the closing band too (vucos.css uses a blue-black gradient here) */
 .pet .vc-after{background:none!important}
 body:has(:where(#theme-light:checked)) .pet .vc-after{background:none}
+
+/* homepage card: same kibble photo as the case header */
+.stage.pet .pet-bg img{object-position:50% 45%}
+.stage.pet .pet-bg::after{background:linear-gradient(180deg,rgba(16,15,12,.45) 0%,rgba(16,15,12,.25) 35%,rgba(16,15,12,.7) 75%,#100f0c 100%)}
+.stage.pet::after{background:radial-gradient(80% 70% at 50% 45%,transparent 40%,rgba(16,15,12,.75) 100%)}
+/* headline: no one-word last line */
+.pet .vc-hero h1{text-wrap:balance}
+@media(min-width:701px){.pet .vc-hero h1 em{white-space:nowrap}}
