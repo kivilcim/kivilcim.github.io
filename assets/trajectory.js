@@ -55,7 +55,7 @@ function startTrajectory() {
         cx: 414 + col * 12,
         cy: 16 + row * 11,
         r: 0.9,
-        fill: "oklch(0.42 0.006 95)"
+        fill: "oklch(0.42 0.0033 80)"
       }));
     }
   }
@@ -145,7 +145,7 @@ function startTrajectory() {
     // Origin Node Marker
     istanbulGroup.appendChild(createEl("circle", {
       cx: 168, cy: deckY - 12, r: 2.5,
-      fill: "oklch(0.165 0.005 95)"
+      fill: "oklch(0.18 0.0019 80)"
     }));
   }
 
@@ -157,7 +157,7 @@ function startTrajectory() {
     // Destination Node Marker
     londonGroup.appendChild(createEl("circle", {
       cx: 6, cy: y0 - 48, r: 2.5,
-      fill: "oklch(0.165 0.005 95)"
+      fill: "oklch(0.18 0.0019 80)"
     }));
 
     // Elizabeth Tower / Big Ben
