@@ -23,9 +23,10 @@
 /* scrolly: each step holds its text beside its screen for a full reading span */
 @media(min-width:901px){
  .pet .vc-step{min-height:150vh;align-content:start;opacity:1;max-width:none}
- .pet .vc-step .pin{position:sticky;top:calc(50vh - 9rem);display:grid;gap:14px;max-width:30rem;opacity:.22;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
- .pet .vc-step.on .pin{opacity:1;transform:none}
+ /* one text at a time: the outgoing step fades out fully before the next fades in, so two headings never overlap */
+ .pet .vc-step .pin{position:sticky;top:calc(50vh - 9rem);display:grid;gap:14px;max-width:30rem;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s .25s}
+ .pet .vc-step.on .pin{opacity:1;visibility:visible;transition:opacity .45s var(--ease) .2s,visibility 0s}
  .pet .vc-step:last-child{min-height:110vh}
 }
 .pet .vc-step .pin{display:grid;gap:14px}
-@media(prefers-reduced-motion:reduce){.pet .vc-step .pin{transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.pet .vc-step .pin,.pet .vc-step.on .pin{transition:none}}
