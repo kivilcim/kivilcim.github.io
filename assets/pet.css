@@ -16,9 +16,9 @@
 /* hero photo */
 .pet .vc-hero{background:var(--n-950)}
 .pet-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.pet-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;filter:saturate(1.05) contrast(1.05)}
+.pet-bg :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;filter:saturate(1.05) contrast(1.05)}
 .pet-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,oklch(0.18 0.0019 80 / 0.9) 0%,oklch(0.18 0.0019 80 / 0.62) 42%,oklch(0.18 0.0019 80 / 0.18) 75%,oklch(0.18 0.0019 80 / 0.1) 100%),linear-gradient(180deg,oklch(0.18 0.0019 80 / 0.35) 0%,transparent 30%,transparent 55%,oklch(0.18 0.0019 80 / 0.85) 80%,var(--n-950) 100%)}
-@media(max-width:700px){.pet-bg img{object-position:65% 20%;height:70%}.pet-bg::after{background:linear-gradient(180deg,oklch(0.18 0.0019 80 / 0.55) 0%,oklch(0.18 0.0019 80 / 0.8) 45%,var(--n-950) 70%)}}
+@media(max-width:700px){.pet-bg :is(img,video){object-position:65% 20%;height:70%}.pet-bg::after{background:linear-gradient(180deg,oklch(0.18 0.0019 80 / 0.55) 0%,oklch(0.18 0.0019 80 / 0.8) 45%,var(--n-950) 70%)}}
 
 /* scrolly: same behaviour as the Vucos and Prevayl pages (vucos.css); only the text block layout is set here */
 .pet .vc-step .pin{display:grid;gap:14px}
@@ -33,3 +33,6 @@ body:has(:where(#theme-light:checked)) .pet .vc-after{background:none}
 /* headline: no one-word last line */
 .pet .vc-hero h1{text-wrap:balance}
 @media(min-width:701px){.pet .vc-hero h1 em{white-space:nowrap}}
+
+/* 2026-12-14: case header is the kibble pour video (plays once, holds on the full bowl) */
+.pet-bg video{height:min(100%,56.25vw);object-position:50% 50%;-webkit-mask:linear-gradient(180deg,var(--n-975) 75%,transparent);mask:linear-gradient(180deg,var(--n-975) 75%,transparent)}
