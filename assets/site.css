@@ -536,3 +536,5 @@ body:has(:where(#theme-light:checked)) .page .project{padding-bottom:clamp(72px,
 body:has(:where(#theme-light:checked)) .crumb + :is(.vc-hero,.pv-hero) + .project{padding-top:clamp(72px,8vw,120px)}
 body:has(:where(#theme-light:checked)) :is(.vc-hero,.pv-hero) .project-status.real{color:oklch(0.97 0.006 95);border-color:oklch(0.637 0.006 95)}
 body:has(:where(#theme-light:checked)) :is(.vc-hero,.pv-hero) .project-status.concept{color:oklch(0.77 0.006 95);border-color:oklch(0.37 0.006 95)}
+/* 2026-12-14: the headline intro animation no longer moves anything (transform is none), but its forwards fill kept the lines on their own GPU layer, which some Mac browsers paint as a darker block. Drop it. */
+h1 span i{animation:none}

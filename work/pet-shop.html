@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&amp;family=Schibsted+Grotesk:wght@400..700&amp;family=DM+Mono:wght@400&amp;family=Archivo:wdth,wght@62..100,400..700&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=7">
+<link rel="stylesheet" href="../assets/site.css?v=8">
 <link rel="stylesheet" href="../assets/vucos.css?v=4">
 <link rel="stylesheet" href="../assets/pet.css?v=10">
 </head>
@@ -168,7 +168,7 @@
 </div>
 
 <script>
-(function(){var t=document.getElementById('theme-light');if(t){try{t.checked=localStorage.getItem('theme')==='light'}catch(e){}t.addEventListener('change',function(){try{localStorage.setItem('theme',t.checked?'light':'dark')}catch(e){}})}
+(function(){var t=document.getElementById('theme-light');if(t){try{t.checked=sessionStorage.getItem('theme')==='light'}catch(e){}t.addEventListener('change',function(){try{sessionStorage.setItem('theme',t.checked?'light':'dark')}catch(e){}})}
 document.querySelectorAll('.copy[data-copy]').forEach(function(b){var l=b.querySelector('.copy-lbl'),s=b.parentNode.querySelector('.copy-status'),h;b.addEventListener('click',function(){var v=b.getAttribute('data-copy');var ok=function(){b.classList.add('done');l.textContent='Copied';s.textContent='Email address copied';clearTimeout(h);h=setTimeout(function(){b.classList.remove('done');l.textContent='Copy';s.textContent=''},2200)};if(navigator.clipboard){navigator.clipboard.writeText(v).then(ok,function(){})}})})})();
 </script>
 <script>
