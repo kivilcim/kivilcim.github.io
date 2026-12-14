@@ -27,7 +27,7 @@
 body:has(:where(#theme-light:checked)) .pet .vc-after{background:none}
 
 /* homepage card: same kibble photo as the case header */
-.stage.pet .pet-bg img{object-position:50% 45%}
+.stage.pet .pet-bg :is(img,video){object-position:50% 45%}
 .stage.pet .pet-bg::after{background:linear-gradient(180deg,oklch(0.18 0.0019 80 / 0.45) 0%,oklch(0.18 0.0019 80 / 0.25) 35%,oklch(0.18 0.0019 80 / 0.7) 75%,var(--n-950) 100%)}
 .stage.pet::after{background:radial-gradient(80% 70% at 50% 45%,transparent 40%,oklch(0.18 0.0019 80 / 0.75) 100%)}
 /* headline: no one-word last line */
@@ -36,3 +36,5 @@ body:has(:where(#theme-light:checked)) .pet .vc-after{background:none}
 
 /* 2026-12-14: case header is the kibble pour video (plays once, holds on the full bowl) */
 .pet-bg video{height:min(100%,56.25vw);object-position:50% 50%;-webkit-mask:linear-gradient(180deg,var(--n-975) 75%,transparent);mask:linear-gradient(180deg,var(--n-975) 75%,transparent)}
+
+.stage.pet .pet-bg video{height:100%;-webkit-mask:none;mask:none}
