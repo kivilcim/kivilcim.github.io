@@ -32,5 +32,3 @@
  .pet .pet-spacer:last-child{height:80vh}
 }
 @media(prefers-reduced-motion:reduce){.pet .pet-copy .vc-step{transition:none}}
-/* page background: the site's warm neutral dark, not the Vucos blue-black */
-.page.pet{background:oklch(0.17 0.006 95)!important}
