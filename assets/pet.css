@@ -1,5 +1,5 @@
 /* Pet shop concept: homepage card + detail page. Reuses vucos.css layout; orange accent. */
-.pet{--vc-y:#FF8A3D;--vc-bg:#17130F;--vc-ink:#100D0A}
+.pet{--vc-y:#FF8A3D;--vc-bg:#17130F;--vc-ink:#100D0A;--vc-mute:oklch(0.78 0.01 80);--vc-txt:#F1EEEA}
 .pet-phones{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);align-items:end;max-width:980px;margin-inline:auto}
 .pet-phones figure{margin:0;display:grid;gap:14px}
 .pet-phones figure:nth-child(2){transform:translateY(-32px)}
@@ -32,3 +32,6 @@
  .pet .pet-spacer:last-child{height:80vh}
 }
 @media(prefers-reduced-motion:reduce){.pet .pet-copy .vc-step{transition:none}}
+/* warm the closing band too (vucos.css uses a blue-black gradient here) */
+.pet .vc-after{background:linear-gradient(180deg,#17130F,#100f0c)}
+body:has(:where(#theme-light:checked)) .pet .vc-after{background:none}
