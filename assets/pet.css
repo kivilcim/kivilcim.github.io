@@ -20,18 +20,8 @@
 .pet-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,15,12,.9) 0%,rgba(16,15,12,.62) 42%,rgba(16,15,12,.18) 75%,rgba(16,15,12,.1) 100%),linear-gradient(180deg,rgba(16,15,12,.35) 0%,transparent 30%,transparent 55%,rgba(16,15,12,.85) 80%,#100f0c 100%)}
 @media(max-width:700px){.pet-bg img{object-position:65% 20%;height:70%}.pet-bg::after{background:linear-gradient(180deg,rgba(16,15,12,.55) 0%,rgba(16,15,12,.8) 45%,#100f0c 70%)}}
 
-/* scrolly: one fixed text slot beside the phone; text and screen crossfade together */
-.pet-spacer{display:none}
+/* scrolly: same behaviour as the Vucos and Prevayl pages (vucos.css); only the text block layout is set here */
 .pet .vc-step .pin{display:grid;gap:14px}
-@media(min-width:901px){
- .pet .vc-steps{display:block}
- .pet .pet-copy{position:sticky;top:104px;height:calc(100vh - 120px);display:grid;align-items:start;padding-top:var(--pet-align,56px)}
- .pet .pet-copy .vc-step{grid-area:1/1;min-height:0;max-width:30rem;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s linear .45s}
- .pet .pet-copy .vc-step.on{opacity:1;visibility:visible;transition:opacity .45s var(--ease) .1s,visibility 0s}
- .pet .pet-spacer{display:block;height:120vh}
- .pet .pet-spacer:last-child{height:80vh}
-}
-@media(prefers-reduced-motion:reduce){.pet .pet-copy .vc-step{transition:none}}
 /* warm the closing band too (vucos.css uses a blue-black gradient here) */
 .pet .vc-after{background:none!important}
 body:has(:where(#theme-light:checked)) .pet .vc-after{background:none}
