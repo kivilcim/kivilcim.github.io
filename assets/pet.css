@@ -1,5 +1,5 @@
 /* Pet shop concept: homepage card + detail page. Reuses vucos.css layout; orange accent. */
-.pet{--vc-y:#FF8A3D;--vc-bg:#100f0c;--vc-ink:#100f0c;--vc-mute:oklch(0.78 0.01 80);--vc-txt:#F1EEEA}
+.pet{--vc-y:oklch(0.75 0.167 50.5);--vc-bg:oklch(0.17 0.006 95);--vc-ink:oklch(0.17 0.006 95);--vc-mute:oklch(0.78 0.006 95);--vc-txt:oklch(0.95 0.006 95)}
 .pet-phones{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);align-items:end;max-width:980px;margin-inline:auto}
 .pet-phones figure{margin:0;display:grid;gap:14px}
 .pet-phones figure:nth-child(2){transform:translateY(-32px)}
@@ -14,11 +14,11 @@
 @media(max-width:700px){.pet-phones{grid-template-columns:1fr 1fr}.pet-phones figure:nth-child(3){display:none}.pet-phones figure:nth-child(2){transform:none}.stage.pet{padding:32px 16px}}
 
 /* hero photo */
-.pet .vc-hero{background:#100f0c}
+.pet .vc-hero{background:oklch(0.17 0.006 95)}
 .pet-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .pet-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;filter:saturate(1.05) contrast(1.05)}
-.pet-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,15,12,.9) 0%,rgba(16,15,12,.62) 42%,rgba(16,15,12,.18) 75%,rgba(16,15,12,.1) 100%),linear-gradient(180deg,rgba(16,15,12,.35) 0%,transparent 30%,transparent 55%,rgba(16,15,12,.85) 80%,#100f0c 100%)}
-@media(max-width:700px){.pet-bg img{object-position:65% 20%;height:70%}.pet-bg::after{background:linear-gradient(180deg,rgba(16,15,12,.55) 0%,rgba(16,15,12,.8) 45%,#100f0c 70%)}}
+.pet-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,oklch(0.17 0.006 95 / 0.9) 0%,oklch(0.17 0.006 95 / 0.62) 42%,oklch(0.17 0.006 95 / 0.18) 75%,oklch(0.17 0.006 95 / 0.1) 100%),linear-gradient(180deg,oklch(0.17 0.006 95 / 0.35) 0%,transparent 30%,transparent 55%,oklch(0.17 0.006 95 / 0.85) 80%,oklch(0.17 0.006 95) 100%)}
+@media(max-width:700px){.pet-bg img{object-position:65% 20%;height:70%}.pet-bg::after{background:linear-gradient(180deg,oklch(0.17 0.006 95 / 0.55) 0%,oklch(0.17 0.006 95 / 0.8) 45%,oklch(0.17 0.006 95) 70%)}}
 
 /* scrolly: same behaviour as the Vucos and Prevayl pages (vucos.css); only the text block layout is set here */
 .pet .vc-step .pin{display:grid;gap:14px}
@@ -28,8 +28,8 @@ body:has(:where(#theme-light:checked)) .pet .vc-after{background:none}
 
 /* homepage card: same kibble photo as the case header */
 .stage.pet .pet-bg img{object-position:50% 45%}
-.stage.pet .pet-bg::after{background:linear-gradient(180deg,rgba(16,15,12,.45) 0%,rgba(16,15,12,.25) 35%,rgba(16,15,12,.7) 75%,#100f0c 100%)}
-.stage.pet::after{background:radial-gradient(80% 70% at 50% 45%,transparent 40%,rgba(16,15,12,.75) 100%)}
+.stage.pet .pet-bg::after{background:linear-gradient(180deg,oklch(0.17 0.006 95 / 0.45) 0%,oklch(0.17 0.006 95 / 0.25) 35%,oklch(0.17 0.006 95 / 0.7) 75%,oklch(0.17 0.006 95) 100%)}
+.stage.pet::after{background:radial-gradient(80% 70% at 50% 45%,transparent 40%,oklch(0.17 0.006 95 / 0.75) 100%)}
 /* headline: no one-word last line */
 .pet .vc-hero h1{text-wrap:balance}
 @media(min-width:701px){.pet .vc-hero h1 em{white-space:nowrap}}
