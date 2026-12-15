@@ -555,3 +555,6 @@ h1 span:nth-child(2) i{animation-delay:.12s}
 .page:has(.crumb) .pv-life{margin-top:0}
 body:not(:has(:where(#theme-light:checked))) .page:has(.crumb) :is(.vc-hero){padding-bottom:0}
 body:not(:has(:where(#theme-light:checked))) .page:has(.crumb) .project + .vc-model{padding-top:0}
+
+/* 2026-12-15: Chrome on Mac draws a tile that is one flat colour through a different colour path from a tile with content, so empty areas showed as slightly different rectangles. A near-invisible gradient (alpha 1/255) on every large flat surface keeps all tiles on the same path. */
+.page,.stage:is(.prevayl,.vucos,.pet),#approach,.contact,.pv-hero,.pv-life,.pv-material,.vc-hero,.vc-model,.vc-life,.vc-win,.frame{background-image:linear-gradient(oklch(0 0 0 / 0.004),oklch(0 0 0 / 0))!important}
