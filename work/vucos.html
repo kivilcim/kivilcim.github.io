@@ -133,10 +133,26 @@
       <div class="vc-win" data-k="cms-store"><div class="vc-bar" aria-hidden="true"><i></i><i></i><i></i><span>console.vucos.tv/storefront</span></div><img class="vc-shot" src="../assets/work/vucos/cms-store-blue.webp" width="2400" height="1566" alt="" loading="lazy"></div>
     </div></div>
   </div>
-  <figure class="wrap vc-demo">
-    <div class="vc-win"><div class="vc-bar" aria-hidden="true"><i></i><i></i><i></i><span>one change, four screens</span></div><video class="vc-shot" controls muted playsinline preload="none" poster="../assets/work/vucos/one-change-poster.webp" width="1600" height="1000" aria-describedby="demo-cap"><source src="../assets/work/vucos/one-change.mp4" type="video/mp4"></video></div>
-    <figcaption id="demo-cap"><b>Watch one change reach every screen</b> The console takes The Bear out of Standard and drops Premium to €10,99. On TV, phone and web, the Resume button becomes “Get Premium · €10,99/mo”. 24 seconds, no sound.</figcaption>
-  </figure>
+  <div class="wrap vc-play" role="group" aria-labelledby="play-h" hidden>
+    <div class="pl-head"><h3 id="play-h">Try it: change one tick</h3><p>You’re the operator. Take The Bear out of Standard, or change what Premium costs. The screen follows as you go. Press its button to act as the viewer.</p></div>
+    <div class="pl-grid">
+      <div class="pl-panel">
+        <div class="pl-top"><span class="mono">What each plan unlocks</span><button type="button" class="pl-reset">Reset</button></div>
+        <table>
+          <thead><tr><th scope="col">Title</th><th scope="col">Free</th><th scope="col">Standard</th><th scope="col">Premium</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><button type="button" data-title="winter" aria-pressed="false">Winter Sleep</button></th><td><label><input type="checkbox" data-tick="winter:free" aria-label="Winter Sleep in Free with ads"></label></td><td><label><input type="checkbox" data-tick="winter:standard" aria-label="Winter Sleep in Standard"></label></td><td><label><input type="checkbox" data-tick="winter:premium" aria-label="Winter Sleep in Premium"></label></td></tr>
+          <tr><th scope="row"><button type="button" data-title="bear" aria-pressed="false">The Bear</button></th><td><label><input type="checkbox" data-tick="bear:free" aria-label="The Bear in Free with ads"></label></td><td><label><input type="checkbox" data-tick="bear:standard" aria-label="The Bear in Standard"></label></td><td><label><input type="checkbox" data-tick="bear:premium" aria-label="The Bear in Premium"></label></td></tr>
+          <tr><th scope="row"><button type="button" data-title="odyssey" aria-pressed="false">The Odyssey</button></th><td><label><input type="checkbox" data-tick="odyssey:free" aria-label="The Odyssey in Free with ads"></label></td><td><label><input type="checkbox" data-tick="odyssey:standard" aria-label="The Odyssey in Standard"></label></td><td><label><input type="checkbox" data-tick="odyssey:premium" aria-label="The Odyssey in Premium"></label></td></tr>
+          </tbody>
+        </table>
+        <div class="pl-row"><span id="pl-pr">Premium, per month</span><div class="pl-step" role="group" aria-labelledby="pl-pr"><button type="button" data-step="-1" aria-label="Lower the price by €1">−</button><output data-price></output><button type="button" data-step="1" aria-label="Raise the price by €1">+</button></div></div>
+        <fieldset><legend>The viewer is on</legend><div class="pl-seg"><label><input type="radio" name="pl-plan" value="free" data-plan><span>Free</span></label><label><input type="radio" name="pl-plan" value="standard" data-plan><span>Standard</span></label><label><input type="radio" name="pl-plan" value="premium" data-plan><span>Premium</span></label></div></fieldset>
+      </div>
+      <div class="pl-screens"><div class="vc-tv"><div class="pl-scr tv"><img data-art="winter" src="../assets/work/vucos/play-winter.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><img data-art="bear" src="../assets/work/vucos/play-bear.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><img data-art="odyssey" src="../assets/work/vucos/play-odyssey.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><div class="pl-copy"><span class="pl-w"></span><strong class="pl-t"></strong><span class="pl-m"></span><button type="button" class="pl-cta"></button></div><i class="pl-bar" aria-hidden="true"></i></div></div><div class="pl-scr ph"><img data-art="winter" src="../assets/work/vucos/play-winter.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><img data-art="bear" src="../assets/work/vucos/play-bear.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><img data-art="odyssey" src="../assets/work/vucos/play-odyssey.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><div class="pl-copy"><span class="pl-w"></span><strong class="pl-t"></strong><span class="pl-m"></span><button type="button" class="pl-cta"></button></div><i class="pl-bar" aria-hidden="true"></i></div></div>
+    </div>
+    <p class="pl-say" role="status"></p>
+  </div>
 </section>
 
 <section class="wrap project vc-after" aria-label="The reinterpretation">
@@ -183,5 +199,6 @@ steps.forEach(function(s){io.observe(s)});steps[0].classList.add('on');
 })();
 </script>
 <script>(function(){var t=document.querySelector(".top-bar");if(!t)return;var f=function(){t.classList.toggle("is-stuck",scrollY>8)};f();addEventListener("scroll",f,{passive:true})})();</script>
+<script src="../assets/vucos-play.js?v=1" defer></script>
 </body>
 </html>
