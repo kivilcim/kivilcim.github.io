@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A global ship registry — Kıvılcım Kökbil</title>
-<meta name="description" content="Maritime registry case study by Kıvılcım Kökbil.">
+<title>A ship registry that shows what is holding a vessel — Kıvılcım Kökbil</title>
+<meta name="description" content="How a ship registry can show what is holding a vessel, who can lift it, and what an emergency override does not change. A case study by Kıvılcım Kökbil.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://kivilcim.uk/work/maritime-registry.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kıvılcım Kökbil">
-<meta property="og:title" content="A global ship registry — Kıvılcım Kökbil">
-<meta property="og:description" content="Maritime registry case study by Kıvılcım Kökbil.">
+<meta property="og:title" content="A ship registry that shows what is holding a vessel — Kıvılcım Kökbil">
+<meta property="og:description" content="How a ship registry can show what is holding a vessel, who can lift it, and what an emergency override does not change. A case study by Kıvılcım Kökbil.">
 <meta property="og:url" content="https://kivilcim.uk/work/maritime-registry.html">
 <meta property="og:image" content="https://kivilcim.uk/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
@@ -23,6 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&amp;family=Schibsted+Grotesk:wght@400..700&amp;family=DM+Mono:wght@400&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=14">
+<link rel="stylesheet" href="../assets/vucos.css?v=8">
+<link rel="stylesheet" href="../assets/maritime.css?v=2">
   <script data-goatcounter="https://kivilcim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -42,46 +44,124 @@
 </div>
 <main id="top">
 <div class="wrap crumb"><a class="explore" href="../index.html#work"><span class="ring"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M16 10.5H4M9.5 5 4 10.5 9.5 16"></path></svg></span>All selected work</a></div>
-<section class="wrap project" id="maritime" aria-labelledby="t1">
-    <div class="p-top">
-      <div class="p-meta mono"><span><strong class="project-status real">Reinterpreted client work · NDA</strong> 03 / Maritime registry</span><span>Maritime / Web platform</span></div>
-      <div class="p-title"><h1 class="p" id="t1">A global ship registry, rebuilt around the vessel.</h1><svg class="ill" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 252 152" style="overflow: visible">
-  <g id="il4">
-    <g transform="matrix(1.09089 0 0 1.09089 0 0)" fill="none" stroke="var(--n-400)" stroke-width="1.5px" stroke-linecap="round" stroke-linejoin="round">
-      <rect pathLength="1" x="8" y="10" width="26" height="22" rx="2" stroke-dasharray="1px" style="--i: 0" vector-effect="non-scaling-stroke"></rect>
-      <path pathLength="1" d="M34 21C70 21 80 60 112 66" opacity="0.6" stroke-dasharray="1px" style="--i: 3" vector-effect="non-scaling-stroke"></path>
-      <rect pathLength="1" x="8" y="48" width="26" height="22" rx="2" stroke-dasharray="1px" style="--i: 1" vector-effect="non-scaling-stroke"></rect>
-      <path pathLength="1" d="M34 59C70 59 80 60 112 66" opacity="0.6" stroke-dasharray="1px" style="--i: 4" vector-effect="non-scaling-stroke"></path>
-      <rect pathLength="1" x="8" y="86" width="26" height="22" rx="2" stroke-dasharray="1px" style="--i: 2" vector-effect="non-scaling-stroke"></rect>
-      <path pathLength="1" d="M34 97C70 97 80 60 112 66" opacity="0.6" stroke-dasharray="1px" style="--i: 5" vector-effect="non-scaling-stroke"></path>
-      <path pathLength="1" d="M112 66h92l-14 22H126zM130 66V46h46v20M148 46V30h10v16" stroke-dasharray="1px" style="--i: 7" vector-effect="non-scaling-stroke"></path>
-      <circle pathLength="1" cx="153" cy="24" r="3.5" fill="var(--n-400)" stroke="none" style="--i: 9"></circle>
-    </g>
-  </g>
-</svg></div>
-    </div>
-    <div class="stage maritime light in screens" data-reveal=""><div class="shots real"><figure class="shot full"><div class="frame"><img src="../assets/work/maritime/01-vessel.webp" width="2800" height="1332" alt="Vessel workspace: The vessel and every hold blocking it, on one screen. Each hold names its owner." loading="lazy" decoding="async"></div><figcaption><b class="mono">Vessel workspace</b><span>The vessel and every hold blocking it, on one screen. Each hold names its owner.</span></figcaption></figure><figure class="shot "><div class="frame"><img src="../assets/work/maritime/02-override.webp" width="2800" height="1072" alt="Scoped override: An emergency override applies to one decision only. The hold itself stays in place." loading="lazy" decoding="async"></div><figcaption><b class="mono">Scoped override</b><span>An emergency override applies to one decision only. The hold itself stays in place.</span></figcaption></figure><figure class="shot "><div class="frame"><img src="../assets/work/maritime/03-history.webp" width="2800" height="1096" alt="Audit timeline: An append-only history that shows when each file, hold and payment was recorded." loading="lazy" decoding="async"></div><figcaption><b class="mono">Audit timeline</b><span>An append-only history that shows when each file, hold and payment was recorded.</span></figcaption></figure></div><p class="fig">Screens from the reinterpretation prototype · sample data</p></div>
-    <div class="phase-h"><span class="mono">Part 1</span><h2 class="phase">The original</h2><p>The client project as I designed and shipped it.</p></div>
-    <div class="story">
-      <div class="scope"><div class="mono">Role</div><p>Product Designer<br>Working with a PM, a business analyst and engineers</p></div>
-      <div><div class="mono">The problem</div><p class="q">A registration error can get a vessel detained in port. Application rejections were a recurring problem, and support requests often came down to one question: “Did you receive my file?”</p></div>
-      <div><div class="mono">The direction</div><p class="d">I rebuilt the platform around the vessel: one view holding every attribute, a save-and-return form for 100+ required inputs, and one cart that ties every invoice to its ship.</p></div>
-    </div>
+<div class="hull" id="hull">
+<section class="vc-hero" id="maritime" aria-labelledby="t1">
+  <canvas class="hull-live" aria-hidden="true"></canvas>
+  <div class="wrap vc-hero-in">
+    <div class="p-meta mono"><span><strong class="project-status real">Reinterpreted client work · NDA</strong> 03 / Maritime registry</span><span>Maritime / Web platform</span></div>
+    <h1 id="t1">A ship registry that shows what is holding a vessel, <em>and who can lift it.</em></h1>
+    <figure class="hull-fig">
+      <svg class="hull-mark" viewBox="-235 -205 1075 420" role="img" aria-label="A ship’s load line mark: a ring crossed by a bar, beside a ladder of lines for each water and season."><g fill="currentColor"><circle r="137.5" fill="none" stroke="currentColor" stroke-width="25"/><path d="M-225 0h450v25h-450zM528-190h25v390h-25zM390-190h150v25h-150zM390-105h150v25h-150zM540-85h150v25h-150zM540 0h150v25h-150zM540 85h150v25h-150zM540 175h150v25h-150z"/><g font-size="58" font-weight="600"><text x="378" y="-157" text-anchor="end">TF</text><text x="378" y="-72" text-anchor="end">F</text><text x="702" y="-52">T</text><text x="702" y="33">S</text><text x="702" y="118">W</text><text x="702" y="208">WNA</text></g></g></svg>
+      <figcaption class="mono">The load line mark. Its certificate is the one that expired.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap vc-hero-stage">
+    <picture><source media="(max-width: 700px)" srcset="../assets/work/maritime/blocked-panel-m.webp" width="844" height="2008"><img class="vc-shot" src="../assets/work/maritime/blocked.webp" width="2384" height="1049" alt="Vessel record for Pacific Vanguard with a compliance hold and a financial hold. Each names the officer responsible." fetchpriority="high" decoding="async"></picture>
+  </div>
+  <p class="wrap mono vc-credit">Reinterpretation prototype, not the client’s product · sample data</p>
+</section>
 
-    <div class="phase-h"><span class="mono">Part 2</span><h2 class="phase">The reinterpretation</h2><p>What I rebuilt, and why.</p></div>
-    <div class="story">
-      <div class="scope"><div class="mono">Starting point</div><p>I went back to the moment a vessel can’t move forward and asked: who is holding it up, and what can they do about it?</p></div>
-      <div><div class="mono">What changed</div><p class="q">Blockers became visible: every hold has a cause, an owner and a way to clear it.</p></div>
-      <div><div class="mono">Key moves</div><p class="d">Each hold sits on the vessel record with a named owner. An emergency override approves one decision without lifting the hold. An append-only timeline records every event, so “Did you receive my file?” is answered on screen.</p></div>
-    </div>
+<section class="wrap project" aria-label="Case study">
+  <div class="phase-h"><span class="mono">Part 1</span><h2 class="phase">The original</h2><p>The client project as I designed and shipped it.</p></div>
+  <div class="story">
+    <div class="scope"><div class="mono">Role</div><p>Product Designer<br>Working with a PM, a business analyst and engineers</p></div>
+    <div><div class="mono">The problem</div><p class="q">Ship registration is unforgiving: a wrong or missing document can keep a vessel in port. In systems like this, people need to know what was received, what is blocking them and who can clear it.</p></div>
+    <div><div class="mono">The direction</div><p class="d">I organised the platform around the vessel, so its record, its forms and its payments stay together. Long statutory forms can be saved and resumed. The original is under NDA and is not shown. Everything below is my reinterpretation: it covers holds, overrides and history, and does not rebuild the forms.</p></div>
+  </div>
+</section>
 
-    <div class="phase-h"><span class="mono">Part 3</span><h2 class="phase">What AI changed</h2><p>How the tools shaped the work, and where my judgement stayed in charge.</p></div>
-    <div class="story">
-      <div class="scope"><div class="mono">Tools</div><p>Gemini, Claude and Paper Design. Gemini turned my flows and content into a clickable prototype.</p></div>
-      <div><div class="mono">What it made possible</div><p class="q">A working prototype with real state logic and four role views, built without an engineering team.</p></div>
-      <div><div class="mono">Where I stepped in</div><p class="d">I made every information architecture, content and flow decision, and set the visual direction. I weighed each one against every use case and user type, from registrars to compliance officers.</p></div>
+<section class="vc-model" id="hold-map" aria-labelledby="model-h">
+  <div class="wrap vc-model-copy"><span class="mono" id="model-h">Where the reinterpretation starts</span><p>The reinterpretation turns on one object: the hold. It joins what is wrong on the vessel’s record to the person who can put it right. Without it, the registrar sees that a vessel is blocked but not what to do next.</p></div>
+  <div class="wrap vc-objs">
+    <div class="grp"><span class="mono">The record · what is wrong</span><ul><li>Vessel</li><li>Certificate</li><li>Invoice</li></ul></div>
+    <span class="ar" aria-hidden="true">→</span>
+    <div class="grp hinge"><span class="mono">The hinge</span><b>Hold</b><span class="mono">Reason × Role × Decision blocked</span></div>
+    <span class="ar" aria-hidden="true">←</span>
+    <div class="grp"><span class="mono">The people · who can act</span><ul><li>Shipowner</li><li>Compliance officer</li><li>Finance officer</li><li>Registrar</li></ul></div>
+  </div>
+</section>
+
+<section class="vc-life" aria-labelledby="life-h">
+  <div class="wrap vc-life-head"><span class="mono">Part 2 · The reinterpretation</span><h2 id="life-h">Submitting is not accepting. Paying is not settling. Activating is not lifting the hold.</h2></div>
+  <div class="wrap vc-life-grid">
+    <div class="vc-steps">
+      <article class="vc-step" data-img="blocked-panel">
+        <span class="mono tag"><i></i>Registrar · workspace</span><h3>Two holds, two people</h3>
+        <p>The vessel can’t be activated, and the reasons sit directly under its name. One hold is for an expired certificate, the other for an unpaid balance. Each names the role responsible, so the registrar knows whom to ask.</p>
+        <div class="inline"><picture><source media="(max-width: 700px)" srcset="../assets/work/maritime/blocked-panel-m.webp" width="844" height="2008"><img class="vc-shot" src="../assets/work/maritime/blocked-panel.webp" width="1912" height="1049" alt="Vessel record for Pacific Vanguard with a compliance hold and a financial hold. Each names the officer responsible." loading="lazy" decoding="async"></picture></div>
+      </article>
+      <article class="vc-step" data-img="actions">
+        <span class="mono tag"><i></i>Shipowner · overview</span><h3>What to do, not just what is wrong</h3>
+        <p>The shipowner sees the same two holds as two tasks: send a new certificate, and pay £8,600. The registrar’s override controls don’t appear here.</p>
+        <div class="inline"><picture><source media="(max-width: 700px)" srcset="../assets/work/maritime/actions-m.webp" width="844" height="1110"><img class="vc-shot" src="../assets/work/maritime/actions.webp" width="1510" height="1110" alt="Shipowner overview with two required actions: submit a replacement certificate and pay the outstanding balance." loading="lazy" decoding="async"></picture></div>
+      </article>
+      <article class="vc-step" data-img="receipt">
+        <span class="mono tag"><i></i>Shipowner · documents</span><h3>Received is not accepted</h3>
+        <p>An upload gets a dated receipt with four steps: sent, received, being checked, decided. The shipowner can show when the file arrived, and can see that the hold stays until someone decides.</p>
+        <div class="inline"><picture><source media="(max-width: 700px)" srcset="../assets/work/maritime/receipt-m.webp" width="844" height="1046"><img class="vc-shot" src="../assets/work/maritime/receipt.webp" width="1510" height="974" alt="Receipt for a replacement certificate: sent and received, still being checked, not yet decided." loading="lazy" decoding="async"></picture></div>
+      </article>
+      <article class="vc-step" data-img="accept">
+        <span class="mono tag"><i></i>Compliance officer · review</span><h3>Accepting is not lifting</h3>
+        <p>The officer accepts the certificate, then lifts the hold as a second step. Joining the two would save a click. Keeping them apart means a vessel is never cleared as a side effect of a document review.</p>
+        <div class="inline"><picture><source media="(max-width: 700px)" srcset="../assets/work/maritime/accept-m.webp" width="740" height="796"><img class="vc-shot" src="../assets/work/maritime/accept.webp" width="1406" height="760" alt="A certificate marked accepted, above a compliance hold that is still active, with its own button to lift it." loading="lazy" decoding="async"></picture></div>
+      </article>
+      <article class="vc-step" data-img="payment">
+        <span class="mono tag"><i></i>Finance officer · account</span><h3>Paid is not settled</h3>
+        <p>The shipowner’s payment reaches Finance as a payment to verify. The button to lift the hold stays off until Finance confirms the money, and the screen gives the reason.</p>
+        <div class="inline"><picture><source media="(max-width: 700px)" srcset="../assets/work/maritime/payment-m.webp" width="844" height="1545"><img class="vc-shot" src="../assets/work/maritime/payment.webp" width="1510" height="1473" alt="Finance account with a payment to verify. The button to lift the financial hold is turned off." loading="lazy" decoding="async"></picture></div>
+      </article>
+      <article class="vc-step" data-img="override">
+        <span class="mono tag"><i></i>Registrar · emergency override</span><h3>One decision, not the hold</h3>
+        <p>Some vessels can’t wait for the normal route. The registrar can override each hold separately, with a reason, a written justification and a confirmation. The override covers this activation and nothing else.</p>
+        <div class="inline"><picture><source media="(max-width: 700px)" srcset="../assets/work/maritime/override-m.webp" width="758" height="1070"><img class="vc-shot" src="../assets/work/maritime/override.webp" width="1826" height="926" alt="Override forms, one for each hold, asking for a reason, a written justification and a confirmation." loading="lazy" decoding="async"></picture></div>
+      </article>
+      <article class="vc-step" data-img="override-active">
+        <span class="mono tag"><i></i>Registrar · after activation</span><h3>Active, with the holds still showing</h3>
+        <p>The status turns amber and reads “Active · Under override”. Both holds stay open with the people responsible for them.</p>
+        <div class="inline"><picture><source media="(max-width: 700px)" srcset="../assets/work/maritime/override-active-m.webp" width="844" height="2047"><img class="vc-shot" src="../assets/work/maritime/override-active.webp" width="1912" height="1088" alt="Vessel record marked active under override. Both holds are still active." loading="lazy" decoding="async"></picture></div>
+      </article>
+      <article class="vc-step" data-img="holds-lifted">
+        <span class="mono tag"><i></i>Registrar · after the holds are lifted</span><h3>The override stays on the record</h3>
+        <p>Once both holds are lifted the decision turns green, but it still says an override was used. It keeps the reason, who recorded it, and who lifted each hold. The history adds every submission and decision with its time.</p>
+        <div class="inline"><picture><source media="(max-width: 700px)" srcset="../assets/work/maritime/holds-lifted-m.webp" width="844" height="1696"><img class="vc-shot" src="../assets/work/maritime/holds-lifted.webp" width="1912" height="952" alt="Activation record after both holds were lifted. It still shows that the vessel was activated under override." loading="lazy" decoding="async"></picture></div>
+      </article>
     </div>
-  </section>
+    <div class="vc-device" aria-hidden="true"><div class="stack">
+      <img class="vc-shot on" data-k="blocked-panel" src="../assets/work/maritime/blocked-panel.webp" width="1912" height="1049" alt="" loading="lazy" decoding="async">
+      <img class="vc-shot" data-k="actions" src="../assets/work/maritime/actions.webp" width="1510" height="1110" alt="" loading="lazy" decoding="async">
+      <img class="vc-shot" data-k="receipt" src="../assets/work/maritime/receipt.webp" width="1510" height="974" alt="" loading="lazy" decoding="async">
+      <img class="vc-shot" data-k="accept" src="../assets/work/maritime/accept.webp" width="1406" height="760" alt="" loading="lazy" decoding="async">
+      <img class="vc-shot" data-k="payment" src="../assets/work/maritime/payment.webp" width="1510" height="1473" alt="" loading="lazy" decoding="async">
+      <img class="vc-shot" data-k="override" src="../assets/work/maritime/override.webp" width="1826" height="926" alt="" loading="lazy" decoding="async">
+      <img class="vc-shot" data-k="override-active" src="../assets/work/maritime/override-active.webp" width="1912" height="1088" alt="" loading="lazy" decoding="async">
+      <img class="vc-shot" data-k="holds-lifted" src="../assets/work/maritime/holds-lifted.webp" width="1912" height="952" alt="" loading="lazy" decoding="async">
+    </div></div>
+  </div>
+</section>
+
+<section class="wrap project vc-after" aria-label="The reinterpretation">
+  <div class="story">
+    <div class="scope"><div class="mono">Starting point</div><p>I went back to the moment a vessel can’t move forward and asked: who is holding it up, and what can they do about it?</p></div>
+    <div><div class="mono">The hardest decision</div><p class="q">An override could have cleared the hold and left one tidy status. But the certificate would still be expired, and the screen would no longer say so. I kept the two apart.</p></div>
+    <div><div class="mono">What it costs</div><p class="d">A vessel can be active and on hold at once, so the screen has to explain why. It also has to say that registry status is not permission to sail.</p></div>
+  </div>
+  <div class="story">
+    <div class="scope"><div class="mono">Checked</div><p>I checked the logic from start to finish, across all four roles.</p></div>
+    <div><div class="mono">Not tested yet</div><p class="q">Registrars and shipowners have not used it. I would first test whether a registrar reads “Active · Under override” as permission to sail.</p></div>
+    <div><div class="mono">Limits</div><p class="d">The four roles are illustrative. Real powers depend on the flag state.</p></div>
+  </div>
+</section>
+
+<section class="wrap project" aria-label="What AI changed">
+  <div class="phase-h"><span class="mono">Part 3</span><h2 class="phase">What AI changed</h2><p>How the tools shaped the work, and where my judgement stayed in charge.</p></div>
+  <div class="story">
+    <div class="scope"><div class="mono">Tools</div><p>Gemini, Claude and Paper Design. Gemini turned my flows and content into a clickable prototype. Claude tested it and fixed what broke. No client files, screens or text went into any AI tool.</p></div>
+    <div><div class="mono">What it made possible</div><p class="q">A working prototype with real state logic and four role views, built without an engineering team. Running it exposed a contradiction static screens would have hidden: once the holds were lifted, one panel denied the override that the history had recorded.</p></div>
+    <div><div class="mono">Where I stepped in</div><p class="d">I worked with AI as a collaborator. It put options forward. I chose between them, set the direction and the logic, and settled each decision before moving to the next.</p></div>
+  </div>
+  <p class="mono vc-note">Reinterpretation, not the client’s product · sample data</p>
+</section>
+</div>
 </main>
 <footer class="wrap contact" id="contact">
   
@@ -98,5 +178,17 @@
 document.querySelectorAll('.copy[data-copy]').forEach(function(b){var l=b.querySelector('.copy-lbl'),s=b.parentNode.querySelector('.copy-status'),h;b.addEventListener('click',function(){var v=b.getAttribute('data-copy');var ok=function(){b.classList.add('done');l.textContent='Copied';s.textContent='Email address copied';clearTimeout(h);h=setTimeout(function(){b.classList.remove('done');l.textContent='Copy';s.textContent=''},2200)};if(navigator.clipboard){navigator.clipboard.writeText(v).then(ok,function(){})}})})})();
 </script>
 <script>(function(){var t=document.querySelector(".top-bar");if(!t)return;var f=function(){t.classList.toggle("is-stuck",scrollY>8)};f();addEventListener("scroll",f,{passive:true})})();</script>
+<script>
+(function(){
+var life=document.querySelector('.vc-life');
+if(!life||!('IntersectionObserver' in window))return;
+var steps=life.querySelectorAll('.vc-step'),shots=life.querySelectorAll('.vc-device [data-k]');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var s=e.target;
+  steps.forEach(function(x){x.classList.toggle('on',x===s)});
+  shots.forEach(function(i){i.classList.toggle('on',i.dataset.k===s.dataset.img)})})},{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(function(s){io.observe(s)});steps[0].classList.add('on');
+})();
+</script>
+<script src="../assets/maritime-hull.js?v=1" defer></script>
 </body>
 </html>
