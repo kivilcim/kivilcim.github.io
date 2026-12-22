@@ -48,7 +48,7 @@
 .pv-steps{grid-column:1/7;display:grid}
 .pv-step{min-height:78vh;display:grid;align-content:center;gap:14px;max-width:34rem;opacity:.28;transition:opacity .6s var(--ease)}
 .pv-step.on{opacity:1}
-.pv-step .tag{display:flex;gap:10px;align-items:center}
+.pv-step .tag{color:oklch(0.86 0.02 160);display:flex;gap:10px;align-items:center}
 .pv-step .tag i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--pv-mint));box-shadow:0 0 12px var(--c,var(--pv-mint))}
 .pv-step h3{font-family:'Archivo',var(--sans);font-stretch:68%;font-weight:700;text-transform:uppercase;font-size:clamp(2rem,1.4rem + 2.4vw,3.6rem);line-height:.92;letter-spacing:-.005em;color:oklch(0.973 0.004 157.2)}
 .pv-step p{font-size:1.0625rem;line-height:1.55;color:oklch(0.86 0.015 160)}
