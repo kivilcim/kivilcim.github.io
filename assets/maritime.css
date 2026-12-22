@@ -1,0 +1,15 @@
+/* Maritime case study detail page. Reuses the case layout in vucos.css with the navy of the homepage stage. */
+:root{--vc-bg:oklch(0.27 0.045 240);--vc-ink:oklch(0.23 0.042 240);--vc-y:oklch(0.82 0.13 78);--vc-txt:oklch(0.95 0.02 230);--vc-mute:oklch(0.78 0.035 230)}
+/* site.css drops these paddings in dark mode because the other case pages share the page background; navy needs them back */
+#maritime{background-color:var(--vc-bg);padding-bottom:96px}
+#hold-map{padding-top:96px}
+.vc-hero h1{max-width:20ch}
+.vc-hero-stage{display:block}
+.vc-shot{border-radius:8px;box-shadow:0 24px 48px oklch(0.12 0.04 240 / 0.55)}
+.vc-step p{color:oklch(0.86 0.025 230)}
+.vc-device .stack{aspect-ratio:16/13;max-height:100%}
+.vc-device .stack::before{background:none}
+.vc-device .stack>.vc-shot{width:auto!important;max-width:100%;max-height:100%}
+.vc-objs .hinge{background:oklch(0.82 0.13 78 / 0.08)}
+.vc-after .story+.story{margin-top:clamp(48px,5vw,80px)}
+@media(max-width:700px){.vc-hero h1{font-size:var(--step-3);line-height:1.04}#maritime{padding-bottom:64px}.vc-hero-stage .vc-shot,.vc-step .inline .vc-shot{max-width:440px;margin-inline:auto}}
