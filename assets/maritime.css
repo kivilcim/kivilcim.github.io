@@ -1,15 +1,43 @@
-/* Maritime case study detail page. Reuses the case layout in vucos.css with the navy of the homepage stage. */
-:root{--vc-bg:oklch(0.27 0.045 240);--vc-ink:oklch(0.23 0.042 240);--vc-y:oklch(0.82 0.13 78);--vc-txt:oklch(0.95 0.02 230);--vc-mute:oklch(0.78 0.035 230)}
-/* site.css drops these paddings in dark mode because the other case pages share the page background; navy needs them back */
-#maritime{background-color:var(--vc-bg);padding-bottom:96px}
-#hold-map{padding-top:96px}
-.vc-hero h1{max-width:20ch}
+/* Maritime case study detail page. Reuses the case layout in vucos.css on one continuous surface: painted ship plating.
+   hull.webp is a still render of the shader in maritime-hull.js, which also lights the hero live. */
+:root{--vc-y:oklch(0.86 0.045 225);--vc-txt:oklch(0.95 0.015 230);--vc-mute:oklch(0.79 0.03 230);--hull-text:oklch(0.88 0.02 230)}
+#hull{position:relative;margin-top:32px;color:var(--vc-txt);background:oklch(0.25 0.04 238) url("work/maritime/hull.webp") 0 0/1536px 1536px}
+/* site.css gives every case section its own colour, inset and radius; here they all sit on the hull */
+#hull>section{background:none!important;margin-inline:0;margin-top:0;border-radius:0}
+#hull>.project{max-width:none;padding-inline:max(clamp(24px,4.4vw,64px),(100% - 1312px)/2)}
+#hull .vc-model{padding-block:0 120px}
+#hull .vc-life-head{padding-top:0}
+#hull .mono,#hull .phase-h p{color:var(--vc-mute)}
+#hull .project-status{color:var(--vc-txt);border-color:oklch(0.6 0.04 230)}
+#hull .phase-h .phase,#hull .q{color:var(--vc-txt)}
+#hull .story .scope p,#hull .story .d,#hull .vc-step p{color:var(--hull-text)}
+#hull .phase-h,#hull .vc-note{border-color:oklch(0.8 0.03 230 / 0.22)}
+/* hero */
+#maritime{padding-block:72px 120px;overflow:hidden}
+.hull-live{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity .9s var(--ease)}
+.live .hull-live{opacity:1}
+#maritime .vc-hero-in{grid-template-columns:minmax(0,1fr) minmax(0,44%);column-gap:clamp(24px,4vw,64px);align-items:center;row-gap:40px}
+#maritime .p-meta{grid-column:1/-1}
+#maritime h1{max-width:none;font-size:clamp(2.6rem,1rem + 4.5vw,5.8rem);line-height:1;color:var(--n-50);text-wrap:balance}
+#maritime h1 em{color:inherit}
+.hull-fig{margin:0;display:grid;gap:28px}
+.hull-mark{display:block;width:100%;height:auto;color:oklch(0.62 0.03 230);font-family:var(--sans);overflow:visible;transition:opacity .9s var(--ease)}
+.live .hull-mark{opacity:0}
 .vc-hero-stage{display:block}
-.vc-shot{border-radius:8px;box-shadow:0 24px 48px oklch(0.12 0.04 240 / 0.55)}
-.vc-step p{color:oklch(0.86 0.025 230)}
+.vc-shot{border-radius:8px;box-shadow:0 2px 3px oklch(0.12 0.04 240 / 0.5),0 28px 56px oklch(0.1 0.04 240 / 0.6)}
 .vc-device .stack{aspect-ratio:16/13;max-height:100%}
-.vc-device .stack::before{background:none}
+.vc-device .stack::before{display:none}
 .vc-device .stack>.vc-shot{width:auto!important;max-width:100%;max-height:100%}
-.vc-objs .hinge{background:oklch(0.82 0.13 78 / 0.08)}
+.vc-objs .grp{background:oklch(0.2 0.04 238 / 0.5);border-color:oklch(0.8 0.03 230 / 0.2)}
+.vc-objs .hinge{background:oklch(0.86 0.045 225 / 0.1)}
+.vc-objs .hinge b{color:var(--n-50)}
+.vc-step .tag i{box-shadow:none}
 .vc-after .story+.story{margin-top:clamp(48px,5vw,80px)}
-@media(max-width:700px){.vc-hero h1{font-size:var(--step-3);line-height:1.04}#maritime{padding-bottom:64px}.vc-hero-stage .vc-shot,.vc-step .inline .vc-shot{max-width:440px;margin-inline:auto}}
+body:has(:where(#theme-light:checked)) #hull{margin:24px clamp(12px,2vw,28px) clamp(40px,5vw,72px);border-radius:24px;overflow:clip}
+@media(max-width:700px){
+ #maritime{padding-block:40px 72px}#maritime .vc-hero-in{grid-template-columns:minmax(0,1fr);row-gap:32px}
+ .hull-fig{order:-1;gap:16px}
+ .vc-hero-stage .vc-shot,.vc-step .inline .vc-shot{max-width:440px;margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){.hull-live,.hull-mark{transition:none}}
+@media print{.hull-live{display:none}}
