@@ -68,6 +68,13 @@
  .vc-step .inline{display:block;margin-top:8px}.vc-step .inline.phone{width:min(70%,300px);margin-inline:auto}
 }
 
+/* recording: starts only when the reader presses play */
+.vc-demo{position:relative;z-index:4;margin-block:0;padding-bottom:120px;display:grid;gap:20px}
+.vc-demo video{aspect-ratio:16/10;background:var(--vc-ink)}
+.vc-demo figcaption{max-width:62ch;font-size:1.0625rem;line-height:1.55;color:var(--n-300)}
+.vc-demo figcaption b{display:block;font-family:var(--serif);font-weight:300;font-size:var(--step-2);line-height:1.1;color:var(--n-50);margin-bottom:8px}
+@media(max-width:900px){.vc-demo{padding-block:24px 72px}}
+
 /* ---------- object model ---------- */
 .vc-model{position:relative;background:var(--vc-ink);color:var(--vc-txt);padding-block:96px}
 .vc-model-copy{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-bottom:48px}
