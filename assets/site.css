@@ -586,3 +586,7 @@ body:not(:has(:where(#theme-light:checked))) .page:has(.crumb) .project + .vc-mo
  .about .cols>:not(.portrait){grid-column:5/-1!important}
 }
 @media(min-width:1001px){.about .copy1{padding-right:32px}}
+/* The map's captions and ground line run edge to edge on the page columns. The drawing keeps 16 empty units each side of its ground line (900 wide, line 868), so it is widened by exactly that much. */
+.about .traj .module{padding-inline:0;border-inline:0}
+.about .traj .canvas-frame{aspect-ratio:868/280}
+.about .traj svg{width:calc(100% * 900 / 868);max-width:none;margin-inline:calc(-100% * 16 / 868)}
