@@ -13,7 +13,7 @@ position:relative;margin:32px clamp(12px,2vw,28px) clamp(40px,5vw,72px);padding-
 /* front page */
 .np-ears{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px}
 .np-ears .project-status{white-space:nowrap;margin:0}
-.np-plate{margin-block:clamp(20px,2.4vw,32px);overflow:hidden;padding-bottom:.08em;font:800 clamp(1.6rem,6.6vw,8.75rem)/1 var(--news);letter-spacing:-.045em;text-align:center;white-space:nowrap;color:var(--red)}
+.np-plate{margin-block:clamp(16px,2vw,28px) clamp(18px,2.4vw,34px);font:800 clamp(1.6rem,6.6vw,8.75rem)/1 var(--news);letter-spacing:-.045em;text-align:center;white-space:nowrap;color:var(--red)}
 .np-date{display:flex;justify-content:space-between;gap:16px;padding-block:9px;border-block:3px double var(--ink)}
 .np-lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;padding-block:36px 28px}
 .np-lead h1{grid-column:1/10;font-size:clamp(2.4rem,1rem + 4.1vw,5rem);line-height:.95;letter-spacing:-.04em}
