@@ -125,6 +125,9 @@ document.querySelectorAll('.copy[data-copy]').forEach(function(b){var l=b.queryS
 </script>
 <script>(function(){var t=document.querySelector(".top-bar");if(!t)return;var f=function(){t.classList.toggle("is-stuck",scrollY>8)};f();addEventListener("scroll",f,{passive:true})})();</script>
 <script>
+/* The nameplate measures itself, so it fills the column and never leaves it, whatever font loads. */
+(function(){var p=document.querySelector('.np-plate');if(!p)return;var last=0;function fitPlate(){var w=p.clientWidth;if(!w)return;p.style.fontSize='100px';var r=document.createRange();r.selectNodeContents(p);var t=r.getBoundingClientRect().width;p.style.fontSize=Math.min(140,Math.floor(w*.97/t*1000)/10)+'px';last=w}
+fitPlate();if(document.fonts)document.fonts.ready.then(fitPlate);addEventListener('load',fitPlate);if(window.ResizeObserver)new ResizeObserver(function(){if(Math.abs(p.clientWidth-last)>1)fitPlate()}).observe(p)})();
 addEventListener('message',function(e){var f=document.getElementById('np-live');if(f&&e.source===f.contentWindow&&e.data&&e.data.atlasHeight>200)f.style.height=Math.min(e.data.atlasHeight,2400)+'px'});
 </script>
 </body>
