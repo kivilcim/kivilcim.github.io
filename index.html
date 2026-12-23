@@ -315,7 +315,7 @@
 
 
 </div>
-<script src="assets/trajectory.js?v=2" defer></script>
+<script src="assets/trajectory.js?v=3" defer></script>
 <script>
 (function(){var t=document.getElementById('theme-light');if(t){try{t.checked=sessionStorage.getItem('theme')==='light'}catch(e){}t.addEventListener('change',function(){try{sessionStorage.setItem('theme',t.checked?'light':'dark')}catch(e){}})}
 document.querySelectorAll('.copy[data-copy]').forEach(function(b){var l=b.querySelector('.copy-lbl'),s=b.parentNode.querySelector('.copy-status'),h;b.addEventListener('click',function(){var v=b.getAttribute('data-copy');var ok=function(){b.classList.add('done');l.textContent='Copied';s.textContent='Email address copied';clearTimeout(h);h=setTimeout(function(){b.classList.remove('done');l.textContent='Copy';s.textContent=''},2200)};if(navigator.clipboard){navigator.clipboard.writeText(v).then(ok,function(){})}})})})();
