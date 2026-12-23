@@ -561,3 +561,32 @@ body:not(:has(:where(#theme-light:checked))) .page:has(.crumb) .project + .vc-mo
 @media(max-width:767px){.top-bar nav{gap:20px}.top-bar .id .mark{width:48px;height:30px}.top-bar .theme-switch .ts-d,.top-bar .theme-switch .ts-l{display:none!important}}
 @media(max-width:600px){.top-bar header{gap:12px}.top-bar .id .mark,.top-bar.is-stuck .id .mark{width:40px;height:25px}.top-bar .id{gap:12px}}
 @media(max-width:359px){.top-bar .cta svg{display:none}.top-bar header,.top-bar .id,.top-bar nav{gap:8px}}
+
+/* 2026-12-23 About: one spacing scale. 48 heading to content, 24 lead to body, 20 between paragraphs, 16 label to list, 8 between list items, 32 either side of the divider.
+   align-items:start stops the text column stretching to the sidebar's height, which was adding uneven gaps between the paragraphs. */
+.row{align-items:baseline}
+.about{row-gap:48px}
+.about .traj{margin-top:16px}
+.about .cols{align-items:start}
+.about .copy1{gap:20px}
+.about .copy1 p:first-child{margin-bottom:4px;text-wrap:balance;text-box:trim-start cap alphabetic}
+.about .caps{gap:8px;margin-top:16px}
+.about .cols>:nth-child(3)>.mono:first-child{text-box:trim-start cap alphabetic}
+.about .toolstack{padding-top:32px;container-type:inline-size}
+.about .toolstack dl{gap:12px;margin-top:16px}
+.about .toolstack dl>div{gap:0}
+@container(min-width:30rem){.about .toolstack dl{gap:8px}.about .toolstack dl>div{grid-template-columns:10rem minmax(0,1fr);gap:16px;align-items:baseline}}
+.about .toolstack dt{font:inherit;font-size:.875rem;line-height:1.5;letter-spacing:.01em;text-transform:none}
+@media(max-width:1000px){
+ .about .cols{row-gap:48px}
+ .about .portrait{aspect-ratio:3/2}
+}
+@media(min-width:680px) and (max-width:1000px){
+ .about .cols>.portrait{grid-column:1/5!important;aspect-ratio:4/5}
+ .about .cols>:not(.portrait){grid-column:5/-1!important}
+}
+@media(min-width:1001px){.about .copy1{padding-right:32px}}
+/* The map's captions and ground line run edge to edge on the page columns. The drawing keeps 16 empty units each side of its ground line (900 wide, line 868), so it is widened by exactly that much. */
+.about .traj .module{padding-inline:0;border-inline:0}
+.about .traj .canvas-frame{aspect-ratio:868/280}
+.about .traj svg{width:calc(100% * 900 / 868);max-width:none;margin-inline:calc(-100% * 16 / 868)}
