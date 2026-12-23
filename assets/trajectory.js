@@ -1,4 +1,4 @@
-/* Istanbul to London trajectory module: author's script, unchanged. */
+/* Istanbul to London trajectory module: author's script, plus a bridge that flexes on take-off and a wheel that turns on landing. */
 function startTrajectory() {
   let stopped = false;
   const svgNS = "http://www.w3.org/2000/svg";
@@ -62,6 +62,7 @@ function startTrajectory() {
 
   // 2. Algorithmic Istanbul Silhouette (Theodosian Walls, Galata Tower, Bosphorus Suspension Bridge)
   // Local coordinates relative to (24, 136), baseline at y = 108
+  let drawBridge = () => {};
   function buildIstanbul() {
     const y0 = 108;
 
@@ -108,39 +109,46 @@ function startTrajectory() {
       istanbulGroup.appendChild(createEl("line", { x1: tx - 2.6, y1: 70, x2: tx + 2.6, y2: 70 }));
     });
 
-    // Horizontal road deck spanning Bosphorus Strait
-    istanbulGroup.appendChild(createEl("line", {
-      x1: 72, y1: deckY, x2: 158, y2: deckY
-    }));
+    // Road deck, main cable and hangers. Redrawn by drawBridge(dip) as the deck flexes.
+    const deck = createEl("path", {});
+    const cable = createEl("path", {});
+    istanbulGroup.appendChild(deck);
+    istanbulGroup.appendChild(cable);
 
-    // Main catenary suspension cable: parabolic curve y(u) = topY + sag * 4u(1-u)
     const sag = 34;
     const span = t2 - t1;
-    let cableD = `M 72 ${deckY} L ${t1} ${topY} `;
     const samples = 24;
-    for (let i = 1; i <= samples; i++) {
-      const u = i / samples;
-      const px = t1 + u * span;
-      const py = topY + sag * 4 * u * (1 - u);
-      cableD += `L ${px.toFixed(1)} ${py.toFixed(1)} `;
+    const hangers = [];
+    for (let i = 1; i < 9; i++) {
+      const line = createEl("line", { class: "line-muted" });
+      istanbulGroup.appendChild(line);
+      hangers.push({ line, u: i / 9 });
     }
-    cableD += `L 158 ${deckY}`;
-    istanbulGroup.appendChild(createEl("path", { d: cableD }));
 
-    // Parametric vertical suspender hangers
-    const hangers = 9;
-    for (let i = 1; i < hangers; i++) {
-      const u = i / hangers;
-      const hx = t1 + u * span;
-      const hy = topY + sag * 4 * u * (1 - u);
-      istanbulGroup.appendChild(createEl("line", {
-        x1: hx.toFixed(1),
-        y1: hy.toFixed(1),
-        x2: hx.toFixed(1),
-        y2: deckY,
-        class: "line-muted"
-      }));
-    }
+    // Cable is the parabola y(u) = topY + sag * 4u(1-u). The dip is greatest at mid-span, zero at the pylons.
+    const cableY = (u) => topY + sag * 4 * u * (1 - u);
+    const flex = (u) => (1 - Math.cos(2 * Math.PI * u)) / 2;
+
+    drawBridge = (dip) => {
+      let deckD = `M 72 ${deckY} L ${t1} ${deckY} `;
+      let cableD = `M 72 ${deckY} L ${t1} ${topY} `;
+      for (let i = 1; i <= samples; i++) {
+        const u = i / samples;
+        const px = (t1 + u * span).toFixed(1);
+        deckD += `L ${px} ${(deckY + dip * flex(u)).toFixed(2)} `;
+        cableD += `L ${px} ${(cableY(u) + dip * flex(u)).toFixed(2)} `;
+      }
+      deck.setAttribute("d", deckD + `L 158 ${deckY}`);
+      cable.setAttribute("d", cableD + `L 158 ${deckY}`);
+      hangers.forEach(({ line, u }) => {
+        const hx = (t1 + u * span).toFixed(1);
+        line.setAttribute("x1", hx);
+        line.setAttribute("x2", hx);
+        line.setAttribute("y1", (cableY(u) + dip * flex(u)).toFixed(2));
+        line.setAttribute("y2", (deckY + dip * flex(u)).toFixed(2));
+      });
+    };
+    drawBridge(0);
 
     // Origin Node Marker
     istanbulGroup.appendChild(createEl("circle", {
@@ -151,6 +159,7 @@ function startTrajectory() {
 
   // 3. Algorithmic London Silhouette (Elizabeth Tower, London Eye, The Shard)
   // Local coordinates relative to (716, 126), baseline at y = 118
+  let turnWheel = () => {};
   function buildLondon() {
     const y0 = 118;
 
@@ -170,11 +179,13 @@ function startTrajectory() {
     const eyeCx = 76;
     const eyeCy = 80;
     const eyeR = 25;
-    londonGroup.appendChild(createEl("circle", { cx: eyeCx, cy: eyeCy, r: eyeR }));
-    londonGroup.appendChild(createEl("circle", { cx: eyeCx, cy: eyeCy, r: 3 }));
+    const wheel = createEl("g", {});
+    londonGroup.appendChild(wheel);
+    wheel.appendChild(createEl("circle", { cx: eyeCx, cy: eyeCy, r: eyeR }));
+    wheel.appendChild(createEl("circle", { cx: eyeCx, cy: eyeCy, r: 3 }));
     for (let a = 0; a < 16; a++) {
       const theta = (a / 16) * Math.PI * 2;
-      londonGroup.appendChild(createEl("line", {
+      wheel.appendChild(createEl("line", {
         x1: (eyeCx + Math.cos(theta) * 3).toFixed(1),
         y1: (eyeCy + Math.sin(theta) * 3).toFixed(1),
         x2: (eyeCx + Math.cos(theta) * eyeR).toFixed(1),
@@ -182,6 +193,7 @@ function startTrajectory() {
         class: "line-muted"
       }));
     }
+    turnWheel = (deg) => wheel.setAttribute("transform", `rotate(${deg.toFixed(2)} ${eyeCx} ${eyeCy})`);
     londonGroup.appendChild(createEl("path", {
       d: `M ${eyeCx - 13} ${y0} L ${eyeCx} ${eyeCy} L ${eyeCx + 13} ${y0}`
     }));
@@ -284,6 +296,40 @@ function startTrajectory() {
     });
   });
 
+  // Landmarks react to the plane. Both follow its position, so scrubbing triggers them too.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const TAKE_OFF = 0.05;  // the deck is pressed down until here, then let go
+  const APPROACH = 0.85;  // the wheel starts to turn from here
+  let dip = 0, dipSpeed = 0;
+  let wheelAngle = 0, wheelSpeed = 0;
+  let lastFrame = null;
+
+  function updateLandmarks(t, timestamp) {
+    const dt = lastFrame === null ? 0 : Math.min(0.05, (timestamp - lastFrame) / 1000);
+    lastFrame = timestamp;
+    if (calm.matches) {
+      dip = dipSpeed = wheelAngle = wheelSpeed = 0;
+      drawBridge(0);
+      turnWheel(0);
+      return;
+    }
+
+    // Damped spring: about 1.4 bounces a second, settled roughly 3 seconds after take-off
+    const load = t < TAKE_OFF ? 7 * (t / TAKE_OFF) : 0;
+    const steps = 4;
+    for (let i = 0; i < steps; i++) {
+      dipSpeed += ((load - dip) * 77 - dipSpeed * 2.6) * (dt / steps);
+      dip += dipSpeed * (dt / steps);
+    }
+    drawBridge(dip);
+
+    // Wheel eases up to speed on approach and coasts to a stop after the plane leaves
+    const targetSpeed = t > APPROACH ? 80 : 0;
+    wheelSpeed += (targetSpeed - wheelSpeed) * (1 - Math.exp(-dt / 0.6));
+    wheelAngle = (wheelAngle + wheelSpeed * dt) % 360;
+    turnWheel(wheelAngle);
+  }
+
   // Continuous Animation Loop
   const cycleMs = 8500;
   const transitRatio = 0.7;
@@ -303,6 +349,7 @@ function startTrajectory() {
     }
 
     updateVisualState(t);
+    updateLandmarks(t, timestamp);
     requestAnimationFrame(renderFrame);
   }
 
