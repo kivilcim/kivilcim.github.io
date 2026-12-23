@@ -21,13 +21,17 @@
 
 /* ---------- homepage card ---------- */
 .stage.vucos{background:var(--vc-bg);display:block;min-height:0;padding:64px clamp(24px,4.4vw,64px) 56px;isolation:isolate;overflow:hidden}
-.stage.vucos::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 60% at 50% 40%,transparent,var(--vc-bg) 90%)}
+/* poster wall behind the screens: tilted and dimmed, fading out under the captions */
+.vc-wall{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.vc-wall img{position:absolute;left:-12%;top:-22%;width:124%;max-width:none;height:auto;transform:rotate(-7deg);filter:saturate(.7) sepia(.15);opacity:.5}
+.stage.vucos::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,oklch(0.18 0.0019 80 / 0.35) 0%,oklch(0.18 0.0019 80 / 0.45) 45%,oklch(0.18 0.0019 80 / 0.9) 82%,var(--n-950) 100%)}
 .vc-pair{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,17%,220px);gap:clamp(16px,3vw,40px);align-items:end;max-width:1120px;margin-inline:auto}
 .vc-pair figure{margin:0;display:grid;gap:14px}
 .vc-pair figcaption{display:grid;gap:4px;font-size:.875rem;color:var(--vc-mute)}
 .vc-pair figcaption b{color:var(--vc-txt);font-weight:400}
 .stage.vucos .fig{position:relative;z-index:2;margin-top:48px;color:var(--vc-mute)}
-@media(max-width:700px){.vc-pair{grid-template-columns:1fr}.vc-pair figure.vc-ph{display:none}.stage.vucos{padding:32px 16px}}
+@media(max-width:700px){.vc-pair{grid-template-columns:1fr}.vc-pair figure.vc-ph{display:none}.stage.vucos{padding:32px 16px}.vc-wall img{left:-45%;top:-14%;width:190%}}
+@media(max-width:900px){.stage.vucos::after{background:linear-gradient(180deg,oklch(0.18 0.0019 80 / 0.3) 0%,oklch(0.18 0.0019 80 / 0.4) 45%,oklch(0.18 0.0019 80 / 0.92) 62%,var(--n-950) 100%)}}
 
 /* ---------- detail page hero ---------- */
 .vc-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--vc-ink);color:var(--vc-txt);margin-top:32px;padding-block:72px 96px}
