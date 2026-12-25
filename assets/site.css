@@ -375,7 +375,7 @@ body:has(:where(#theme-light:checked)) .id span span{color:var(--n-700)}
 @media(prefers-reduced-motion:reduce){.theme-switch .ts-track::after{transition:none}}
 /* Footer v2: no mailto, copyable email */
 .statement .st{display:block;font:300 clamp(3rem,1.2rem + 5.4vw,6.5rem)/1.02 'Fraunces',Georgia,serif;letter-spacing:-.025em;color:var(--n-100);text-wrap:balance;margin:0}
-.fcols{display:grid;grid-template-columns:6fr 3fr 3fr;gap:24px;padding-block:32px;border-block:1px solid var(--n-800)}
+.fcols{display:grid;grid-template-columns:6fr 2fr 2fr 2fr;gap:24px;padding-block:32px;border-block:1px solid var(--n-800)}
 .fcols>div{display:grid;gap:12px;align-content:start}
 .fcols nav{display:grid;gap:8px;justify-items:start}.fcols nav a,.fcols p{margin:0;color:var(--n-300);font-size:1rem}.fcols nav a:hover{color:var(--n-100)}
 .copy{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:16px;cursor:pointer;color:var(--n-300);font-size:clamp(1.25rem,1.062rem + 0.94vw,2rem);line-height:1.25;transition:color .2s}
