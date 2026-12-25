@@ -560,7 +560,11 @@ body:not(:has(:where(#theme-light:checked))) .page:has(.crumb) .project + .vc-mo
 .id,.id span{white-space:nowrap}
 @media(max-width:767px){.top-bar nav{gap:20px}.top-bar .id .mark{width:48px;height:30px}.top-bar .theme-switch .ts-d,.top-bar .theme-switch .ts-l{display:none!important}}
 @media(max-width:600px){.top-bar header{gap:12px}.top-bar .id .mark,.top-bar.is-stuck .id .mark{width:40px;height:25px}.top-bar .id{gap:12px}}
-@media(max-width:359px){.top-bar .cta svg{display:none}.top-bar header,.top-bar .id,.top-bar nav{gap:8px}}
+/* 2026-12-24: "Senior Product Designer" is longer, so phones get a smaller title and lose the arrow beside Contact */
+@media(max-width:430px){.top-bar .cta svg{display:none}.top-bar .id span span{font-size:.8125rem}.top-bar nav{gap:16px}}
+@media(min-width:768px) and (max-width:860px){.top-bar nav{gap:24px}}
+@media(max-width:374px){.top-bar nav{gap:12px}.top-bar .id{gap:8px}}
+@media(max-width:359px){.top-bar header,.top-bar .id,.top-bar nav{gap:6px}.top-bar .id .mark,.top-bar.is-stuck .id .mark{width:28px;height:18px}.top-bar .id b{font-size:.9375rem}.top-bar .id span span{font-size:.75rem}}
 
 /* 2026-12-23 About: one spacing scale. 48 heading to content, 24 lead to body, 20 between paragraphs, 16 label to list, 8 between list items, 32 either side of the divider.
    align-items:start stops the text column stretching to the sidebar's height, which was adding uneven gaps between the paragraphs. */
