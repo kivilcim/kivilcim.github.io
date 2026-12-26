@@ -49,3 +49,12 @@ body:has(:where(#theme-light:checked)) .pet .vc-after{background:none}
 .stage.pet .replay{top:24px;right:24px}
 @media(max-width:700px){.vc-hero-in .replay{position:static;justify-self:start}.vc-hero-in .replay[hidden]{display:inline-flex;visibility:hidden}.stage.pet .replay{top:16px;right:16px}}
 @media(prefers-reduced-motion:reduce){.replay,.replay svg{animation:none;transition:none}}
+
+/* link to the live prototype */
+.pet-try{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 24px;margin-top:56px;color:var(--vc-mute)}
+.pet-try span{max-width:44ch;font-size:.9375rem}
+.pet-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--vc-y);color:oklch(0.18 0.0019 80)!important;font-weight:600;text-decoration:none;transition:filter .2s}
+.pet-btn:hover{filter:brightness(1.08)}
+.pet-btn:focus-visible{outline:2px solid var(--vc-txt);outline-offset:3px}
+.pet .story .q a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+@media(max-width:700px){.pet-try{justify-content:flex-start}}
