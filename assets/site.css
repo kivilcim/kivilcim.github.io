@@ -598,3 +598,11 @@ body:not(:has(:where(#theme-light:checked))) .page:has(.crumb) .project + .vc-mo
 .about .traj .module{padding-inline:0;border-inline:0}
 .about .traj .canvas-frame{aspect-ratio:868/280}
 .about .traj svg{width:calc(100% * 900 / 868);max-width:none;margin-inline:calc(-100% * 16 / 868)}
+
+/* Sparks on the name. Drawn in CSS, so the text itself stays plain. */
+.spark-word{white-space:nowrap}.spark{position:relative}
+.spark::after{content:"";position:absolute;top:-.1em;left:50%;margin-left:-.5em;width:1em;height:.7em;background:#FF5A1F;pointer-events:none;-webkit-mask:var(--s) 0 0/100% 100% no-repeat;mask:var(--s) 0 0/100% 100% no-repeat}
+.spark:nth-of-type(1){--s:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-500 -1078 1000 700%27%3E%3Cpath d=%27M0 -827a82 82 0 1 1 -.1 0z%27/%3E%3C/svg%3E")}
+.spark:nth-of-type(2){--s:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-500 -1078 1000 700%27%3E%3Cpath d=%27M15 -652L-33 -811A82 82 0 1 1 112 -787Z%27/%3E%3C/svg%3E")}
+.spark:nth-of-type(3){--s:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-500 -1078 1000 700%27%3E%3Cpath d=%27M25 -616L69 -912A82 82 0 1 1 214 -848Z%27/%3E%3C/svg%3E")}
+body:has(:where(#theme-light:checked)) .spark::after{background:#E0440C}
