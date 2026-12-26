@@ -483,6 +483,7 @@ tr:{
  lifePuppy:'{m} aylık yavru', lifeAdult:'{y} yaşında', lifeSenior:'{y} yaşında, yaşlı',
  days:'{x} gün', today:'bugün', mixed:'Karışık',
  fSpecies:'Pet türü', spDog:'Köpek', spCat:'Kedi', fWeightHintCat:'1 ile 10 kg arasında.', fAgeCatErr:'Kedi planları 12 aylıktan itibaren hazırlanıyor.',
+ recipe:'Tarif', recSix:'Six Fish 1,8 kg', recWild:'Wild Reserve 2,9 kg', wTitle:'WILD RESERVE™, Wild-Caught Fish Recipe Kedi Maması 2,9 kg', wDesc:'Balık ağırlıklı, tahılsız kuru kedi maması; içinde dondurularak kurutulmuş karides parçaları var. Tüm ırklar ve yaşam evreleri için uygundur.', wBen1:'İlk 6 içerik çiğ balık; bütün ringa ve somon dahil', wBen2:'%40 ham protein, %20 ham yağ', wBen3:'%100 karides parçaları', wBen4:'Orijen\'e göre sindirimi, deri ve tüy sağlığını ve kalp sağlığını destekler', wTaste:'Balık, karides', wPrice:'Tahmini fiyat: Türkiye\'de satış ilanı bulunamadı, Six Fish\'in kilo fiyatı kullanıldı.',
  cCrumbs:'Pet Shop › Kedi › Kedi Maması › Kuru Mama', cTitle:'Orijen Six Fish Tahılsız Kedi Maması 1,8 kg', cDesc:'Balık ağırlıklı, tahılsız kuru kedi maması. Tüm ırklar ve yaşam evreleri için uygundur.', cBen1:'Ana içerik: balık', cBen2:'%40 ham protein, %19 ham yağ', cBen3:'%2,1 omega-3 yağ asitleri', cBen4:'Tahıl içermez', cTaste:'Balık', cSize:'Tüm ırklar', photoNote:'Fotoğraf 5,4 kg\'lık paketi gösteriyor. Bu ürün 1,8 kg\'dır.',
  wrongPet:'Bu ürün {x} için. {n} için plan başka bir mama kullanıyor.', wrongDog:'köpekler', wrongCat:'kediler', seeRight:'{n} için uygun mamayı gör', eggT:'Yaş mamada tavuk yumurtası var', eggText:'Tavuk eti içermiyor. {n} yumurtaya da hassassa önce veterinerine danış.', dPdp:'Ürün sayfası', dPdpDog:'Köpek maması', dPdpCat:'Kedi maması', dCat:'Kedi',
  mvTitle:'Mama teslimattan önce bitebilir', mvText:'Mama tahminen {r} günü bitiyor. Yeni teslimat {d} olur, yani {x} gün mamasız kalabilir.', mvFirst:'İlk teslimat {d} tarihine kayar. O zamana kadar evdeki mamanın yettiğinden emin ol.', mvFirstT:'Evde yeterli mama var mı?',
@@ -613,6 +614,7 @@ en:{
  lifePuppy:'{m}-month-old puppy', lifeAdult:'{y} years old', lifeSenior:'{y} years old, senior',
  days:'{x} days', today:'today', mixed:'Mixed',
  fSpecies:'Type of pet', spDog:'Dog', spCat:'Cat', fWeightHintCat:'Between 1 and 10 kg.', fAgeCatErr:'Cat plans start at 12 months.',
+ recipe:'Recipe', recSix:'Six Fish 1.8 kg', recWild:'Wild Reserve 2.9 kg', wTitle:'WILD RESERVE™, Wild-Caught Fish Recipe Cat Food 2.9 kg', wDesc:'A fish-based, grain-free dry food for cats, mixed with freeze-dried shrimp morsels. Suitable for all breeds and life stages.', wBen1:'First 6 ingredients are raw fish, including whole herring and salmon', wBen2:'40% crude protein, 20% crude fat', wBen3:'100% shrimp morsels', wBen4:'Orijen says it supports digestion, skin and coat, and heart health', wTaste:'Fish, shrimp', wPrice:'Estimated price: no Turkish listing found, so it uses the Six Fish price per kilo.',
  cCrumbs:'Pet Shop › Cat › Cat Food › Dry Food', cTitle:'Orijen Six Fish Grain-Free Cat Food 1.8 kg', cDesc:'A fish-based, grain-free dry food for cats. Suitable for all breeds and life stages.', cBen1:'Fish is the main ingredient', cBen2:'40% crude protein, 19% crude fat', cBen3:'2.1% omega-3 fatty acids', cBen4:'No grain ingredients', cTaste:'Fish', cSize:'All breeds', photoNote:'Photo shows the 5.4 kg pack. This product is 1.8 kg.',
  wrongPet:'This food is for {x}. {n}\'s plan uses a different one.', wrongDog:'dogs', wrongCat:'cats', seeRight:'See the food for {n}', eggT:'The wet food contains chicken egg', eggText:'It has no chicken meat. If {n} also reacts to egg, ask your vet first.', dPdp:'Product page', dPdpDog:'Dog food', dPdpCat:'Cat food', dCat:'Cat',
  mvTitle:'Food may run out before the delivery', mvText:'Food is estimated to run out {r}. The delivery would arrive {d}, leaving a gap of {x} days.', mvFirst:'The first delivery would move to {d}. Make sure the food you have at home lasts until then.', mvFirstT:'Do you have enough food at home?',
@@ -649,7 +651,10 @@ const PRODUCTS = {
   /* Cat food. Wet: 1,122 kcal/kg from Farmina, so 79 kcal per 70 g can; price is a Turkish retailer's single-can price x 12.
      Dry: 4,070 kcal/kg is a retailer's figure, Orijen does not print one; price from a Turkish retailer. December 2026. */
   catWet:   {kind:'wet', kcal:79, price:1260.00, contains:['lamb'], egg:true, stage:'adult', tr:'N&D Pumpkin Kuzu, Bal Kabağı & Yaban Mersini Kedi Yaş Mama 12x70 g', en:'N&D Pumpkin Lamb, Pumpkin & Blueberry Cat Wet Food 12x70 g', img:'img/nd-pumpkin-lamb-cat.webp'},
-  catDry:   {kind:'dry', kcalg:4.07, g:1800, price:2557.49, contains:[], stage:'all', tr:'Orijen Six Fish Kedi Kuru Mama 1,8 kg', en:'Orijen Six Fish Cat Dry Food 1.8 kg', img:'img/orijen-six-fish-cat.webp'}
+  catDry:   {kind:'dry', kcalg:4.07, g:1800, price:2557.49, contains:[], stage:'all', tr:'Orijen Six Fish Kedi Kuru Mama 1,8 kg', en:'Orijen Six Fish Cat Dry Food 1.8 kg', img:'img/orijen-six-fish-cat.webp'},
+  /* Shown on the product page only, never put in a plan. 4,120 kcal/kg is from the maker's 2024 US product sheet.
+     No Turkish listing was found, so the price is an estimate: the Six Fish price per kilo x 2.9. */
+  catWild:  {kind:'dry', kcalg:4.12, g:2900, price:4120.40, contains:[], stage:'all', tr:'Orijen Wild Reserve Kedi Kuru Mama 2,9 kg', en:'Orijen Wild Reserve Cat Dry Food 2.9 kg', img:'img/orijen-wild-reserve-cat.webp'}
 };
 const SELLER = {name:'AKSUVETERİNERLİK', score:'9,7'};
 const ALT_SELLER = {name:'PatiDepo', score:'9,4', delta:24.90};
@@ -666,10 +671,12 @@ const GAL = [
 /* The two product pages. The cat photo shows the 5.4 kg pack, so the page says so. */
 const PDPS = {
   dog:{g:4500, price:4295.00, dry:'dry', gal:GAL, id:'orijen-small-breed-4.5kg', k:{crumbs:'crumbs',title:'pdpTitle',desc:'descText',ben:['ben1','ben2','ben3','ben4'],taste:'aGame',size:'aSizeV'}},
-  cat:{g:1800, price:2557.49, dry:'catDry', gal:[{src:'img/orijen-six-fish-cat.webp', alt:{tr:'Orijen Six Fish kedi maması paketinin önü, 5,4 kg', en:'Front of the Orijen Six Fish cat food bag, 5.4 kg pack'}}], note:'photoNote', id:'orijen-six-fish-cat-1.8kg', k:{crumbs:'cCrumbs',title:'cTitle',desc:'cDesc',ben:['cBen1','cBen2','cBen3','cBen4'],taste:'cTaste',size:'cSize'}}
+  cat:{g:1800, price:2557.49, dry:'catDry', gal:[{src:'img/orijen-six-fish-cat.webp', alt:{tr:'Orijen Six Fish kedi maması paketinin önü, 5,4 kg', en:'Front of the Orijen Six Fish cat food bag, 5.4 kg pack'}}], note:'photoNote', id:'orijen-six-fish-cat-1.8kg', k:{crumbs:'cCrumbs',title:'cTitle',desc:'cDesc',ben:['cBen1','cBen2','cBen3','cBen4'],taste:'cTaste',size:'cSize'}},
+  catWild:{g:2900, price:4120.40, dry:'catWild', gal:[{src:'img/orijen-wild-reserve-cat.webp', alt:{tr:'Orijen Wild Reserve kedi maması paketinin önü, 2,9 kg', en:'Front of the Orijen Wild Reserve cat food bag, 2.9 kg'}}], priceNote:'wPrice', id:'orijen-wild-reserve-cat-2.9kg', k:{crumbs:'cCrumbs',title:'wTitle',desc:'wDesc',ben:['wBen1','wBen2','wBen3','wBen4'],taste:'wTaste',size:'cSize'}}
 };
 const speciesOf = d => d && d.species === 'cat' ? 'cat' : 'dog';
 const pdpKey = () => S.pdp === 'cat' ? 'cat' : 'dog';
+const curPdp = () => PDPS[pdpKey() === 'cat' && S.recipe === 'catWild' ? 'catWild' : pdpKey()];
 const bagKg = id => { const g = PRODUCTS[id].g; return (g/1000).toLocaleString(S.lang==='tr'?'tr-TR':'en-US') + ' kg'; };
 
 /* ---------------- state ---------------- */
@@ -842,7 +849,7 @@ const VIEWS = {}, BIND = {};
 VIEWS.urun = () => {
   const lowStock = S.sc.stock === 'low';
   const changed = S.sc.stock === 'changed';
-  const d = S.dog, K = pdpKey(), P = PDPS[K], wrong = d && S.plan && speciesOf(d) !== K;
+  const d = S.dog, K = pdpKey(), P = curPdp(), wrong = d && S.plan && speciesOf(d) !== K;
   let mod;
   if (S.sub && S.sub.status !== 'cancelled') {
     mod = `<div class="dog-chip">${`<div class="avatar">${dogPic(S.dog)}</div>`}<div class="grow"><b>${t('pmActive')}</b><p class="small muted">${t('pmNext',{d:fmtDate(S.sub.next)})}</p></div></div>
@@ -852,9 +859,10 @@ VIEWS.urun = () => {
       <div class="row" style="margin-top:12px"><a class="btn btn-ghost grow" href="#/plan">${t('pmSeePlan')}</a><button type="button" class="btn btn-primary grow" id="right-pdp">${t('seeRight',{n:esc(d.name)})}</button></div>`;
   } else if (d && S.plan) {
     const p = S.plan;
-    const pdpLasts = p.swapped || !p.dryG ? '' : t('pmLasts',{d:Math.floor(P.g/p.dryG)}) + ' · ';
+    const other = P.dry === 'catWild';
+    const pdpLasts = p.swapped || other || !p.dryG ? '' : t('pmLasts',{d:Math.floor(P.g/p.dryG)}) + ' · ';
     const flag = d.all.length && PRODUCTS[P.dry].contains.some(a => d.all.includes(a)) ? `<div class="alert warn" style="margin-top:10px">${IC.warn}<div>${t('allergyFlag',{n:esc(d.name),a:ALLERGEN[d.all.find(a=>PRODUCTS[P.dry].contains.includes(a))||d.all[0]][S.lang]})}</div></div>` : (p.stage === 'puppy' ? `<div class="alert info" style="margin-top:10px">${IC.info}<div>${t('puppyFlag',{n:esc(d.name)})}</div></div>` : '');
-    mod = `<div class="dog-chip"><div class="avatar">${dogPic(d)}</div><div class="grow"><b>${t('pmFor',{n:esc(d.name)})}</b><p class="small muted">${p.swapped ? prodName(p.dryId) + ' · ' : pdpLasts}${p.dryG ? t('perDay',{x:p.dryG+' g'}) : t('perDay',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can')})}</p>${pdpLasts && P.g !== PRODUCTS[p.dryId].g ? `<p class="xs muted">${t('pmBag',{kg:bagKg(p.dryId), d:p.dryDays})}</p>` : ''}</div></div>${flag}
+    mod = `<div class="dog-chip"><div class="avatar">${dogPic(d)}</div><div class="grow"><b>${t('pmFor',{n:esc(d.name)})}</b><p class="small muted">${p.swapped || other ? prodName(p.dryId) + ' · ' : pdpLasts}${p.dryG ? t('perDay',{x:p.dryG+' g'}) : t('perDay',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can')})}</p>${pdpLasts && P.g !== PRODUCTS[p.dryId].g ? `<p class="xs muted">${t('pmBag',{kg:bagKg(p.dryId), d:p.dryDays})}</p>` : ''}</div></div>${flag}
       <div class="row" style="margin-top:12px"><a class="btn btn-ghost grow" href="#/plan">${t('pmSeePlan')}</a><a class="btn btn-primary grow" href="#/abonelik">${t('pmSubscribe')}</a></div>`;
   } else {
     mod = `<ul class="benefits"><li>${IC.check}<span>${t('pmBen1')}</span></li><li>${IC.check}<span>${t('pmBen2')}</span></li><li>${IC.check}<span>${t('pmBen3')} ${sampleTag()} · <span class="premium-tag">PREMIUM</span> ${t('pmBen3p')}</span></li></ul>
@@ -865,7 +873,8 @@ VIEWS.urun = () => {
     <div><div class="gallery"><img id="gal-main" src="${P.gal[Math.min(S.gal||0, P.gal.length-1)].src}" alt="${P.gal[Math.min(S.gal||0, P.gal.length-1)].alt[S.lang]}"></div>${P.gal.length > 1 ? `<div class="thumbs" role="group" aria-label="${t('galLabel')}">${P.gal.map((g,i)=>`<button type="button" data-gal="${i}" aria-pressed="${i===(S.gal||0)}" aria-label="${t('galImg',{i:i+1,n:P.gal.length})}"><img src="${g.src}" alt=""></button>`).join('')}</div>` : ''}${P.note ? `<p class="xs muted" style="text-align:center;margin-top:8px">${t(P.note)}</p>` : ''}</div>
     <div class="stack">
       <div><p class="small muted">Orijen</p><h1>${t(P.k.title)}</h1></div>
-      <p class="price">${fmtMoney(P.price + (changed ? ALT_SELLER.delta : 0))}${sampleTag()}</p>
+      ${K === 'cat' ? `<div><p class="small" id="recipe-l" style="font-weight:500;margin-bottom:6px">${t('recipe')}</p><div class="seg" role="radiogroup" aria-labelledby="recipe-l">${[['cat',t('recSix')],['catWild',t('recWild')]].map(([v,l]) => `<label><input type="radio" name="recipe" value="${v}" ${P === PDPS[v] ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div></div>` : ''}
+      <div><p class="price">${fmtMoney(P.price + (changed ? ALT_SELLER.delta : 0))}${sampleTag()}</p>${P.priceNote ? `<p class="xs muted" style="margin-top:4px">${t(P.priceNote)}</p>` : ''}</div>
       <p class="seller">${t('seller')}: <b>${changed ? ALT_SELLER.name : SELLER.name}</b> <span class="score" aria-label="${t('sellerScore')}">${scoreText(changed ? ALT_SELLER.score : SELLER.score)}</span></p>
       <div class="delivery">${IC.truck}<span><b>${t('tomorrow')}</b> · <span class="muted">${t('tomorrowSub')}</span></span></div>
       <span class="pill ${lowStock ? 'warn' : 'ok'}">${lowStock ? t('stockLow') : t('stockOk')}</span>
@@ -888,11 +897,12 @@ VIEWS.urun = () => {
   </section>`;
 };
 BIND.urun = () => {
-  if (!BIND.urun.seen) { track('pdp_viewed', {product:PDPS[pdpKey()].id, module: S.dog ? 'personalized' : 'invite'}); BIND.urun.seen = true; }
-  const rp = $('#right-pdp'); if (rp) rp.onclick = () => { S.pdp = speciesOf(S.dog); track('matching_food_opened'); go('urun'); };
+  if (!BIND.urun.seen) { track('pdp_viewed', {product:curPdp().id, module: S.dog ? 'personalized' : 'invite'}); BIND.urun.seen = true; }
+  $$('[name=recipe]').forEach(r => r.onchange = () => { S.recipe = r.value; S.gal = 0; save(); track('recipe_viewed', {product:curPdp().id}); render(); const c = $('[name=recipe]:checked'); if (c) c.focus({preventScroll:true}); });
+  const rp = $('#right-pdp'); if (rp) rp.onclick = () => { S.pdp = speciesOf(S.dog); S.recipe = null; track('matching_food_opened'); go('urun'); };
   $('#add-cart').onclick = () => { S.cart++; save(); $('#cart-count').hidden = false; $('#cart-count').textContent = S.cart; track('add_to_cart_once'); showToast(t('added')); };
   const c = $('#pm-cta'); if (c) c.addEventListener('click', () => track('plan_started', {entry:'pdp_module'}));
-  document.querySelectorAll('[data-gal]').forEach(b => b.onclick = () => { S.gal = +b.dataset.gal; const g = GAL[S.gal], m = $('#gal-main'); m.src = g.src; m.alt = g.alt[S.lang]; document.querySelectorAll('[data-gal]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+  document.querySelectorAll('[data-gal]').forEach(b => b.onclick = () => { S.gal = +b.dataset.gal; const g = curPdp().gal[S.gal], m = $('#gal-main'); m.src = g.src; m.alt = g.alt[S.lang]; document.querySelectorAll('[data-gal]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
 };
 
 /* Wizard */
