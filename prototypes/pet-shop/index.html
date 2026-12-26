@@ -64,8 +64,58 @@ button,input,select{font:inherit;color:inherit}
 /* layout */
 main{max-width:1120px;margin:0 auto;padding:16px 16px 120px}
 main:focus{outline:none}
-.crumbs{font-size:12px;color:var(--ink-3);margin:0 0 12px}
-.crumbs a{color:var(--ink-3);text-decoration:none}
+.crumbs{font-size:14px;line-height:20px;color:var(--ink-3);margin:-12px 0 0}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+.crumbs li{display:flex;align-items:center;gap:8px}
+.crumbs li+li::before{content:"›";content:"›" / "";color:var(--ink-3)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-3);text-decoration:underline;text-decoration-color:#C9CAD1;text-underline-offset:3px}
+.crumbs a:hover{color:var(--ink);text-decoration-color:currentColor}
+.crumbs a[aria-current]{color:var(--ink);font-weight:600;text-decoration:none}
+
+/* listing */
+.list-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.sort{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-3)}
+.sort select{width:auto;min-height:44px;font-size:14px;padding:0 8px;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:0 -4px;scrollbar-width:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #E4E4E8;background:#fff;color:var(--ink-2);font-size:14px;font-weight:500;line-height:20px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:border-color .15s var(--ease)}
+.chip:hover{border-color:var(--ctrl)}
+.chip[aria-pressed=true],.chip[aria-current]{border-color:var(--ink);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(38,38,43,.06)}
+.chip:focus-visible{border-radius:999px;box-shadow:var(--focus)}
+.chip svg{width:14px;height:14px}
+.chips .sep{flex:none;width:1px;margin:10px 4px;background:#D9D9DE}
+.fit{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-radius:12px;padding:10px 14px;box-shadow:var(--e1);cursor:pointer;font-size:14px;line-height:20px;color:var(--ink)}
+.fit .knob{flex:none;width:48px;height:28px;border-radius:14px;background:var(--ctrl);position:relative;transition:background .15s var(--ease)}
+.fit .knob::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s var(--ease)}
+.fit[aria-checked=true] .knob{background:var(--brand)}
+.fit[aria-checked=true] .knob::after{transform:translateX(20px)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pc{position:relative;display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:16px;padding:12px;box-shadow:var(--e1);transition:box-shadow .15s var(--ease)}
+.pc:hover{box-shadow:var(--e2)}
+.pc img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+.pc a{color:var(--ink);text-decoration:none;font-size:14px;line-height:20px;font-weight:600}
+.pc a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.pc a:focus-visible{box-shadow:none}
+.pc a:focus-visible::after{box-shadow:var(--focus)}
+.pc .fit-tag{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px)}
+.pc .amount{font-size:16px;line-height:22px;font-weight:600;margin-top:auto;padding-top:4px}
+.pc .btn{position:relative;z-index:1;margin-top:4px}
+.mini{font-size:12px;line-height:18px;font-weight:600;color:var(--ok);background:var(--ok-l);border-radius:999px;padding:1px 8px;align-self:flex-start}
+.nudge{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:flex-start}
+.nudge h2{margin:0}
+.nudge p{font-size:14px;line-height:20px;color:#DADADD;max-width:46ch;margin-bottom:8px}
+@media (min-width:768px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pc{padding:16px}.nudge.s1{grid-column:span 1}.nudge.s2{grid-column:span 2}}
+
+/* cart */
+.cart-items{list-style:none;margin:0;padding:0}
+.cart-items li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.cart-items li:first-child{border-top:0;padding-top:0}
+.cart-items li:last-child{padding-bottom:0}
+.cart-items .thumb{width:72px;height:72px;grid-row:span 2}
+.cart-items .nm{font-size:14px;line-height:20px;font-weight:600;color:var(--ink);text-decoration:none}
+.cart-items a.nm:hover{text-decoration:underline}
+.cart-side{display:contents}
+.cart-side>.card{margin-top:16px}
+@media (min-width:860px){.cart{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}.cart-side{display:block;position:sticky;top:16px}.cart-side>.card:first-child{margin-top:0}.cart-side .sticky-cta{position:static;background:none;padding:0;margin-top:16px}}
 .card{background:var(--card);border:0;border-radius:16px;padding:24px;box-shadow:var(--e1)}
 .stack>*+*{margin-top:var(--s3)}
 .stack-l>*+*{margin-top:var(--s4)}
@@ -106,6 +156,7 @@ p{margin:0}
 .gallery{aspect-ratio:1/1;background:#fff;border-radius:16px;display:grid;place-items:center;border:0;box-shadow:var(--e1);position:relative;overflow:hidden}
 .gallery svg{width:72%;height:auto}
 .gallery .note{position:absolute;bottom:8px;left:8px}
+.gallery{grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .gallery img{width:86%;height:86%;object-fit:contain}
 .thumbs{display:flex;gap:10px;margin-top:6px;overflow-x:auto;padding:4px}
 .thumbs button{flex:none;width:64px;height:64px;padding:0;border-radius:10px;background:#fff;border:1px solid #E4E4E8;cursor:pointer;overflow:hidden}
@@ -124,7 +175,7 @@ p{margin:0}
 .pill.ok{background:var(--ok-l);color:var(--ok)}
 .pill.err{background:var(--err-l);color:var(--err)}
 
-.plan-module{border:0;border-left:4px solid var(--brand);border-radius:16px;background:#fff;padding:20px;box-shadow:var(--e1)}
+.plan-module{border:0;border-radius:16px;background:#fff;padding:20px;box-shadow:var(--e1)}
 .plan-module h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .benefits{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:8px;font-size:14px;line-height:20px}
 .benefits li{display:flex;gap:8px;align-items:flex-start}
@@ -319,7 +370,7 @@ footer.legal{max-width:1120px;margin:0 auto;padding:0 16px 96px;font-size:12px;c
 </div>
 <header class="top">
   <div class="top-in">
-    <a class="wordmark" href="#/urun" aria-label="hepsiburada concept, ana sayfa">hepsiburada<small>concept</small></a>
+    <a class="wordmark" href="#/liste" aria-label="hepsiburada concept, Pet Shop">hepsiburada<small>concept</small></a>
     <div class="search" aria-hidden="true">
       <svg width="18" height="18" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-search" data-lucide="search"><path class="e1" pathLength="1" d="m21 21-4.34-4.34"/><circle class="e2" pathLength="1" cx="11" cy="11" r="8"/></svg>
       <span data-i="searchPh">Ürün, kategori veya marka ara</span>
@@ -333,11 +384,11 @@ footer.legal{max-width:1120px;margin:0 auto;padding:0 16px 96px;font-size:12px;c
         <svg aria-hidden="true" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-repeat" data-lucide="repeat"><path class="e1" pathLength="1" d="m17 2 4 4-4 4"/><path class="e2" pathLength="1" d="M3 11v-1a4 4 0 0 1 4-4h14"/><path class="e3" pathLength="1" d="m7 22-4-4 4-4"/><path class="e4" pathLength="1" d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
         <span data-i="navSubs">Aboneliklerim</span>
       </a>
-      <span class="icon-btn" aria-label="Sepet">
+      <a class="icon-btn" href="#/sepet" id="nav-cart">
         <svg aria-hidden="true" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-shopping-cart" data-lucide="shopping-cart"><path class="e1" pathLength="1" d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path class="e2" pathLength="1" d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle class="e3" pathLength="1" cx="18" cy="20" r="2"/><circle class="e4" pathLength="1" cx="8" cy="20" r="2"/></svg>
         <span data-i="navCart">Sepetim</span>
         <span class="badge" id="cart-count" hidden>0</span>
-      </span>
+      </a>
     </nav>
   </div>
 </header>
@@ -364,12 +415,21 @@ footer.legal{max-width:1120px;margin:0 auto;padding:0 16px 96px;font-size:12px;c
 /* ---------------- i18n ---------------- */
 const STR = {
 tr:{
+ crPet:'Pet Shop', crDog:'Köpek maması', crCat:'Kedi maması', crDry:'Kuru mama', crWet:'Yaş mama', crL:'Sayfa yolu',
+ h_all_dry:'Kuru mama', h_all_wet:'Yaş mama', h_dog_dry:'Kuru köpek maması', h_dog_wet:'Yaş köpek maması', h_cat_dry:'Kuru kedi maması', h_cat_wet:'Yaş kedi maması',
+ listCount:'{x} ürün gösteriliyor', listCount1:'1 ürün gösteriliyor', sortL:'Sırala', sortRec:'Önerilen', sortUp:'En düşük fiyat', sortDown:'En yüksek fiyat', chAll:'Tümü', petL:'Pet türü', filtL:'Filtreler', chNoChicken:'Tavuk eti içermeyen', chPuppy:'Yavruya uygun', chKitten:'Yavruya uygun',
+ fitOnly:'{n} için uygun olanları göster', fitTag:'{n} için uygun', fitSub:'Pet türü, alerji ve yaşa göre', subBadge:'Abonelikte %5', listNone:'Bu filtrelerle eşleşen ürün yok.', clearF:'Filtreleri temizle',
+ nudgeT:'Hangisi uygun, emin değil misin?', nudgeP:'Petinin yaşını, kilosunu ve alerjilerini gir. Günlük porsiyonu ve uygun mamayı gösterelim.', nudgeGo:'Plan oluştur', nudgeT2:'{n} için plan hazır', nudgeP2:'Günde {x}. Düzenli teslimatta her siparişte %5 indirim.', andW:'ve',
+ aFormW:'Yaş mama', aAdultOnly:'Yetişkin', tRed:'Sığır, kuzu, domuz, balık', tRedCat:'Sığır, balık, yaban domuzu, bizon, kuzu, domuz', tGrass:'Ördek, tavuk, hindi, balık', tAcSmall:'Tavuk, hindi, balık', tAcRed:'Sığır, domuz, kuzu, balık', photoBig:'Fotoğraftaki paket daha büyük. Bu ürün {g}.', tOrig:'Tavuk, hindi, balık', tTundra:'Sığır, yaban domuzu, bizon, kuzu, balık', tFish:'Balık', tLamb:'Kuzu, bal kabağı, yaban mersini', notPuppy:'Bu mama yetişkinler için. {n} için plan yavru maması kullanıyor.', pack12:'12 x {g} g',
+ viewCart:'Sepete git', cartTitle:'Sepetim', cartN:'{x} ürün', cartN1:'1 ürün', cartEmptyT:'Sepetin boş', cartEmptyP:'Eklediğin ürünler burada görünür.', shop:'Pet Shop\'a git', keepShop:'Alışverişe devam et', remove:'Kaldır', removed:'Sepetten kaldırıldı', each:'Adedi {p}', qtyL:'{n}, adet', less1:'Bir azalt', more1:'Bir artır',
+ orderSum:'Sipariş özeti', freeShipMore:'{p} daha ekle, kargo ücretsiz olsun.', checkout:'Siparişi tamamla', cartNudgeT:'Bunu düzenli mi alıyorsun?', cartNudge:'{n} için planla abone olursan her teslimatta %5 indirim alırsın.', cartNudge0:'Petine özel bir planla ne kadar gerektiğini gör, abonelikte %5 indirim al.',
+ paySubOnce:'Kartından bir kez çekim yapılır.', pmUsableOnce:'Ödeme yöntemleri', confirmOnce:'Ödemeyi yap', declinedOnce:'Bankan bu işlemi onaylamadı. Hepsipay ile ya da başka bir kartla tekrar dene. Sepetin duruyor.', stopOnce:'Kartından çekim yapılmadı. Tekrar deneyebilir ya da başka bir yöntem seçebilirsin. Sepetin duruyor.', cardSaveHintOnce:'Prototipte kart her zaman kaydedilir.',
+ orderT:'Siparişin alındı', orderP:'{d} günü kapında.', orderItems:'Ürünler', orderDel:'Teslimat', orderPaid:'Ödenen', jList:'Ürün listesi', jCart:'Sepet',
  skipLink:'İçeriğe geç', conceptTag:'UNOFFICIAL CONCEPT', conceptText:'Portfolyo için yeniden yorumlama. Hepsiburada ile bağlantılı değildir.',
  searchPh:'Ürün, kategori veya marka ara', navDog:'Petim', navSubs:'Aboneliklerim', navCart:'Sepetim', undo:'Geri al',
  legal:'Bu prototip bağımsız bir portfolyo çalışmasıdır. Marka adları sahiplerine aittir. Porsiyon önerileri veteriner tavsiyesi değildir. © 2026 Kıvılcım Kökbil. Tüm hakları saklıdır. Bu konsept, akışları, ekranları ve metinleri yazılı izin olmadan Hepsiburada ya da başka bir perakendeci tarafından kullanılamaz, uyarlanamaz ve hayata geçirilemez.',
  demoBtn:'Demo paneli', demoTitle:'Demo paneli', demoIntro:'Senaryoları değiştir, tüm durumları gör. Olay günlüğü engagement ölçümünü canlı gösterir.',
  sample:'örnek', newTag:'YENİ',
- crumbs:'Pet Shop › Köpek › Köpek Maması › Kuru Mama',
  pdpTitle:'Orijen Small Breed Tahılsız Küçük Irk Köpek Maması 4,5 kg', galLabel:'Ürün görselleri', galImg:'Görsel {i} / {n}',
  seller:'Satıcı', sellerScore:'Satıcı puanı',
  tomorrow:'Yarın kapında', tomorrowSub:'Tüm illerde ertesi gün teslimat',
@@ -484,7 +544,7 @@ tr:{
  days:'{x} gün', today:'bugün', mixed:'Karışık',
  fSpecies:'Pet türü', spDog:'Köpek', spCat:'Kedi', fWeightHintCat:'1 ile 10 kg arasında.', fAgeCatErr:'Kedi planları 12 aylıktan itibaren hazırlanıyor.',
  recipe:'Tarif', recSix:'Six Fish 1,8 kg', recWild:'Wild Reserve 2,9 kg', wTitle:'WILD RESERVE™, Wild-Caught Fish Recipe Kedi Maması 2,9 kg', wDesc:'Balık ağırlıklı, tahılsız kuru kedi maması; içinde dondurularak kurutulmuş karides parçaları var. Tüm ırklar ve yaşam evreleri için uygundur.', wBen1:'İlk 6 içerik çiğ balık; bütün ringa ve somon dahil', wBen2:'%40 ham protein, %20 ham yağ', wBen3:'%100 karides parçaları', wBen4:'Orijen\'e göre sindirimi, deri ve tüy sağlığını ve kalp sağlığını destekler', wTaste:'Balık, karides', wPrice:'Tahmini fiyat: Türkiye\'de satış ilanı bulunamadı, Six Fish\'in kilo fiyatı kullanıldı.',
- cCrumbs:'Pet Shop › Kedi › Kedi Maması › Kuru Mama', cTitle:'Orijen Six Fish Tahılsız Kedi Maması 1,8 kg', cDesc:'Balık ağırlıklı, tahılsız kuru kedi maması. Tüm ırklar ve yaşam evreleri için uygundur.', cBen1:'Ana içerik: balık', cBen2:'%40 ham protein, %19 ham yağ', cBen3:'%2,1 omega-3 yağ asitleri', cBen4:'Tahıl içermez', cTaste:'Balık', cSize:'Tüm ırklar', photoNote:'Fotoğraf 5,4 kg\'lık paketi gösteriyor. Bu ürün 1,8 kg\'dır.',
+ cTitle:'Orijen Six Fish Tahılsız Kedi Maması 1,8 kg', cDesc:'Balık ağırlıklı, tahılsız kuru kedi maması. Tüm ırklar ve yaşam evreleri için uygundur.', cBen1:'Ana içerik: balık', cBen2:'%40 ham protein, %19 ham yağ', cBen3:'%2,1 omega-3 yağ asitleri', cBen4:'Tahıl içermez', cTaste:'Balık', cSize:'Tüm ırklar', photoNote:'Fotoğraf 5,4 kg\'lık paketi gösteriyor. Bu ürün 1,8 kg\'dır.',
  wrongPet:'Bu ürün {x} için. {n} için plan başka bir mama kullanıyor.', wrongDog:'köpekler', wrongCat:'kediler', seeRight:'{n} için uygun mamayı gör', eggT:'Yaş mamada tavuk yumurtası var', eggText:'Tavuk eti içermiyor. {n} yumurtaya da hassassa önce veterinerine danış.', dPdp:'Ürün sayfası', dPdpDog:'Köpek maması', dPdpCat:'Kedi maması', dCat:'Kedi',
  mvTitle:'Mama teslimattan önce bitebilir', mvText:'Mama tahminen {r} günü bitiyor. Yeni teslimat {d} olur, yani {x} gün mamasız kalabilir.', mvFirst:'İlk teslimat {d} tarihine kayar. O zamana kadar evdeki mamanın yettiğinden emin ol.', mvFirstT:'Evde yeterli mama var mı?',
  mvPost:'Yine de ertele', mvSkip:'Yine de atla', mvPause:'Yine de duraklat', mvKeep:'{d} teslimatını koru', nextIfPaused:'Duraklatma bitince ilk teslimat', pausedUntil:'{d} tarihine kadar duraklatıldı, sonra kendiliğinden devam eder.', finalDel:'{d} teslimatı kilitli olduğu için yine de gelecek. Sonrasında teslimat yok.', refitLocked:'Sıradaki teslimat kilitli. Güncellemeyi {d} tarihinden itibaren yapabilirsin.',
@@ -495,12 +555,21 @@ tr:{
  gotoPlan:'Plan ekranı açıldı', screen:'{s} ekranı'
 },
 en:{
+ crPet:'Pet Shop', crDog:'Dog food', crCat:'Cat food', crDry:'Dry food', crWet:'Wet food', crL:'Breadcrumbs',
+ h_all_dry:'Dry food', h_all_wet:'Wet food', h_dog_dry:'Dry dog food', h_dog_wet:'Wet dog food', h_cat_dry:'Dry cat food', h_cat_wet:'Wet cat food',
+ listCount:'Showing {x} products', listCount1:'Showing 1 product', sortL:'Sort by', sortRec:'Recommended', sortUp:'Lowest price', sortDown:'Highest price', chAll:'All', petL:'Type of pet', filtL:'Filters', chNoChicken:'No chicken meat', chPuppy:'Suits puppies', chKitten:'Suits kittens',
+ fitOnly:'Show only food that suits {n}', fitTag:'Suits {n}', fitSub:'By type of pet, allergies and age', subBadge:'5% off with subscription', listNone:'No products match these filters.', clearF:'Clear filters',
+ nudgeT:'Not sure which one fits?', nudgeP:'Enter your pet\'s age, weight and allergies. We\'ll show the daily portion and the right food.', nudgeGo:'Make a plan', nudgeT2:'Plan ready for {n}', nudgeP2:'{x} a day. Regular delivery takes 5% off every order.', andW:'and',
+ aFormW:'Wet food', aAdultOnly:'Adult', tRed:'Beef, lamb, pork, fish', tRedCat:'Beef, fish, wild boar, bison, lamb, pork', tGrass:'Duck, chicken, turkey, fish', tAcSmall:'Chicken, turkey, fish', tAcRed:'Beef, pork, lamb, fish', photoBig:'Photo shows a larger pack. This product is {g}.', tOrig:'Chicken, turkey, fish', tTundra:'Beef, wild boar, bison, lamb, fish', tFish:'Fish', tLamb:'Lamb, pumpkin, blueberry', notPuppy:'This food is for adults. {n}\'s plan uses puppy food.', pack12:'12 x {g} g',
+ viewCart:'View cart', cartTitle:'Cart', cartN:'{x} items', cartN1:'1 item', cartEmptyT:'Your cart is empty', cartEmptyP:'Anything you add shows up here.', shop:'Go to Pet Shop', keepShop:'Continue shopping', remove:'Remove', removed:'Removed from cart', each:'{p} each', qtyL:'{n}, quantity', less1:'One less', more1:'One more',
+ orderSum:'Order summary', freeShipMore:'Add {p} more for free delivery.', checkout:'Check out', cartNudgeT:'Buying this regularly?', cartNudge:'Subscribe with {n}\'s plan and take 5% off every delivery.', cartNudge0:'A plan for your pet shows how much you need, and a subscription takes 5% off.',
+ paySubOnce:'You are charged once.', pmUsableOnce:'Payment methods', confirmOnce:'Pay now', declinedOnce:'Your bank did not approve this payment. Try again with Hepsipay or another card. Your cart is still here.', stopOnce:'Your card was not charged. Try again or choose another method. Your cart is still here.', cardSaveHintOnce:'The prototype always saves the card.',
+ orderT:'Order placed', orderP:'Arriving {d}.', orderItems:'Items', orderDel:'Delivery', orderPaid:'Paid', jList:'Product list', jCart:'Cart',
  skipLink:'Skip to content', conceptTag:'UNOFFICIAL CONCEPT', conceptText:'A portfolio reinterpretation. Not affiliated with Hepsiburada.',
  searchPh:'Search products, categories or brands', navDog:'My pet', navSubs:'Subscriptions', navCart:'Cart', undo:'Undo',
  legal:'This prototype is an independent portfolio piece. Brand names belong to their owners. Portion suggestions are not veterinary advice. © 2026 Kıvılcım Kökbil. All rights reserved. This concept, its flows, screens and copy may not be used, adapted or built by Hepsiburada or any other retailer without written permission.',
  demoBtn:'Demo panel', demoTitle:'Demo panel', demoIntro:'Switch scenarios to see every state. The event log shows engagement measurement live.',
  sample:'sample', newTag:'NEW',
- crumbs:'Pet Shop › Dog › Dog Food › Dry Food',
  pdpTitle:'Orijen Small Breed Grain-Free Small Breed Dog Food 4.5 kg', galLabel:'Product images', galImg:'Image {i} of {n}',
  seller:'Seller', sellerScore:'Seller score',
  tomorrow:'At your door tomorrow', tomorrowSub:'Next-day delivery to all provinces',
@@ -615,7 +684,7 @@ en:{
  days:'{x} days', today:'today', mixed:'Mixed',
  fSpecies:'Type of pet', spDog:'Dog', spCat:'Cat', fWeightHintCat:'Between 1 and 10 kg.', fAgeCatErr:'Cat plans start at 12 months.',
  recipe:'Recipe', recSix:'Six Fish 1.8 kg', recWild:'Wild Reserve 2.9 kg', wTitle:'WILD RESERVE™, Wild-Caught Fish Recipe Cat Food 2.9 kg', wDesc:'A fish-based, grain-free dry food for cats, mixed with freeze-dried shrimp morsels. Suitable for all breeds and life stages.', wBen1:'First 6 ingredients are raw fish, including whole herring and salmon', wBen2:'40% crude protein, 20% crude fat', wBen3:'100% shrimp morsels', wBen4:'Orijen says it supports digestion, skin and coat, and heart health', wTaste:'Fish, shrimp', wPrice:'Estimated price: no Turkish listing found, so it uses the Six Fish price per kilo.',
- cCrumbs:'Pet Shop › Cat › Cat Food › Dry Food', cTitle:'Orijen Six Fish Grain-Free Cat Food 1.8 kg', cDesc:'A fish-based, grain-free dry food for cats. Suitable for all breeds and life stages.', cBen1:'Fish is the main ingredient', cBen2:'40% crude protein, 19% crude fat', cBen3:'2.1% omega-3 fatty acids', cBen4:'No grain ingredients', cTaste:'Fish', cSize:'All breeds', photoNote:'Photo shows the 5.4 kg pack. This product is 1.8 kg.',
+ cTitle:'Orijen Six Fish Grain-Free Cat Food 1.8 kg', cDesc:'A fish-based, grain-free dry food for cats. Suitable for all breeds and life stages.', cBen1:'Fish is the main ingredient', cBen2:'40% crude protein, 19% crude fat', cBen3:'2.1% omega-3 fatty acids', cBen4:'No grain ingredients', cTaste:'Fish', cSize:'All breeds', photoNote:'Photo shows the 5.4 kg pack. This product is 1.8 kg.',
  wrongPet:'This food is for {x}. {n}\'s plan uses a different one.', wrongDog:'dogs', wrongCat:'cats', seeRight:'See the food for {n}', eggT:'The wet food contains chicken egg', eggText:'It has no chicken meat. If {n} also reacts to egg, ask your vet first.', dPdp:'Product page', dPdpDog:'Dog food', dPdpCat:'Cat food', dCat:'Cat',
  mvTitle:'Food may run out before the delivery', mvText:'Food is estimated to run out {r}. The delivery would arrive {d}, leaving a gap of {x} days.', mvFirst:'The first delivery would move to {d}. Make sure the food you have at home lasts until then.', mvFirstT:'Do you have enough food at home?',
  mvPost:'Postpone anyway', mvSkip:'Skip anyway', mvPause:'Pause anyway', mvKeep:'Keep {d}', nextIfPaused:'First delivery after the pause', pausedUntil:'Paused until {d}, then it resumes by itself.', finalDel:'The {d} delivery is locked, so it will still arrive. Nothing comes after it.', refitLocked:'The next delivery is locked. You can update from {d}.',
@@ -648,12 +717,26 @@ const PRODUCTS = {
   dryAlt:   {kind:'dry', kcalg:3.9, g:2000, price:3999.00, contains:[], stage:'all', tr:'Orijen Six Fish Kuru Mama 2 kg', en:'Orijen Six Fish Dry Food 2 kg', img:'img/orijen-six-fish.webp'},
   dryPuppy: {kind:'dry', kcalg:3.9, g:1800, price:1818.81, contains:['chicken'], stage:'all', tr:'Orijen Small Breed Kuru Mama 1,8 kg', en:'Orijen Small Breed Dry Food 1.8 kg', img:'img/orijen-small-breed.webp'},
   dryPuppyAlt:{kind:'dry', kcalg:3.9, g:2000, price:3999.00, contains:[], stage:'all', tr:'Orijen Six Fish Kuru Mama 2 kg', en:'Orijen Six Fish Dry Food 2 kg', img:'img/orijen-six-fish.webp'},
+  /* One-off products: sold on the listing and product pages, not used in plans. */
+  dry45:    {kind:'dry', kcalg:3.9, g:4500, price:4295.00, contains:['chicken'], stage:'all', tr:'Orijen Small Breed Kuru Mama 4,5 kg', en:'Orijen Small Breed Dry Food 4.5 kg', img:'img/orijen-small-breed.webp'},
+  // maybe: chicken-derived ingredients not checked, so it is never offered to a pet with a chicken allergy.
+  dryRed:   {kind:'dry', kcalg:3.9, g:2000, price:4800.00, contains:['beef','lamb'], maybe:['chicken'], stage:'all', tr:'Orijen Regional Red Kuru Mama 2 kg', en:'Orijen Regional Red Dry Food 2 kg', img:'img/orijen-regional-red.webp'},
+  // Original: Trendyol price; Tundra: PetBurada price. December 2026. Tundra lists whole eggs, so it is not offered for a chicken allergy.
+  dryOrig:  {kind:'dry', kcalg:3.9, g:2000, price:2089.14, contains:['chicken'], stage:'all', tr:'Orijen Original Kuru Mama 2 kg', en:'Orijen Original Dry Food 2 kg', img:'img/orijen-original.webp'},
+  dryTundra:{kind:'dry', kcalg:3.9, g:2000, price:3024.00, contains:['beef','lamb'], maybe:['chicken'], stage:'all', tr:'Orijen Tundra Kuru Mama 2 kg', en:'Orijen Tundra Dry Food 2 kg', img:'img/orijen-tundra.webp'},
   /* Cat food. Wet: 1,122 kcal/kg from Farmina, so 79 kcal per 70 g can; price is a Turkish retailer's single-can price x 12.
-     Dry: 4,070 kcal/kg is a retailer's figure, Orijen does not print one; price from a Turkish retailer. December 2026. */
+     Dry: 4,070 kcal/kg is from Orijen's EU product page; price from a Turkish retailer. December 2026. */
   catWet:   {kind:'wet', kcal:79, price:1260.00, contains:['lamb'], egg:true, stage:'adult', tr:'N&D Pumpkin Kuzu, Bal Kabağı & Yaban Mersini Kedi Yaş Mama 12x70 g', en:'N&D Pumpkin Lamb, Pumpkin & Blueberry Cat Wet Food 12x70 g', img:'img/nd-pumpkin-lamb-cat.webp'},
-  catDry:   {kind:'dry', kcalg:4.07, g:1800, price:2557.49, contains:[], stage:'all', tr:'Orijen Six Fish Kedi Kuru Mama 1,8 kg', en:'Orijen Six Fish Cat Dry Food 1.8 kg', img:'img/orijen-six-fish-cat.webp'},
+  catDry:   {kind:'dry', kcalg:4.07, g:1800, price:2557.49, contains:[], stage:'all', tr:'Orijen Six Fish Kedi Kuru Mama 1,8 kg', en:'Orijen Six Fish Cat Dry Food 1.8 kg', img:'img/orijen-six-fish-cat-eu.webp'},
   /* Shown on the product page only, never put in a plan. 4,120 kcal/kg is from the maker's 2024 US product sheet.
      No Turkish listing was found, so the price is an estimate: the Six Fish price per kilo x 2.9. */
+  // One-off cat and dog foods. Prices from Turkish retailers, December 2026: zoo.com.tr, Markamama, KolayMama. Ingredients and energy from the makers' EU pages.
+  catOrig:  {kind:'dry', g:1800, price:2425.00, contains:['chicken'], stage:'all', tr:'Orijen Original Cat Kuru Mama 1,8 kg', en:'Orijen Original Cat Dry Food 1.8 kg', img:'img/orijen-original-cat.webp'},
+  catRed:   {kind:'dry', g:1800, price:3859.00, contains:['beef','lamb'], maybe:['chicken'], stage:'all', tr:'Orijen Regional Red Kedi Kuru Mama 1,8 kg', en:'Orijen Regional Red Cat Dry Food 1.8 kg', img:'img/orijen-regional-red-cat.webp'},
+  catPac:   {kind:'dry', g:1800, price:2660.00, contains:[], stage:'all', tr:'Acana Pacifica Kedi Kuru Mama 1,8 kg', en:'Acana Pacifica Cat Dry Food 1.8 kg', img:'img/acana-pacifica-cat.webp'},
+  catGrass: {kind:'dry', g:1800, price:2565.00, contains:['chicken'], stage:'all', tr:'Acana Grasslands Kedi Kuru Mama 1,8 kg', en:'Acana Grasslands Cat Dry Food 1.8 kg', img:'img/acana-grasslands-cat.webp'},
+  dryAcSmall:{kind:'dry', g:2000, price:1710.00, contains:['chicken'], stage:'adult', tr:'Acana Adult Small Breed Kuru Mama 2 kg', en:'Acana Adult Small Breed Dry Food 2 kg', img:'img/acana-small-breed.webp'},
+  dryAcRed: {kind:'dry', g:2000, price:1710.00, contains:['beef','lamb'], stage:'all', tr:'Acana Red Meat Kuru Mama 2 kg', en:'Acana Red Meat Dry Food 2 kg', img:'img/acana-red-meat.webp'},
   catWild:  {kind:'dry', kcalg:4.12, g:2900, price:4120.40, contains:[], stage:'all', tr:'Orijen Wild Reserve Kedi Kuru Mama 2,9 kg', en:'Orijen Wild Reserve Cat Dry Food 2.9 kg', img:'img/orijen-wild-reserve-cat.webp'}
 };
 const SELLER = {name:'AKSUVETERİNERLİK', score:'9,7'};
@@ -661,6 +744,13 @@ const ALT_SELLER = {name:'PatiDepo', score:'9,4', delta:24.90};
 const ALLERGEN = {chicken:{tr:'tavuk',en:'chicken'}, beef:{tr:'sığır',en:'beef'}, grain:{tr:'tahıl',en:'grain'}, game:{tr:'av eti',en:'game meat'}, lamb:{tr:'kuzu',en:'lamb'}};
 // Bella (demo persona) has a photo; any other pet keeps the generic icon
 const dogPic = d => d && d.name === 'Bella' && d.breed === 'Jack Russell Terrier' ? '<img src="img/bella.webp" alt="">' : speciesOf(d) === 'cat' ? IC.cat : IC.dog;
+/* Gallery from Orijen's and Acana's own product pages (EU). shots(file, name, [extra views]) */
+const VIEW = {
+  back:{tr:'arkası, içerik ve besin değerleri', en:'back of the bag, with ingredients and nutrition'}, lifestyle:{tr:'yüzde 85 kaliteli hayvansal içerik', en:'85% quality animal ingredients'},
+  first5:{tr:'ilk 5 içerik', en:'first 5 ingredients'}, first6:{tr:'ilk 6 içerik çiğ balık', en:'first 6 ingredients are raw fish'}, wholeprey:{tr:'WholePrey içerikleri', en:'WholePrey ingredients'},
+  kibble:{tr:'mama tanesi, 14 mm', en:'kibble, 14 mm'}, fresh:{tr:'taze ya da çiğ sığır ve domuz eti', en:'fresh or raw beef and pork'}
+};
+const shots = (file, name, views, front) => [{src:`img/${front || file}.webp`, alt:{tr:`${name} paketinin önü`, en:`Front of the ${name} bag`}}, ...views.map(v => ({src:`img/${file}-${v}.webp`, alt:{tr:`${name}: ${VIEW[v].tr}`, en:`${name}: ${VIEW[v].en}`}}))];
 const GAL = [
   {src:'img/orijen-small-breed.webp', alt:{tr:'Orijen Small Breed 4,5 kg paketinin önü', en:'Front of the Orijen Small Breed 4.5 kg bag'}},
   {src:'img/orijen-sb-back.webp', alt:{tr:'Paketin arkası: içerik oranları ve besin değerleri', en:'Back of the bag: ingredient shares and nutrition facts'}},
@@ -668,15 +758,36 @@ const GAL = [
   {src:'img/orijen-sb-first5.webp', alt:{tr:'İlk 5 içerik taze ya da çiğ: hindi, tavuk, bıldırcın, berlam, ringa', en:'First 5 ingredients fresh or raw: turkey, chicken, quail, hake, herring'}},
   {src:'img/orijen-sb-wholeprey.webp', alt:{tr:'WholePrey içerikleri: kümes hayvanı, sakatat ve balık', en:'WholePrey ingredients: poultry, organs and fish'}}
 ];
-/* The two product pages. The cat photo shows the 5.4 kg pack, so the page says so. */
+/* Product pages, in listing order. `dry` is the plan product with the same recipe, `pid` what goes in the cart. The cat photo shows the 5.4 kg pack, so the page says so. */
 const PDPS = {
-  dog:{g:4500, price:4295.00, dry:'dry', gal:GAL, id:'orijen-small-breed-4.5kg', k:{crumbs:'crumbs',title:'pdpTitle',desc:'descText',ben:['ben1','ben2','ben3','ben4'],taste:'aGame',size:'aSizeV'}},
-  cat:{g:1800, price:2557.49, dry:'catDry', gal:[{src:'img/orijen-six-fish-cat.webp', alt:{tr:'Orijen Six Fish kedi maması paketinin önü, 5,4 kg', en:'Front of the Orijen Six Fish cat food bag, 5.4 kg pack'}}], note:'photoNote', id:'orijen-six-fish-cat-1.8kg', k:{crumbs:'cCrumbs',title:'cTitle',desc:'cDesc',ben:['cBen1','cBen2','cBen3','cBen4'],taste:'cTaste',size:'cSize'}},
-  catWild:{g:2900, price:4120.40, dry:'catWild', gal:[{src:'img/orijen-wild-reserve-cat.webp', alt:{tr:'Orijen Wild Reserve kedi maması paketinin önü, 2,9 kg', en:'Front of the Orijen Wild Reserve cat food bag, 2.9 kg'}}], priceNote:'wPrice', id:'orijen-wild-reserve-cat-2.9kg', k:{crumbs:'cCrumbs',title:'wTitle',desc:'wDesc',ben:['wBen1','wBen2','wBen3','wBen4'],taste:'wTaste',size:'cSize'}}
+  dog:{pet:'dog', pid:'dry45', brand:'Orijen', g:4500, dry:'dry', gal:GAL, id:'orijen-small-breed-4.5kg', k:{title:'pdpTitle',desc:'descText',ben:['ben1','ben2','ben3','ben4'],taste:'aGame',size:'aSizeV'}},
+  dogSmall:{pet:'dog', pid:'dry', brand:'Orijen', g:1800, dry:'dry', gal:[{src:GAL[0].src, alt:{tr:'Orijen Small Breed paketinin önü', en:'Front of the Orijen Small Breed bag'}}, ...GAL.slice(1)], id:'orijen-small-breed-1.8kg', k:{desc:'descText',ben:['ben1','ben2','ben3','ben4'],taste:'aGame',size:'aSizeV'}},
+  dogFish:{pet:'dog', pid:'dryAlt', brand:'Orijen', g:2000, dry:'dryAlt', gal:shots('orijen-six-fish', 'Orijen Six Fish', ['back','first6','wholeprey']), id:'orijen-six-fish-dog-2kg', k:{taste:'tFish',size:'cSize'}},
+  dogRed:{pet:'dog', pid:'dryRed', brand:'Orijen', g:2000, dry:'dryRed', gal:shots('orijen-regional-red', 'Orijen Regional Red', ['back','lifestyle','first5']), id:'orijen-regional-red-2kg', k:{taste:'tRed',size:'cSize'}},
+  dogOrig:{pet:'dog', pid:'dryOrig', brand:'Orijen', g:2000, dry:'dryOrig', gal:[{src:'img/orijen-original.webp', alt:{tr:'Orijen Original köpek maması paketinin önü', en:'Front of the Orijen Original dog food bag'}}], id:'orijen-original-dog-2kg', k:{taste:'tOrig',size:'cSize'}},
+  dogTundra:{pet:'dog', pid:'dryTundra', brand:'Orijen', g:2000, dry:'dryTundra', gal:[{src:'img/orijen-tundra.webp', alt:{tr:'Orijen Tundra köpek maması paketinin önü', en:'Front of the Orijen Tundra dog food bag'}}], id:'orijen-tundra-dog-2kg', k:{taste:'tTundra',size:'cSize'}},
+  dogAcSmall:{pet:'dog', pid:'dryAcSmall', brand:'Acana', g:2000, dry:'dryAcSmall', gal:shots('acana-small-breed', 'Acana Adult Small Breed', ['back']), note:'photoBig', id:'acana-adult-small-breed-2kg', k:{taste:'tAcSmall',size:'aSizeV'}},
+  dogAcRed:{pet:'dog', pid:'dryAcRed', brand:'Acana', g:2000, dry:'dryAcRed', gal:shots('acana-red-meat', 'Acana Red Meat', ['back','kibble','fresh']), note:'photoBig', id:'acana-red-meat-2kg', k:{taste:'tAcRed',size:'cSize'}},
+  dogWet:{pet:'dog', pid:'wet', brand:'N&D', can:140, dry:'wet', gal:[{src:'img/nd-pumpkin-lamb-mini.webp', alt:{tr:'N&D Pumpkin Kuzu Mini yaş mama kutusu', en:'Can of N&D Pumpkin Lamb Mini wet food'}}], id:'nd-pumpkin-lamb-mini-12x140g', k:{taste:'tLamb',size:'aSizeV'}},
+  cat:{pet:'cat', pid:'catDry', brand:'Orijen', g:1800, dry:'catDry', gal:shots('orijen-six-fish-cat', 'Orijen Six Fish', ['back','lifestyle','first6','wholeprey'], 'orijen-six-fish-cat-eu'), note:'photoNote', id:'orijen-six-fish-cat-1.8kg', k:{title:'cTitle',desc:'cDesc',ben:['cBen1','cBen2','cBen3','cBen4'],taste:'cTaste',size:'cSize'}},
+  catWild:{pet:'cat', pid:'catWild', brand:'Orijen', g:2900, dry:'catWild', gal:[{src:'img/orijen-wild-reserve-cat.webp', alt:{tr:'Orijen Wild Reserve kedi maması paketinin önü, 2,9 kg', en:'Front of the Orijen Wild Reserve cat food bag, 2.9 kg'}}, ...shots('orijen-wild-reserve-cat', 'Orijen Wild Reserve', ['back']).slice(1)], priceNote:'wPrice', id:'orijen-wild-reserve-cat-2.9kg', k:{title:'wTitle',desc:'wDesc',ben:['wBen1','wBen2','wBen3','wBen4'],taste:'wTaste',size:'cSize'}},
+  catOrigP:{pet:'cat', pid:'catOrig', brand:'Orijen', g:1800, dry:'catOrig', gal:shots('orijen-original-cat', 'Orijen Original Cat', ['back','lifestyle','first5','wholeprey']), note:'photoBig', id:'orijen-original-cat-1.8kg', k:{taste:'tOrig',size:'cSize'}},
+  catRedP:{pet:'cat', pid:'catRed', brand:'Orijen', g:1800, dry:'catRed', gal:shots('orijen-regional-red-cat', 'Orijen Regional Red', ['back','lifestyle','first5','wholeprey']), note:'photoBig', id:'orijen-regional-red-cat-1.8kg', k:{taste:'tRedCat',size:'cSize'}},
+  catPacP:{pet:'cat', pid:'catPac', brand:'Acana', g:1800, dry:'catPac', gal:shots('acana-pacifica-cat', 'Acana Pacifica', ['back']), note:'photoBig', id:'acana-pacifica-cat-1.8kg', k:{taste:'tFish',size:'cSize'}},
+  catGrassP:{pet:'cat', pid:'catGrass', brand:'Acana', g:1800, dry:'catGrass', gal:shots('acana-grasslands-cat', 'Acana Grasslands', ['back']), note:'photoBig', id:'acana-grasslands-cat-1.8kg', k:{taste:'tGrass',size:'cSize'}},
+  catWetP:{pet:'cat', pid:'catWet', brand:'N&D', can:70, dry:'catWet', gal:[{src:'img/nd-pumpkin-lamb-cat.webp', alt:{tr:'N&D Pumpkin Kuzu kedi yaş maması kutusu', en:'Can of N&D Pumpkin Lamb cat wet food'}}], id:'nd-pumpkin-lamb-cat-12x70g', k:{taste:'tLamb',size:'cSize'}}
 };
 const speciesOf = d => d && d.species === 'cat' ? 'cat' : 'dog';
 const pdpKey = () => S.pdp === 'cat' ? 'cat' : 'dog';
-const curPdp = () => PDPS[pdpKey() === 'cat' && S.recipe === 'catWild' ? 'catWild' : pdpKey()];
+const curPdp = () => { const P = PDPS[S.recipe]; return P && P.pet === pdpKey() ? P : PDPS[pdpKey()]; };
+const pdpTitleOf = P => P.k.title ? t(P.k.title) : prodName(P.pid);
+const pageFor = pid => Object.values(PDPS).find(P => P.pid === pid);
+// Puppy plans use the same dry bags under their own ids; the cart and the product pages treat them as one product.
+const SAME = {dryPuppy:'dry', dryPuppyAlt:'dryAlt'};
+const canon = id => SAME[id] || id;
+const unitPrice = id => PRODUCTS[id].price + (S.sc.stock === 'changed' ? ALT_SELLER.delta : 0);
+/* Does this food suit this pet? Same species, no listed allergen, right life stage. */
+const suits = (P, d) => { const p = PRODUCTS[P.pid]; return P.pet === speciesOf(d) && ![...p.contains, ...(p.maybe||[]), ...(p.egg ? ['chicken'] : [])].some(a => d.all.includes(a)) && !(lifeStage(d) === 'puppy' && p.stage === 'adult'); };
 const bagKg = id => { const g = PRODUCTS[id].g; return (g/1000).toLocaleString(S.lang==='tr'?'tr-TR':'en-US') + ' kg'; };
 
 /* ---------------- state ---------------- */
@@ -686,10 +797,12 @@ const fresh = () => ({
   sc:{profile:'adult', stock:'normal', pay:'ok', net:'normal', premium:false},
   dog:null, draft:{}, wizStep:1, wetShare:0.3, plan:null,
   sub:null, inv:null, transStart:null, pdp:'dog', subDraft:null, payMethod:'card', cardFixed:false, payStep:null, newCard:null, useHp:false, cardForm:false, netFailedOnce:false,
-  simDay:0, events:[], cart:0, cancelReason:null, reminders:{trans:true,left:true,weight:true,pay:true}, lastWeightMsg:null, payError:false
+  simDay:0, events:[], cart:{}, order:null, payFor:'sub', lf:{sort:'rec', extra:[], fit:false}, cancelReason:null, reminders:{trans:true,left:true,weight:true,pay:true}, lastWeightMsg:null, payError:false
 });
 let S;
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){ S = fresh(); }
+if (!S.cart || typeof S.cart !== 'object') S.cart = {}; // older visits stored only a count
+Object.keys(S.cart).forEach(id => { if (!PRODUCTS[id]) delete S.cart[id]; });
 try { const l = new URLSearchParams(location.search).get('lang'); if (l === 'tr' || l === 'en') S.lang = l; } catch(e){}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
 
@@ -761,6 +874,11 @@ function priceFor(p, packs, bags){
   const ship = S.sc.premium || sub > 1500 ? 0 : 49.90;
   return {sub, d1, d2, ship, total: sub - d1 - d2 + ship};
 }
+const FREE_FROM = 1500, SHIP = 49.90, MAX_QTY = 10;
+const cartCount = () => Object.values(S.cart).reduce((a,b) => a + b, 0);
+function cartTotals(){ const sub = Object.entries(S.cart).reduce((a,[id,q]) => a + unitPrice(id)*q, 0); const ship = S.sc.premium || sub > FREE_FROM ? 0 : SHIP; return {sub, ship, total:sub + ship}; }
+function addToCart(items, from){ items.forEach(([id,q]) => { id = canon(id); S.cart[id] = Math.min(MAX_QTY, (S.cart[id]||0) + q); }); track('add_to_cart_once', {from}); paintCartCount(); showToast(t('added'), () => go('sepet'), 'viewCart'); }
+const paintCartCount = () => { const c = $('#cart-count'), n = cartCount(); c.hidden = !n; c.textContent = n; };
 /* Food at home: a ledger that only deliveries fill. Consumption is settled before any plan change or delivery. */
 const invAt = day => { const v = S.inv, p = S.plan; if (!v || !p) return null; const n = Math.max(0, day - v.day); return Object.assign({}, v, {day, cans:Math.max(0, v.cans - p.cans*n), dry:Math.max(0, v.dry - p.dryG*n)}); };
 function receiveDelivery(day){ const v = invAt(day) || {cans:0, dry:0}; const cans = v.cans + S.sub.packs*12, dry = v.dry + S.sub.bags*PRODUCTS[S.plan.dryId].g; S.inv = {day, cans, dry, capCans:cans}; if (S.dog.newFood === 'yes' && S.transStart == null) S.transStart = day; }
@@ -808,25 +926,42 @@ const IC = {
  empty:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><ellipse cx="32" cy="44" rx="22" ry="7"/><path d="M10 44c0 8 10 12 22 12s22-4 22-12"/><path d="M24 30c0-6 4-10 8-10s8 4 8 10"/></svg>'
 };
 /* ---------------- router ---------------- */
-const ROUTES = ['urun','profil','plan','abonelik','odeme','onay','petim','aboneliklerim','iptal'];
+const ROUTES = ['liste','urun','sepet','siparis','profil','plan','abonelik','odeme','onay','petim','aboneliklerim','iptal'];
 // Router: in-memory route; the URL hash is synced only where the host allows it (sandboxed iframes may not).
-const hashRoute = () => { let h = ''; try { h = location.hash; } catch(e){} const r = (h.replace(/^#\/?/, '') || '').split('/')[0]; return ROUTES.includes(r) ? r : null; };
-let CUR = hashRoute() || 'urun';
+// A path is a route plus an optional rest: liste/kopek/kuru, urun/orijen-six-fish-dog-2kg.
+const hashPath = () => { let h = ''; try { h = decodeURIComponent(location.hash); } catch(e){} h = h.replace(/^#\/?/, ''); return ROUTES.includes(h.split('/')[0]) ? h : null; };
+let CUR = 'urun', SUB = '';
+const SCROLL = {};
 const route = () => CUR;
-const setHash = (r, replace) => { try { if (replace) history.replaceState(null, '', '#/' + r); else history.pushState(null, '', '#/' + r); } catch(e){} };
-const go = (r, replace) => { pendingMove = null; CUR = ROUTES.includes(r) ? r : 'urun'; setHash(CUR, replace); render(true); };
-window.addEventListener('popstate', () => { const r = hashRoute(); if (r && r !== CUR) { pendingMove = null; CUR = r; render(true); } });
+const path = () => CUR + (SUB ? '/' + SUB : '');
+const setPath = p => {
+  const [r, ...rest] = String(p).split('/'); pendingMove = null;
+  CUR = ROUTES.includes(r) ? r : 'urun'; SUB = rest.join('/');
+  if (CUR === 'urun') {
+    const key = Object.keys(PDPS).find(k => PDPS[k].id === SUB);
+    if (key) { if (PDPS[key] !== curPdp()) S.gal = 0; S.pdp = PDPS[key].pet; S.recipe = key; }
+    SUB = curPdp().id;
+  }
+  if (CUR === 'liste') { const l = listAt(); if (l.pet !== 'all') S.pdp = l.pet; SUB = listPath(l.pet, l.form).slice(6); }
+};
+const setHash = replace => { const h = '#/' + path(); try { if (replace || location.hash === h) history.replaceState(null, '', h); else history.pushState(null, '', h); } catch(e){} };
+const go = (p, replace) => { $('#toast').hidden = true; SCROLL[path()] = window.scrollY; setPath(p); setHash(replace); render(true); };
+try { history.scrollRestoration = 'manual'; } catch(e){}
+const syncHash = () => { const p = hashPath(); if (!p || p === path()) return; SCROLL[path()] = window.scrollY; setPath(p); render(true); window.scrollTo(0, SCROLL[path()] || 0); };
+window.addEventListener('popstate', syncHash);
+window.addEventListener('hashchange', syncHash);
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#/"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(a.getAttribute('href').slice(2)); });
-window.addEventListener('hashchange', () => { const r = hashRoute(); if (r && r !== CUR) { pendingMove = null; CUR = r; render(true); } });
 
 /* ---------------- render ---------------- */
 let loading = false;
 function render(focus){
   const r = route();
   // guards
-  if (['plan','abonelik','odeme','onay'].includes(r) && !S.dog) { go('profil', true); return; }
-  if (['odeme'].includes(r) && !S.subDraft) { go('abonelik', true); return; }
+  if (r === 'odeme' && once()) { if (!cartCount()) { go('sepet', true); return; } }
+  else if (['plan','abonelik','odeme','onay'].includes(r) && !S.dog) { go('profil', true); return; }
+  if (r === 'odeme' && !once() && !S.subDraft) { go('abonelik', true); return; }
   if (r === 'onay' && !S.sub) { go('urun', true); return; }
+  if (r === 'siparis' && !S.order) { go('liste', true); return; }
   const app = $('#app');
   app.innerHTML = VIEWS[r]();
   BIND[r] && BIND[r]();
@@ -836,7 +971,8 @@ function render(focus){
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
   $('#nav-dog').toggleAttribute('aria-current', r === 'petim'); if (r==='petim') $('#nav-dog').setAttribute('aria-current','page');
   $('#nav-subs').toggleAttribute('aria-current', r === 'aboneliklerim'); if (r==='aboneliklerim') $('#nav-subs').setAttribute('aria-current','page');
-  const cc = $('#cart-count'); cc.hidden = !S.cart; cc.textContent = S.cart;
+  if (r === 'sepet') $('#nav-cart').setAttribute('aria-current','page'); else $('#nav-cart').removeAttribute('aria-current');
+  paintCartCount();
   renderDemo();
   if (focus && r === 'plan' && !loading && S.plan && !S.planError) track('plan_viewed');
   if (focus) { const h = $('h1', app); if (h) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } window.scrollTo(0,0); announce(t('screen',{s:h ? h.textContent : ''})); }
@@ -845,11 +981,106 @@ function render(focus){
 
 const VIEWS = {}, BIND = {};
 
+/* Breadcrumbs: [path, label] pairs. `here` marks the last one as the current page. */
+const crumbsHTML = (items, here) => `<nav class="crumbs" aria-label="${t('crL')}"><ol>${items.map(([p,l],i) => `<li><a href="#/${p}"${here && i === items.length-1 ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ol></nav>`;
+const PET_SLUG = {dog:'kopek', cat:'kedi', all:'tum'}, FORM_SLUG = {dry:'kuru', wet:'yas'};
+const keyOf = (o, v) => Object.keys(o).find(k => o[k] === v);
+const listAt = () => { const [a,b] = SUB.split('/'); return {pet:keyOf(PET_SLUG, a) || 'all', form:keyOf(FORM_SLUG, b) || null}; };
+const listPath = (pet, form) => 'liste' + (pet !== 'all' || form ? '/' + PET_SLUG[pet] : '') + (form ? '/' + FORM_SLUG[form] : '');
+const trail = (pet, form) => [['liste', t('crPet')], ...(pet !== 'all' ? [[listPath(pet), t(pet === 'cat' ? 'crCat' : 'crDog')]] : []), ...(form ? [[listPath(pet, form), t(form === 'wet' ? 'crWet' : 'crDry')]] : [])];
+
+/* Listing */
+const EXTRA = {
+  nochicken:p => { const x = PRODUCTS[p.pid]; return ![...x.contains, ...(x.maybe||[])].includes('chicken'); },
+  young:p => PRODUCTS[p.pid].stage !== 'adult'
+};
+const PLAN_IDS = ['dry','dryAlt','wet','catDry','catWet'];
+function listData(){
+  const {pet, form} = listAt(), d = S.dog, scope = Object.values(PDPS).filter(P => pet === 'all' || P.pet === pet);
+  const canFit = !!d && (pet === 'all' || pet === speciesOf(d));
+  // a filter that would keep everything or nothing is not offered
+  const useful = Object.keys(EXTRA).filter(k => { const n = scope.filter(EXTRA[k]).length; return n && n < scope.length; });
+  const on = S.lf.extra.filter(k => useful.includes(k));
+  let items = scope.filter(P => (!form || PRODUCTS[P.pid].kind === form) && on.every(k => EXTRA[k](P)) && (!canFit || !S.lf.fit || suits(P, d)));
+  if (S.lf.sort !== 'rec') items = items.slice().sort((a,b) => (unitPrice(a.pid) - unitPrice(b.pid)) * (S.lf.sort === 'up' ? 1 : -1));
+  return {pet, form, d, canFit, useful, on, items};
+}
+const countText = n => n === 1 ? t('listCount1') : t('listCount',{x:n});
+VIEWS.liste = () => {
+  const {pet, form, d, canFit, useful, on, items} = listData(), fit = canFit && S.lf.fit, tr = trail(pet, form);
+  const chip = (k, label, sel) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${sel}">${sel ? IC.check : ''}${label}</button>`;
+  const active = S.sub && S.sub.status !== 'cancelled', mine = d && S.plan && canFit, p = S.plan;
+  const nudge = active || (d && !mine) ? '' : `<li class="nudge s${3 - items.length % 3}"><h2>${mine ? t('nudgeT2',{n:esc(d.name)}) : t('nudgeT')}</h2><p>${mine ? t('nudgeP2',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can') + (p.dryG ? ' '+t('andW')+' '+p.dryG+' g' : '')}) : t('nudgeP')}</p><a class="btn btn-primary" href="#/${mine ? 'plan' : 'profil'}" id="list-plan">${t(mine ? 'pmSeePlan' : 'nudgeGo')}</a></li>`;
+  return `${tr.length > 1 ? crumbsHTML(tr, true) : ''}
+  <div class="stack">
+    <div class="list-head"><div><h1>${form ? t('h_'+pet+'_'+form) : tr[tr.length-1][1]}</h1><p class="small muted">${countText(items.length)}</p></div>
+      <div class="sort"><label for="sort">${t('sortL')}</label><select id="sort">${[['rec','sortRec'],['up','sortUp'],['down','sortDown']].map(([v,k]) => `<option value="${v}" ${S.lf.sort===v?'selected':''}>${t(k)}</option>`).join('')}</select></div></div>
+    ${canFit ? `<button type="button" class="fit" role="switch" aria-checked="${fit}" id="fit"><span class="avatar">${dogPic(d)}</span><span class="grow"><b>${t('fitOnly',{n:esc(d.name)})}</b><br><span class="muted">${t('fitSub')}</span></span><span class="knob"></span></button>` : ''}
+    <div class="chips" role="group" aria-label="${t('filtL')}">
+      ${[['all','chAll'],['dog','spDog'],['cat','spCat']].map(([v,k]) => `<a class="chip" href="#/${listPath(v, form)}" ${pet===v?'aria-current="true"':''}>${t(k)}</a>`).join('')}<span class="sep" aria-hidden="true"></span>
+      ${chip('dry', t('crDry'), form==='dry')}${chip('wet', t('crWet'), form==='wet')}${useful.map(k => chip(k, t(k==='young' ? (pet==='cat'?'chKitten':'chPuppy') : 'chNoChicken'), on.includes(k))).join('')}
+    </div>
+    ${items.length ? '' : `<div class="card empty">${IC.empty}<h2>${t('listNone')}</h2><button type="button" class="btn btn-ghost" id="clear-f" style="margin-top:12px">${t('clearF')}</button></div>`}
+    <ul class="grid">${items.map(P => `<li class="pc"><img src="${P.gal[0].src}" alt="" loading="lazy">${d && !fit && suits(P, d) ? `<span class="mini fit-tag">${t('fitTag',{n:esc(d.name)})}</span>` : ''}
+      <a href="#/urun/${P.id}">${pdpTitleOf(P)}</a><span class="amount">${fmtMoney(unitPrice(P.pid))}</span>${P.priceNote ? `<span class="xs muted">${t(P.priceNote)}</span>` : ''}${PLAN_IDS.includes(P.pid) ? `<span class="mini">${t('subBadge')}</span>` : ''}
+      <button type="button" class="btn btn-ghost btn-block" data-add="${P.pid}" aria-label="${t('addCart')}: ${esc(pdpTitleOf(P))}">${t('addCart')}</button></li>`).join('')}${nudge}</ul>
+  </div>`;
+};
+BIND.liste = () => {
+  if (BIND.liste.last !== path()) { BIND.liste.last = path(); track('listing_viewed', listAt()); }
+  const again = sel => { const x = $('.chips').scrollLeft; save(); render(); $('.chips').scrollLeft = x; const e = $(sel); if (e) e.focus({preventScroll:true}); announce(countText(listData().items.length)); };
+  $$('[data-f]').forEach(b => b.onclick = () => { const k = b.dataset.f, l = listAt();
+    if (FORM_SLUG[k]) { setPath(listPath(l.pet, l.form === k ? null : k)); setHash(); }
+    else S.lf.extra = S.lf.extra.includes(k) ? S.lf.extra.filter(x => x !== k) : [...S.lf.extra, k];
+    track('listing_filtered', {filter:k}); again(`[data-f="${k}"]`); });
+  const f = $('#fit'); if (f) f.onclick = () => { S.lf.fit = !S.lf.fit; track('listing_filtered', {filter:'suits_pet', on:S.lf.fit}); again('#fit'); };
+  $('#sort').onchange = e => { S.lf.sort = e.target.value; again('#sort'); };
+  const c = $('#clear-f'); if (c) c.onclick = () => { S.lf.extra = []; S.lf.fit = false; setPath(listPath(listAt().pet)); setHash(); again('h1'); };
+  $$('[data-add]').forEach(b => b.onclick = () => addToCart([[b.dataset.add, 1]], 'listing'));
+  const lp = $('#list-plan'); if (lp) lp.addEventListener('click', () => track('plan_started', {entry:'listing'}));
+};
+
+/* Cart */
+VIEWS.sepet = () => {
+  const ids = Object.keys(S.cart), n = cartCount(), c = cartTotals(), d = S.dog;
+  if (!n) return `<div class="narrow"><h1>${t('cartTitle')}</h1><div class="card empty">${IC.empty}<h2>${t('cartEmptyT')}</h2><p class="muted small">${t('cartEmptyP')}</p><a class="btn btn-primary" href="#/liste" style="margin-top:16px">${t('shop')}</a></div></div>`;
+  const active = S.sub && S.sub.status !== 'cancelled', mine = d && S.plan;
+  const row = id => { const P = pageFor(id), q = S.cart[id], nm = prodName(id); return `<li>${thumb(id, PRODUCTS[id].kind === 'wet' ? IC.can : IC.bag)}
+      <div>${P ? `<a class="nm" href="#/urun/${P.id}">${nm}</a>` : `<span class="nm">${nm}</span>`}<div class="row between" style="margin-top:4px"><b>${fmtMoney(unitPrice(id)*q)}</b>${q > 1 ? `<span class="xs muted">${t('each',{p:fmtMoney(unitPrice(id))})}</span>` : ''}</div></div>
+      <div class="row between"><div class="stepper" role="group" aria-label="${esc(t('qtyL',{n:nm}))}"><button type="button" data-c="${id}" data-d="-1" aria-label="${t('less1')}" ${q<=1?'disabled':''}>−</button><output>${q}</output><button type="button" data-c="${id}" data-d="1" aria-label="${t('more1')}" ${q>=MAX_QTY?'disabled':''}>+</button></div><button type="button" class="btn-text" data-rm="${id}" aria-label="${t('remove')}: ${esc(nm)}">${t('remove')}</button></div></li>`; };
+  return `<div style="margin-bottom:12px"><h1>${t('cartTitle')}</h1><p class="small muted">${n === 1 ? t('cartN1') : t('cartN',{x:n})} · <a href="#/liste">${t('keepShop')}</a></p></div>
+  <div class="cart">
+    <section class="card" aria-label="${t('orderItems')}"><ul class="cart-items">${ids.map(row).join('')}</ul></section>
+    <div class="cart-side">
+      ${active ? '' : `<section class="card" aria-labelledby="cn-h"><h2 id="cn-h">${t('cartNudgeT')}</h2><p class="small muted">${mine ? t('cartNudge',{n:esc(d.name)}) : t('cartNudge0')}</p><a class="btn btn-ghost btn-block" id="cart-plan" href="#/${mine ? 'abonelik' : 'profil'}" style="margin-top:12px">${t(mine ? 'pmSubscribe' : 'nudgeGo')}</a></section>`}
+      <section class="card" aria-labelledby="cs-h"><h2 id="cs-h">${t('orderSum')}</h2><div class="summary">
+        <div class="line"><span>${t('sub')}</span><span>${fmtMoney(c.sub)}</span></div>
+        <div class="line"><span>${t('ship')}</span><span>${c.ship ? fmtMoney(c.ship) : t('free')}</span></div>
+        ${c.ship ? `<p class="xs muted">${t('freeShipMore',{p:fmtMoney(FREE_FROM - c.sub + .01)})}</p>` : ''}
+        <div class="line total"><span>${t('total')}</span><span>${fmtMoney(c.total)}</span></div></div></section>
+      <div class="sticky-cta"><a class="btn btn-primary btn-block" href="#/odeme" id="checkout">${t('checkout')} · ${fmtMoney(c.total)}</a></div>
+    </div>
+  </div>`;
+};
+BIND.sepet = () => {
+  $$('[data-c]').forEach(b => b.onclick = () => { const id = b.dataset.c, dd = +b.dataset.d; S.cart[id] = Math.max(1, Math.min(MAX_QTY, S.cart[id] + dd)); track('cart_quantity_changed', {product:id, qty:S.cart[id]}); render();
+    const same = $(`[data-c="${id}"][data-d="${dd}"]`); (same.disabled ? $(`[data-c="${id}"][data-d="${-dd}"]`) : same).focus({preventScroll:true}); announce(`${S.cart[id]} · ${t('total')} ${fmtMoney(cartTotals().total)}`); });
+  $$('[data-rm]').forEach(b => b.onclick = () => { const before = JSON.stringify(S.cart); delete S.cart[b.dataset.rm]; track('cart_item_removed', {product:b.dataset.rm}); render(); const h = $('h1'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});
+    showToast(t('removed'), () => { S.cart = JSON.parse(before); track('undo', {action:'cart_remove'}); render(); }); });
+  const ch = $('#checkout'); if (ch) ch.onclick = () => { S.payFor = 'cart'; S.payStep = null; S.payError = false; track('checkout_started', {items:cartCount()}); };
+  const cp = $('#cart-plan'); if (cp) cp.addEventListener('click', () => track(S.dog ? 'subscription_setup_started' : 'plan_started', {entry:'cart'}));
+};
+const itemsText = cart => Object.entries(cart).map(([id,q]) => `<li>${q} × ${prodName(id)}</li>`).join('');
+VIEWS.siparis = () => { const o = S.order; return `<div class="narrow stack-l">
+    <div class="card success-hero"><div class="ring">${IC.check}</div><h1>${t('orderT')}</h1><p class="muted">${t('orderP',{d:fmtDate(o.day + 1)})}</p></div>
+    <section class="card"><dl class="kv"><dt>${t('orderItems')}</dt><dd><ul style="list-style:none;margin:0;padding:0">${itemsText(o.cart)}</ul></dd><dt>${t('addr')}</dt><dd>${t('addrVal')}</dd><dt>${t('payMethod')}</dt><dd>${esc(o.method)}</dd><dt>${t('orderPaid')}</dt><dd>${fmtMoney(o.paid)}</dd></dl></section>
+    <a class="btn btn-primary btn-block" href="#/liste">${t('keepShop')}</a></div>`; };
+
 /* PDP */
 VIEWS.urun = () => {
   const lowStock = S.sc.stock === 'low';
   const changed = S.sc.stock === 'changed';
-  const d = S.dog, K = pdpKey(), P = curPdp(), wrong = d && S.plan && speciesOf(d) !== K;
+  const d = S.dog, K = pdpKey(), P = curPdp(), pr = PRODUCTS[P.pid], wrong = d && S.plan && speciesOf(d) !== K;
   let mod;
   if (S.sub && S.sub.status !== 'cancelled') {
     mod = `<div class="dog-chip">${`<div class="avatar">${dogPic(S.dog)}</div>`}<div class="grow"><b>${t('pmActive')}</b><p class="small muted">${t('pmNext',{d:fmtDate(S.sub.next)})}</p></div></div>
@@ -859,22 +1090,22 @@ VIEWS.urun = () => {
       <div class="row" style="margin-top:12px"><a class="btn btn-ghost grow" href="#/plan">${t('pmSeePlan')}</a><button type="button" class="btn btn-primary grow" id="right-pdp">${t('seeRight',{n:esc(d.name)})}</button></div>`;
   } else if (d && S.plan) {
     const p = S.plan;
-    const other = P.dry === 'catWild';
-    const pdpLasts = p.swapped || other || !p.dryG ? '' : t('pmLasts',{d:Math.floor(P.g/p.dryG)}) + ' · ';
-    const flag = d.all.length && PRODUCTS[P.dry].contains.some(a => d.all.includes(a)) ? `<div class="alert warn" style="margin-top:10px">${IC.warn}<div>${t('allergyFlag',{n:esc(d.name),a:ALLERGEN[d.all.find(a=>PRODUCTS[P.dry].contains.includes(a))||d.all[0]][S.lang]})}</div></div>` : (p.stage === 'puppy' ? `<div class="alert info" style="margin-top:10px">${IC.info}<div>${t('puppyFlag',{n:esc(d.name)})}</div></div>` : '');
-    mod = `<div class="dog-chip"><div class="avatar">${dogPic(d)}</div><div class="grow"><b>${t('pmFor',{n:esc(d.name)})}</b><p class="small muted">${p.swapped || other ? prodName(p.dryId) + ' · ' : pdpLasts}${p.dryG ? t('perDay',{x:p.dryG+' g'}) : t('perDay',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can')})}</p>${pdpLasts && P.g !== PRODUCTS[p.dryId].g ? `<p class="xs muted">${t('pmBag',{kg:bagKg(p.dryId), d:p.dryDays})}</p>` : ''}</div></div>${flag}
+    const isWet = pr.kind === 'wet', other = P.dry !== canon(isWet ? p.wetId : p.dryId);
+    const pdpLasts = other || (!isWet && !p.dryG) ? '' : t('pmLasts',{d:isWet ? p.wetDays : Math.floor(P.g/p.dryG)}) + ' · ';
+    const flag = d.all.length && PRODUCTS[P.dry].contains.some(a => d.all.includes(a)) ? `<div class="alert warn" style="margin-top:10px">${IC.warn}<div>${t('allergyFlag',{n:esc(d.name),a:ALLERGEN[d.all.find(a=>PRODUCTS[P.dry].contains.includes(a))||d.all[0]][S.lang]})}</div></div>` : p.stage === 'puppy' && pr.stage === 'adult' ? `<div class="alert warn" style="margin-top:10px">${IC.warn}<div>${t('notPuppy',{n:esc(d.name)})}</div></div>` : pr.egg && d.all.includes('chicken') ? `<div class="alert warn" style="margin-top:10px">${IC.warn}<div><b>${t('eggT')}</b>${t('eggText',{n:esc(d.name)})}</div></div>` : (p.stage === 'puppy' ? `<div class="alert info" style="margin-top:10px">${IC.info}<div>${t('puppyFlag',{n:esc(d.name)})}</div></div>` : '');
+    mod = `<div class="dog-chip"><div class="avatar">${dogPic(d)}</div><div class="grow"><b>${t('pmFor',{n:esc(d.name)})}</b><p class="small muted">${other ? prodName(p.dryId) + ' · ' : pdpLasts}${p.dryG && (other || !isWet) ? t('perDay',{x:p.dryG+' g'}) : t('perDay',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can')})}</p>${pdpLasts && !isWet && P.g !== PRODUCTS[p.dryId].g ? `<p class="xs muted">${t('pmBag',{kg:bagKg(p.dryId), d:p.dryDays})}</p>` : ''}</div></div>${flag}
       <div class="row" style="margin-top:12px"><a class="btn btn-ghost grow" href="#/plan">${t('pmSeePlan')}</a><a class="btn btn-primary grow" href="#/abonelik">${t('pmSubscribe')}</a></div>`;
   } else {
     mod = `<ul class="benefits"><li>${IC.check}<span>${t('pmBen1')}</span></li><li>${IC.check}<span>${t('pmBen2')}</span></li><li>${IC.check}<span>${t('pmBen3')} ${sampleTag()} · <span class="premium-tag">PREMIUM</span> ${t('pmBen3p')}</span></li></ul>
       <a class="btn btn-primary btn-block" href="#/profil" id="pm-cta">${t('pmCta')}</a><p class="xs muted" style="text-align:center;margin-top:6px">${t('pmTime')}</p>`;
   }
-  return `<p class="crumbs">${t(P.k.crumbs)}</p>
+  return `${crumbsHTML(trail(K, pr.kind))}
   <div class="pdp">
-    <div><div class="gallery"><img id="gal-main" src="${P.gal[Math.min(S.gal||0, P.gal.length-1)].src}" alt="${P.gal[Math.min(S.gal||0, P.gal.length-1)].alt[S.lang]}"></div>${P.gal.length > 1 ? `<div class="thumbs" role="group" aria-label="${t('galLabel')}">${P.gal.map((g,i)=>`<button type="button" data-gal="${i}" aria-pressed="${i===(S.gal||0)}" aria-label="${t('galImg',{i:i+1,n:P.gal.length})}"><img src="${g.src}" alt=""></button>`).join('')}</div>` : ''}${P.note ? `<p class="xs muted" style="text-align:center;margin-top:8px">${t(P.note)}</p>` : ''}</div>
+    <div><div class="gallery"><img id="gal-main" src="${P.gal[Math.min(S.gal||0, P.gal.length-1)].src}" alt="${P.gal[Math.min(S.gal||0, P.gal.length-1)].alt[S.lang]}"></div>${P.gal.length > 1 ? `<div class="thumbs" role="group" aria-label="${t('galLabel')}">${P.gal.map((g,i)=>`<button type="button" data-gal="${i}" aria-pressed="${i===(S.gal||0)}" aria-label="${t('galImg',{i:i+1,n:P.gal.length})}"><img src="${g.src}" alt=""></button>`).join('')}</div>` : ''}${P.note ? `<p class="xs muted" style="text-align:center;margin-top:8px">${t(P.note,{g:P.g ? fmtNum(P.g/1000)+' kg' : ''})}</p>` : ''}</div>
     <div class="stack">
-      <div><p class="small muted">Orijen</p><h1>${t(P.k.title)}</h1></div>
-      ${K === 'cat' ? `<div><p class="small" id="recipe-l" style="font-weight:500;margin-bottom:6px">${t('recipe')}</p><div class="seg" role="radiogroup" aria-labelledby="recipe-l">${[['cat',t('recSix')],['catWild',t('recWild')]].map(([v,l]) => `<label><input type="radio" name="recipe" value="${v}" ${P === PDPS[v] ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div></div>` : ''}
-      <div><p class="price">${fmtMoney(P.price + (changed ? ALT_SELLER.delta : 0))}${sampleTag()}</p>${P.priceNote ? `<p class="xs muted" style="margin-top:4px">${t(P.priceNote)}</p>` : ''}</div>
+      <div><p class="small muted">${P.brand}</p><h1>${pdpTitleOf(P)}</h1></div>
+      ${P === PDPS.cat || P === PDPS.catWild ? `<div><p class="small" id="recipe-l" style="font-weight:500;margin-bottom:6px">${t('recipe')}</p><div class="seg" role="radiogroup" aria-labelledby="recipe-l">${[['cat',t('recSix')],['catWild',t('recWild')]].map(([v,l]) => `<label><input type="radio" name="recipe" value="${v}" ${P === PDPS[v] ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div></div>` : ''}
+      <div><p class="price">${fmtMoney(unitPrice(P.pid))}${sampleTag()}</p>${P.priceNote ? `<p class="xs muted" style="margin-top:4px">${t(P.priceNote)}</p>` : ''}</div>
       <p class="seller">${t('seller')}: <b>${changed ? ALT_SELLER.name : SELLER.name}</b> <span class="score" aria-label="${t('sellerScore')}">${scoreText(changed ? ALT_SELLER.score : SELLER.score)}</span></p>
       <div class="delivery">${IC.truck}<span><b>${t('tomorrow')}</b> · <span class="muted">${t('tomorrowSub')}</span></span></div>
       <span class="pill ${lowStock ? 'warn' : 'ok'}">${lowStock ? t('stockLow') : t('stockOk')}</span>
@@ -887,20 +1118,20 @@ VIEWS.urun = () => {
   </div>
   <section class="card" style="margin-top:16px" aria-label="${t('tabDesc')}">
     <div class="stack">
-      <h2>${t('tabDesc')}</h2>
+      ${P.k.desc ? `<h2>${t('tabDesc')}</h2>
       <p class="small">${t(P.k.desc)}</p>
       <h2>${t('benTitle')}</h2>
-      <ul class="benefits" style="margin:0">${P.k.ben.map(k => `<li>${IC.check}<span>${t(k)}</span></li>`).join('')}</ul>
+      <ul class="benefits" style="margin:0">${P.k.ben.map(k => `<li>${IC.check}<span>${t(k)}</span></li>`).join('')}</ul>` : ''}
       <h2>${t('attrs')}</h2>
-      <dl class="attr"><dt>${t('aWeight')}</dt><dd>${fmtNum(P.g/1000)} kg</dd><dt>${t('aForm')}</dt><dd>${t('aFormV')}</dd><dt>${t('aAge')}</dt><dd>${t('aAdult')}</dd><dt>${t('aSize')}</dt><dd>${t(P.k.size)}</dd><dt>${t('aTaste')}</dt><dd>${t(P.k.taste)}</dd><dt>${t('aGrain')}</dt><dd>${t('aGrainV')}</dd></dl>
+      <dl class="attr"><dt>${t('aWeight')}</dt><dd>${P.can ? t('pack12',{g:P.can}) : fmtNum(P.g/1000)+' kg'}</dd><dt>${t('aForm')}</dt><dd>${t(P.can ? 'aFormW' : 'aFormV')}</dd><dt>${t('aAge')}</dt><dd>${t(pr.stage === 'adult' ? 'aAdultOnly' : 'aAdult')}</dd><dt>${t('aSize')}</dt><dd>${t(P.k.size)}</dd><dt>${t('aTaste')}</dt><dd>${t(P.k.taste)}</dd><dt>${t('aGrain')}</dt><dd>${t('aGrainV')}</dd></dl>
     </div>
   </section>`;
 };
 BIND.urun = () => {
-  if (!BIND.urun.seen) { track('pdp_viewed', {product:curPdp().id, module: S.dog ? 'personalized' : 'invite'}); BIND.urun.seen = true; }
-  $$('[name=recipe]').forEach(r => r.onchange = () => { S.recipe = r.value; S.gal = 0; save(); track('recipe_viewed', {product:curPdp().id}); render(); const c = $('[name=recipe]:checked'); if (c) c.focus({preventScroll:true}); });
+  if (BIND.urun.seen !== curPdp().id) { track('pdp_viewed', {product:curPdp().id, module: S.dog ? 'personalized' : 'invite'}); BIND.urun.seen = curPdp().id; }
+  $$('[name=recipe]').forEach(r => r.onchange = () => { S.recipe = r.value; S.gal = 0; setPath('urun'); setHash(true); save(); track('recipe_viewed', {product:curPdp().id}); render(); const c = $('[name=recipe]:checked'); if (c) c.focus({preventScroll:true}); });
   const rp = $('#right-pdp'); if (rp) rp.onclick = () => { S.pdp = speciesOf(S.dog); S.recipe = null; track('matching_food_opened'); go('urun'); };
-  $('#add-cart').onclick = () => { S.cart++; save(); $('#cart-count').hidden = false; $('#cart-count').textContent = S.cart; track('add_to_cart_once'); showToast(t('added')); };
+  $('#add-cart').onclick = () => addToCart([[curPdp().pid, 1]], 'pdp');
   const c = $('#pm-cta'); if (c) c.addEventListener('click', () => track('plan_started', {entry:'pdp_module'}));
   document.querySelectorAll('[data-gal]').forEach(b => b.onclick = () => { S.gal = +b.dataset.gal; const g = curPdp().gal[S.gal], m = $('#gal-main'); m.src = g.src; m.alt = g.alt[S.lang]; document.querySelectorAll('[data-gal]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
 };
@@ -1029,7 +1260,7 @@ BIND.plan = () => {
   const rt = $('#retry'); if (rt) { rt.onclick = () => { S.planError = false; loading = true; render(true); }; return; }
   if (!BIND.plan.lastView || BIND.plan.lastView !== S.simDay + ':' + S.events.length) {}
   $$('[name=mix]').forEach(r => r.onchange = () => { S.wetShare = +r.value; setPlan(); track('plan_mix_changed', {wet_share:S.wetShare}); render(); $('[name=mix]:checked').focus(); announce(`${S.plan.kcal} kcal · ${fmtNum(S.plan.cans)} ${t('can')} · ${S.plan.dryG} g`); });
-  const b = $('#buy-once'); if (b) b.onclick = () => { S.cart++; track('add_to_cart_once', {from:'plan'}); render(); showToast(t('added')); };
+  const b = $('#buy-once'); if (b) b.onclick = () => { const p = S.plan, o = cadenceOptions(p).find(o => o.w === recommendCadence(p)); addToCart([[p.wetId, o.packs], ...(o.bags ? [[p.dryId, o.bags]] : [])], 'plan'); };
   const ts = $('#to-sub'); if (ts) ts.onclick = () => track('subscription_setup_started');
   const ep = $('#edit-prof'); if (ep) ep.onclick = () => { S.wizStep = 1; };
 };
@@ -1072,7 +1303,7 @@ VIEWS.abonelik = () => {
   </div>`;
 };
 BIND.abonelik = () => {
-  const tp = $('#to-pay'); if (tp) tp.onclick = () => { S.payStep = null; };
+  const tp = $('#to-pay'); if (tp) tp.onclick = () => { S.payFor = 'sub'; S.payStep = null; S.payError = false; };
   $$('[name=cad]').forEach(r => r.onchange = () => { S.subDraft.w = +r.value; track('cadence_selected',{weeks:S.subDraft.w, recommended: S.subDraft.w === recommendCadence(S.plan)}); render(); $('[name=cad]:checked').focus(); });
   $$('[name=start]').forEach(r => r.onchange = () => { S.subDraft.start = +r.value; render(); $('[name=start]:checked').focus(); });
 };
@@ -1085,6 +1316,10 @@ const unavailableHTML = () => `<section class="card stack" aria-labelledby="pn-h
       <ul class="small muted" style="margin:0;padding-left:18px;display:grid;gap:4px"><li>${t('pmBnpl')}</li><li>${t('pmCredit')}</li><li>${t('pmInst')}</li></ul>
     </section>`;
 const HP_BAL = 86.40;
+// The payment screen serves two jobs: a subscription and a one-time cart order.
+const once = () => S.payFor === 'cart';
+const payTotal = () => { if (once()) return cartTotals().total; const cur = cadenceOptions(S.plan).find(o => o.w === S.subDraft.w); return priceFor(S.plan, cur.packs, cur.bags).total; };
+const HP = () => S.useHp ? Math.min(HP_BAL, payTotal()) : 0;
 const methodLabel = m => m==='card' ? t('cardVal') : m==='card2' ? t('card2Val') : m==='newcard' && S.newCard ? `${S.newCard.brand} •••• ${S.newCard.last4}` : t('hepsipay');
 const bankOf = m => m==='card' ? 'Bonus (Garanti BBVA)' : m==='card2' ? 'Maximum (İş Bankası)' : t('yourBank');
 const cardPast = ex => { const [m,y] = ex.split('/').map(Number), d = dayDate(S.simDay); return 2000 + y < d.getFullYear() || (2000 + y === d.getFullYear() && m < d.getMonth() + 1); };
@@ -1096,20 +1331,19 @@ const cardFormHTML = () => `<form class="card stack" id="card-form" novalidate a
       <div class="field" style="flex:1"><label for="cf-exp">${t('cardExp')}</label><input type="text" id="cf-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="${t('expPh')}" maxlength="5" aria-describedby="cf-exp-e"><p class="err-msg" id="cf-exp-e" hidden>${IC.warn}${t('cardExpErr')}</p></div>
       <div class="field" style="flex:1"><label for="cf-cvc">${t('cardCvc')}</label><input type="text" id="cf-cvc" inputmode="numeric" autocomplete="cc-csc" maxlength="3" aria-describedby="cf-cvc-e"><p class="err-msg" id="cf-cvc-e" hidden>${IC.warn}${t('cardCvcErr')}</p></div>
     </div>
-    <label class="check"><input type="checkbox" id="cf-save" checked disabled><span>${t('cardSave')}<br><span class="xs muted">${t('cardSaveHint')}</span></span></label>
+    <label class="check"><input type="checkbox" id="cf-save" checked disabled><span>${t('cardSave')}<br><span class="xs muted">${t(once()?'cardSaveHintOnce':'cardSaveHint')}</span></span></label>
     <p class="xs muted">${t('protoNote')}</p>
     <div class="row" style="gap:8px"><button type="submit" class="btn btn-primary">${t('cardAdd')}</button><button type="button" class="btn btn-ghost" id="cf-cancel">${t('cardCancel')}</button></div>
   </form>`;
 VIEWS.odeme = () => {
   if (S.payStep === '3ds') return tdsHTML();
-  const p = S.plan, sd = S.subDraft, cur = cadenceOptions(p).find(o => o.w === sd.w);
-  const pr = priceFor(p, cur.packs, cur.bags);
+  const sd = S.subDraft, one = once(), total = payTotal();
   const exp = S.sc.pay === 'expired' && !S.cardFixed;
   if (exp && S.payMethod === 'card') S.payMethod = 'hepsipay';
   return `<div class="narrow stack-l">
-    <div><h1>${t('payTitle')}</h1><p class="muted small">${t('paySub')}</p></div>
-    ${S.payError ? `<div class="alert ${S.payError==='stopped'?'info':'err'}" id="pay-err" tabindex="-1">${S.payError==='stopped'?IC.info:IC.warn}<div><b>${t(S.payError==='stopped'?'tdsStop':'declined')}</b>${t(S.payError==='stopped'?'tdsStopText':'declinedText')}</div></div>` : ''}
-    <section class="card stack" aria-labelledby="pu-h"><h2 id="pu-h" class="small" style="margin:0">${t('pmUsable')}</h2>
+    <div><h1>${t('payTitle')}</h1><p class="muted small">${t(one?'paySubOnce':'paySub')}</p></div>
+    ${S.payError ? `<div class="alert ${S.payError==='stopped'?'info':'err'}" id="pay-err" tabindex="-1">${S.payError==='stopped'?IC.info:IC.warn}<div><b>${t(S.payError==='stopped'?'tdsStop':'declined')}</b>${t(S.payError==='stopped'?(one?'stopOnce':'tdsStopText'):(one?'declinedOnce':'declinedText'))}</div></div>` : ''}
+    <section class="card stack" aria-labelledby="pu-h"><h2 id="pu-h" class="small" style="margin:0">${t(one?'pmUsableOnce':'pmUsable')}</h2>
     <div class="opt-grid" role="radiogroup" aria-labelledby="pu-h">
       <label class="opt" ${exp?'aria-disabled="true"':''}><input type="radio" name="pm" value="card" ${S.payMethod==='card'?'checked':''} ${exp?'disabled':''}><span><b>${t('card')} · ${t('cardVal')}</b><br><span class="xs muted">${exp?`<span style="color:var(--err)">${t('expired')}</span>`:t('exp')}</span></span>${exp?'':`<span class="tag">${t('pmDefault')}</span>`}</label>
       <label class="opt"><input type="radio" name="pm" value="card2" ${S.payMethod==='card2'?'checked':''}><span><b>${t('card2')} · ${t('card2Val')}</b><br><span class="xs muted">${t('card2Exp')}</span></span></label>
@@ -1123,23 +1357,23 @@ VIEWS.odeme = () => {
     <section class="card"><label class="check" style="border:0;padding:0"><input type="checkbox" id="hp-use" ${S.useHp?'checked':''}><span><b>${t('hpUse')}</b><br><span class="xs muted">${t('hpBal')}</span></span></label></section>
     ${SHOW_UNAVAILABLE_METHODS ? unavailableHTML() : ''}
     <section class="card"><dl class="kv">
-      <dt>${t('freq')}</dt><dd>${t('every',{w:sd.w})}</dd>
+      ${one ? `<dt>${t('orderItems')}</dt><dd><ul style="list-style:none;margin:0;padding:0">${itemsText(S.cart)}</ul></dd>
+      <dt>${t('orderDel')}</dt><dd>${fmtDate(S.simDay+1)}</dd>
+      <dt>${t('total')}</dt><dd>${fmtMoney(total)}</dd>` : `<dt>${t('freq')}</dt><dd>${t('every',{w:sd.w})}</dd>
       <dt>${t('nextDel')}</dt><dd>${fmtDate(S.simDay+sd.start)}</dd>
-      <dt>${t('perDelivery')}</dt><dd>${fmtMoney(pr.total)}</dd>
-      ${S.useHp?`<dt>${t('hpLine')}</dt><dd>−${fmtMoney(HP_BAL)}</dd>`:''}
-      <dt><b>${S.payMethod==='hepsipay'?t('chargeW'):t('charge')}</b></dt><dd><b>${fmtMoney(pr.total-(S.useHp?HP_BAL:0))}</b></dd>
+      <dt>${t('perDelivery')}</dt><dd>${fmtMoney(total)}</dd>`}
+      ${S.useHp?`<dt>${t('hpLine')}</dt><dd>−${fmtMoney(HP())}</dd>`:''}
+      <dt><b>${S.payMethod==='hepsipay'?t('chargeW'):t('charge')}</b></dt><dd><b>${fmtMoney(total-HP())}</b></dd>
     </dl></section>
-    <div class="sticky-cta"><button type="button" class="btn btn-primary btn-block" id="pay-btn">${t('confirm')}</button></div>
+    <div class="sticky-cta"><button type="button" class="btn btn-primary btn-block" id="pay-btn">${t(one?'confirmOnce':'confirm')}</button></div>
   </div>`;
 };
 const tdsHTML = () => {
-  const p = S.plan, sd = S.subDraft, cur = cadenceOptions(p).find(o => o.w === sd.w);
-  const pr = priceFor(p, cur.packs, cur.bags);
   return `<div class="narrow stack-l">
     <section class="card stack" aria-labelledby="tds-h">
       <p class="xs muted" style="margin:0">${bankOf(S.payMethod)} · 3D Secure</p>
       <h1 id="tds-h" tabindex="-1">${t('tdsTitle')}</h1>
-      <dl class="kv"><dt>${t('tdsMerchant')}</dt><dd>Hepsiburada</dd><dt>${t('tdsAmt')}</dt><dd>${fmtMoney(pr.total-(S.useHp?HP_BAL:0))}</dd><dt>${t('tdsCard')}</dt><dd>${methodLabel(S.payMethod)}</dd></dl>
+      <dl class="kv"><dt>${t('tdsMerchant')}</dt><dd>Hepsiburada</dd><dt>${t('tdsAmt')}</dt><dd>${fmtMoney(payTotal()-HP())}</dd><dt>${t('tdsCard')}</dt><dd>${methodLabel(S.payMethod)}</dd></dl>
       <p class="small">${t('tdsSub',{bank:bankOf(S.payMethod)})}</p>
       <form id="tds-form" class="stack" novalidate>
         <div class="field"><label for="otp">${t('tdsCode')}</label><input type="text" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="otp-h otp-e"><p class="hint" id="otp-h">${t('tdsTime')}</p><p class="err-msg" id="otp-e" hidden>${IC.warn}${t('tdsErr')}</p></div>
@@ -1152,6 +1386,7 @@ const tdsHTML = () => {
 };
 const finishSub = () => {
   S.payError = false; S.payStep = null;
+  if (once()) { S.order = {cart:S.cart, day:S.simDay, method:methodLabel(S.payMethod), paid:payTotal()-HP()}; track('order_placed', {items:cartCount(), method:S.payMethod}); S.cart = {}; S.payFor = 'sub'; go('siparis', true); return; }
   const p = S.plan, sd = S.subDraft, cur = cadenceOptions(p).find(o => o.w === sd.w);
   S.sub = {status:'active', w:sd.w, next:S.simDay+sd.start, packs:cur.packs, bags:cur.bags, startDay:S.simDay, method:S.payMethod, altSeller:S.sc.stock==='changed', history:[]};
   S.subDraft = null;
@@ -1275,12 +1510,15 @@ BIND.petim = () => {
 
 /* Manage */
 let undoFn = null, toastTimer = null;
-function showToast(msg, undo){
+function showToast(msg, undo, label){
+  const bar = $('.sticky-cta'), top = bar ? bar.getBoundingClientRect().top : Infinity; // stay clear of a pinned button
+  $('#toast').style.bottom = (top < innerHeight && top > innerHeight/2 ? innerHeight - top + 4 : 24) + 'px';
+  $('#toast-undo').dataset.i = label || 'undo'; $('#toast-undo').textContent = t(label || 'undo');
   const el = $('#toast'); $('#toast-msg').textContent = msg; el.hidden = false;
   $('#toast-undo').hidden = !undo; undoFn = undo || null;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; undoFn = null; }, undo ? 5000 : 2500);
 }
-$('#toast-undo').onclick = () => { if (undoFn) { undoFn(); undoFn = null; $('#toast').hidden = true; } };
+$('#toast-undo').onclick = () => { if (undoFn) { const f = undoFn; undoFn = null; $('#toast').hidden = true; f(); } };
 
 VIEWS.aboneliklerim = () => {
   const s = S.sub;
@@ -1384,12 +1622,12 @@ function renderDemo(){
     <h3>${t('dTime')}</h3><p class="muted xs">${t('dDay',{d:S.simDay+' · '+fmtDate(S.simDay)})}</p>
     <div class="row" style="margin-top:6px"><button type="button" class="btn btn-ghost btn-sm grow" id="d-day">${t('dPlusDay')}</button><button type="button" class="btn btn-ghost btn-sm grow" id="d-week">${t('dPlusWeek')}</button></div>
     <h3>${t('dJump')}</h3>
-    <div class="seg cols-2">${[['urun','jPdp'],['profil','jWiz'],['plan','jPlan'],['abonelik','jSub'],['odeme','jPay'],['petim','jHub'],['aboneliklerim','jManage'],['iptal','jCancel']].map(([r,k]) => `<label><input type="radio" name="d-jump" value="${r}" ${route()===r?'checked':''}><span>${t(k)}</span></label>`).join('')}</div>
+    <div class="seg cols-2">${[['liste','jList'],['urun','jPdp'],['sepet','jCart'],['profil','jWiz'],['plan','jPlan'],['abonelik','jSub'],['odeme','jPay'],['petim','jHub'],['aboneliklerim','jManage'],['iptal','jCancel']].map(([r,k]) => `<label><input type="radio" name="d-jump" value="${r}" ${route()===r?'checked':''}><span>${t(k)}</span></label>`).join('')}</div>
     <h3>${t('dLog')}</h3><ol class="log" id="log"></ol>
     <button type="button" class="btn btn-ghost btn-sm btn-block" id="d-reset" style="margin-top:16px">${t('dReset')}</button>`;
   renderLog();
   $$('[name=d-profile]').forEach(r => r.onchange = () => { S.sc.profile = r.value; save(); });
-  $('#d-prefill').onclick = () => { S.sub = null; S.subDraft = null; S.inv = null; S.transStart = null; S.payError = false; S.payStep = null; S.wetShare = 0.3; S.lastWeightMsg = null; S.dog = Object.assign({}, PRESETS[S.sc.profile], {since:S.simDay}); S.draft = {}; S.wizStep = 1; setPlan(); S.netFailedOnce = false; S.pdp = speciesOf(S.dog); track('demo_profile_filled',{preset:S.sc.profile}); go('plan'); };
+  $('#d-prefill').onclick = () => { S.sub = null; S.subDraft = null; S.inv = null; S.transStart = null; S.payError = false; S.payStep = null; S.wetShare = 0.3; S.lastWeightMsg = null; S.dog = Object.assign({}, PRESETS[S.sc.profile], {since:S.simDay}); S.draft = {}; S.wizStep = 1; setPlan(); S.netFailedOnce = false; S.pdp = speciesOf(S.dog); S.recipe = null; track('demo_profile_filled',{preset:S.sc.profile}); go('plan'); };
   $$('[name=d-pdp]').forEach(r => r.onchange = () => { S.pdp = r.value; S.gal = 0; go('urun'); });
   $$('[name=d-stock]').forEach(r => r.onchange = () => { S.sc.stock = r.value; if (S.sub) S.sub.altSeller = r.value === 'changed'; render(); });
   $$('[name=d-pay]').forEach(r => r.onchange = () => { S.sc.pay = r.value; S.cardFixed = false; S.payError = false; if (r.value==='expired' && S.payMethod==='hepsipay') S.payMethod = 'card'; render(); });
@@ -1405,11 +1643,12 @@ function renderDemo(){
   $$('[name=d-jump]').forEach(r => r.onchange = () => {
     const to = r.value;
     if (['plan','abonelik','odeme','petim'].includes(to) && !S.dog) { S.dog = Object.assign({}, PRESETS[S.sc.profile], {since:S.simDay}); S.pdp = speciesOf(S.dog); S.plan = computePlan(S.dog, S.wetShare); }
+    if (to === 'odeme') { S.payFor = 'sub'; S.payStep = null; }
     if (to === 'odeme' && !S.subDraft) { S.subDraft = {w:recommendCadence(S.plan), start:3}; }
     if ((to === 'aboneliklerim' || to === 'iptal') && !S.sub && S.dog) {}
     go(to);
   });
-  $('#d-reset').onclick = () => { const lang = S.lang; try { localStorage.removeItem(KEY); } catch(e){} S = fresh(); S.lang = lang; BIND.urun.seen = false; BIND.petim.lastDay = undefined; go('urun'); };
+  $('#d-reset').onclick = () => { const lang = S.lang; try { localStorage.removeItem(KEY); } catch(e){} S = fresh(); S.lang = lang; BIND.urun.seen = false; BIND.liste.last = null; BIND.petim.lastDay = undefined; go('urun'); };
 }
 function renderLog(){
   const l = $('#log'); if (!l) return;
@@ -1425,7 +1664,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !demo.hidd
 $$('.lang button').forEach(b => b.onclick = () => { S.lang = b.dataset.lang; render(); });
 
 try { if (/export/.test(location.search)) document.body.classList.add('export'); } catch(e){}
-setHash(CUR, true);
+setPath(hashPath() || 'urun');
+setHash(true);
 render(false);
 })();
 </script>
