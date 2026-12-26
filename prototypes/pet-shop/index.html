@@ -156,6 +156,7 @@ p{margin:0}
 .gallery{aspect-ratio:1/1;background:#fff;border-radius:16px;display:grid;place-items:center;border:0;box-shadow:var(--e1);position:relative;overflow:hidden}
 .gallery svg{width:72%;height:auto}
 .gallery .note{position:absolute;bottom:8px;left:8px}
+.gallery{grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .gallery img{width:86%;height:86%;object-fit:contain}
 .thumbs{display:flex;gap:10px;margin-top:6px;overflow-x:auto;padding:4px}
 .thumbs button{flex:none;width:64px;height:64px;padding:0;border-radius:10px;background:#fff;border:1px solid #E4E4E8;cursor:pointer;overflow:hidden}
@@ -419,7 +420,7 @@ tr:{
  listCount:'{x} ürün gösteriliyor', listCount1:'1 ürün gösteriliyor', sortL:'Sırala', sortRec:'Önerilen', sortUp:'En düşük fiyat', sortDown:'En yüksek fiyat', chAll:'Tümü', petL:'Pet türü', filtL:'Filtreler', chNoChicken:'Tavuk eti içermeyen', chPuppy:'Yavruya uygun', chKitten:'Yavruya uygun',
  fitOnly:'{n} için uygun olanları göster', fitTag:'{n} için uygun', fitSub:'Pet türü, alerji ve yaşa göre', subBadge:'Abonelikte %5', listNone:'Bu filtrelerle eşleşen ürün yok.', clearF:'Filtreleri temizle',
  nudgeT:'Hangisi uygun, emin değil misin?', nudgeP:'Petinin yaşını, kilosunu ve alerjilerini gir. Günlük porsiyonu ve uygun mamayı gösterelim.', nudgeGo:'Plan oluştur', nudgeT2:'{n} için plan hazır', nudgeP2:'Günde {x}. Düzenli teslimatta her siparişte %5 indirim.', andW:'ve',
- aFormW:'Yaş mama', aAdultOnly:'Yetişkin', tRed:'Kırmızı et', tOrig:'Tavuk, hindi, balık', tTundra:'Sığır, yaban domuzu, bizon, kuzu, balık', tFish:'Balık', tLamb:'Kuzu, bal kabağı, yaban mersini', notPuppy:'Bu mama yetişkinler için. {n} için plan yavru maması kullanıyor.', pack12:'12 x {g} g',
+ aFormW:'Yaş mama', aAdultOnly:'Yetişkin', tRed:'Sığır, kuzu, domuz, balık', tRedCat:'Sığır, balık, yaban domuzu, bizon, kuzu, domuz', tGrass:'Ördek, tavuk, hindi, balık', tAcSmall:'Tavuk, hindi, balık', tAcRed:'Sığır, domuz, kuzu, balık', photoBig:'Fotoğraftaki paket daha büyük. Bu ürün {g}.', tOrig:'Tavuk, hindi, balık', tTundra:'Sığır, yaban domuzu, bizon, kuzu, balık', tFish:'Balık', tLamb:'Kuzu, bal kabağı, yaban mersini', notPuppy:'Bu mama yetişkinler için. {n} için plan yavru maması kullanıyor.', pack12:'12 x {g} g',
  viewCart:'Sepete git', cartTitle:'Sepetim', cartN:'{x} ürün', cartN1:'1 ürün', cartEmptyT:'Sepetin boş', cartEmptyP:'Eklediğin ürünler burada görünür.', shop:'Pet Shop\'a git', keepShop:'Alışverişe devam et', remove:'Kaldır', removed:'Sepetten kaldırıldı', each:'Adedi {p}', qtyL:'{n}, adet', less1:'Bir azalt', more1:'Bir artır',
  orderSum:'Sipariş özeti', freeShipMore:'{p} daha ekle, kargo ücretsiz olsun.', checkout:'Siparişi tamamla', cartNudgeT:'Bunu düzenli mi alıyorsun?', cartNudge:'{n} için planla abone olursan her teslimatta %5 indirim alırsın.', cartNudge0:'Petine özel bir planla ne kadar gerektiğini gör, abonelikte %5 indirim al.',
  paySubOnce:'Kartından bir kez çekim yapılır.', pmUsableOnce:'Ödeme yöntemleri', confirmOnce:'Ödemeyi yap', declinedOnce:'Bankan bu işlemi onaylamadı. Hepsipay ile ya da başka bir kartla tekrar dene. Sepetin duruyor.', stopOnce:'Kartından çekim yapılmadı. Tekrar deneyebilir ya da başka bir yöntem seçebilirsin. Sepetin duruyor.', cardSaveHintOnce:'Prototipte kart her zaman kaydedilir.',
@@ -559,7 +560,7 @@ en:{
  listCount:'Showing {x} products', listCount1:'Showing 1 product', sortL:'Sort by', sortRec:'Recommended', sortUp:'Lowest price', sortDown:'Highest price', chAll:'All', petL:'Type of pet', filtL:'Filters', chNoChicken:'No chicken meat', chPuppy:'Suits puppies', chKitten:'Suits kittens',
  fitOnly:'Show only food that suits {n}', fitTag:'Suits {n}', fitSub:'By type of pet, allergies and age', subBadge:'5% off with subscription', listNone:'No products match these filters.', clearF:'Clear filters',
  nudgeT:'Not sure which one fits?', nudgeP:'Enter your pet\'s age, weight and allergies. We\'ll show the daily portion and the right food.', nudgeGo:'Make a plan', nudgeT2:'Plan ready for {n}', nudgeP2:'{x} a day. Regular delivery takes 5% off every order.', andW:'and',
- aFormW:'Wet food', aAdultOnly:'Adult', tRed:'Red meat', tOrig:'Chicken, turkey, fish', tTundra:'Beef, wild boar, bison, lamb, fish', tFish:'Fish', tLamb:'Lamb, pumpkin, blueberry', notPuppy:'This food is for adults. {n}\'s plan uses puppy food.', pack12:'12 x {g} g',
+ aFormW:'Wet food', aAdultOnly:'Adult', tRed:'Beef, lamb, pork, fish', tRedCat:'Beef, fish, wild boar, bison, lamb, pork', tGrass:'Duck, chicken, turkey, fish', tAcSmall:'Chicken, turkey, fish', tAcRed:'Beef, pork, lamb, fish', photoBig:'Photo shows a larger pack. This product is {g}.', tOrig:'Chicken, turkey, fish', tTundra:'Beef, wild boar, bison, lamb, fish', tFish:'Fish', tLamb:'Lamb, pumpkin, blueberry', notPuppy:'This food is for adults. {n}\'s plan uses puppy food.', pack12:'12 x {g} g',
  viewCart:'View cart', cartTitle:'Cart', cartN:'{x} items', cartN1:'1 item', cartEmptyT:'Your cart is empty', cartEmptyP:'Anything you add shows up here.', shop:'Go to Pet Shop', keepShop:'Continue shopping', remove:'Remove', removed:'Removed from cart', each:'{p} each', qtyL:'{n}, quantity', less1:'One less', more1:'One more',
  orderSum:'Order summary', freeShipMore:'Add {p} more for free delivery.', checkout:'Check out', cartNudgeT:'Buying this regularly?', cartNudge:'Subscribe with {n}\'s plan and take 5% off every delivery.', cartNudge0:'A plan for your pet shows how much you need, and a subscription takes 5% off.',
  paySubOnce:'You are charged once.', pmUsableOnce:'Payment methods', confirmOnce:'Pay now', declinedOnce:'Your bank did not approve this payment. Try again with Hepsipay or another card. Your cart is still here.', stopOnce:'Your card was not charged. Try again or choose another method. Your cart is still here.', cardSaveHintOnce:'The prototype always saves the card.',
@@ -724,11 +725,18 @@ const PRODUCTS = {
   dryOrig:  {kind:'dry', kcalg:3.9, g:2000, price:2089.14, contains:['chicken'], stage:'all', tr:'Orijen Original Kuru Mama 2 kg', en:'Orijen Original Dry Food 2 kg', img:'img/orijen-original.webp'},
   dryTundra:{kind:'dry', kcalg:3.9, g:2000, price:3024.00, contains:['beef','lamb'], maybe:['chicken'], stage:'all', tr:'Orijen Tundra Kuru Mama 2 kg', en:'Orijen Tundra Dry Food 2 kg', img:'img/orijen-tundra.webp'},
   /* Cat food. Wet: 1,122 kcal/kg from Farmina, so 79 kcal per 70 g can; price is a Turkish retailer's single-can price x 12.
-     Dry: 4,070 kcal/kg is a retailer's figure, Orijen does not print one; price from a Turkish retailer. December 2026. */
+     Dry: 4,070 kcal/kg is from Orijen's EU product page; price from a Turkish retailer. December 2026. */
   catWet:   {kind:'wet', kcal:79, price:1260.00, contains:['lamb'], egg:true, stage:'adult', tr:'N&D Pumpkin Kuzu, Bal Kabağı & Yaban Mersini Kedi Yaş Mama 12x70 g', en:'N&D Pumpkin Lamb, Pumpkin & Blueberry Cat Wet Food 12x70 g', img:'img/nd-pumpkin-lamb-cat.webp'},
-  catDry:   {kind:'dry', kcalg:4.07, g:1800, price:2557.49, contains:[], stage:'all', tr:'Orijen Six Fish Kedi Kuru Mama 1,8 kg', en:'Orijen Six Fish Cat Dry Food 1.8 kg', img:'img/orijen-six-fish-cat.webp'},
+  catDry:   {kind:'dry', kcalg:4.07, g:1800, price:2557.49, contains:[], stage:'all', tr:'Orijen Six Fish Kedi Kuru Mama 1,8 kg', en:'Orijen Six Fish Cat Dry Food 1.8 kg', img:'img/orijen-six-fish-cat-eu.webp'},
   /* Shown on the product page only, never put in a plan. 4,120 kcal/kg is from the maker's 2024 US product sheet.
      No Turkish listing was found, so the price is an estimate: the Six Fish price per kilo x 2.9. */
+  // One-off cat and dog foods. Prices from Turkish retailers, December 2026: zoo.com.tr, Markamama, KolayMama. Ingredients and energy from the makers' EU pages.
+  catOrig:  {kind:'dry', g:1800, price:2425.00, contains:['chicken'], stage:'all', tr:'Orijen Original Cat Kuru Mama 1,8 kg', en:'Orijen Original Cat Dry Food 1.8 kg', img:'img/orijen-original-cat.webp'},
+  catRed:   {kind:'dry', g:1800, price:3859.00, contains:['beef','lamb'], maybe:['chicken'], stage:'all', tr:'Orijen Regional Red Kedi Kuru Mama 1,8 kg', en:'Orijen Regional Red Cat Dry Food 1.8 kg', img:'img/orijen-regional-red-cat.webp'},
+  catPac:   {kind:'dry', g:1800, price:2660.00, contains:[], stage:'all', tr:'Acana Pacifica Kedi Kuru Mama 1,8 kg', en:'Acana Pacifica Cat Dry Food 1.8 kg', img:'img/acana-pacifica-cat.webp'},
+  catGrass: {kind:'dry', g:1800, price:2565.00, contains:['chicken'], stage:'all', tr:'Acana Grasslands Kedi Kuru Mama 1,8 kg', en:'Acana Grasslands Cat Dry Food 1.8 kg', img:'img/acana-grasslands-cat.webp'},
+  dryAcSmall:{kind:'dry', g:2000, price:1710.00, contains:['chicken'], stage:'adult', tr:'Acana Adult Small Breed Kuru Mama 2 kg', en:'Acana Adult Small Breed Dry Food 2 kg', img:'img/acana-small-breed.webp'},
+  dryAcRed: {kind:'dry', g:2000, price:1710.00, contains:['beef','lamb'], stage:'all', tr:'Acana Red Meat Kuru Mama 2 kg', en:'Acana Red Meat Dry Food 2 kg', img:'img/acana-red-meat.webp'},
   catWild:  {kind:'dry', kcalg:4.12, g:2900, price:4120.40, contains:[], stage:'all', tr:'Orijen Wild Reserve Kedi Kuru Mama 2,9 kg', en:'Orijen Wild Reserve Cat Dry Food 2.9 kg', img:'img/orijen-wild-reserve-cat.webp'}
 };
 const SELLER = {name:'AKSUVETERİNERLİK', score:'9,7'};
@@ -736,6 +744,13 @@ const ALT_SELLER = {name:'PatiDepo', score:'9,4', delta:24.90};
 const ALLERGEN = {chicken:{tr:'tavuk',en:'chicken'}, beef:{tr:'sığır',en:'beef'}, grain:{tr:'tahıl',en:'grain'}, game:{tr:'av eti',en:'game meat'}, lamb:{tr:'kuzu',en:'lamb'}};
 // Bella (demo persona) has a photo; any other pet keeps the generic icon
 const dogPic = d => d && d.name === 'Bella' && d.breed === 'Jack Russell Terrier' ? '<img src="img/bella.webp" alt="">' : speciesOf(d) === 'cat' ? IC.cat : IC.dog;
+/* Gallery from Orijen's and Acana's own product pages (EU). shots(file, name, [extra views]) */
+const VIEW = {
+  back:{tr:'arkası, içerik ve besin değerleri', en:'back of the bag, with ingredients and nutrition'}, lifestyle:{tr:'yüzde 85 kaliteli hayvansal içerik', en:'85% quality animal ingredients'},
+  first5:{tr:'ilk 5 içerik', en:'first 5 ingredients'}, first6:{tr:'ilk 6 içerik çiğ balık', en:'first 6 ingredients are raw fish'}, wholeprey:{tr:'WholePrey içerikleri', en:'WholePrey ingredients'},
+  kibble:{tr:'mama tanesi, 14 mm', en:'kibble, 14 mm'}, fresh:{tr:'taze ya da çiğ sığır ve domuz eti', en:'fresh or raw beef and pork'}
+};
+const shots = (file, name, views, front) => [{src:`img/${front || file}.webp`, alt:{tr:`${name} paketinin önü`, en:`Front of the ${name} bag`}}, ...views.map(v => ({src:`img/${file}-${v}.webp`, alt:{tr:`${name}: ${VIEW[v].tr}`, en:`${name}: ${VIEW[v].en}`}}))];
 const GAL = [
   {src:'img/orijen-small-breed.webp', alt:{tr:'Orijen Small Breed 4,5 kg paketinin önü', en:'Front of the Orijen Small Breed 4.5 kg bag'}},
   {src:'img/orijen-sb-back.webp', alt:{tr:'Paketin arkası: içerik oranları ve besin değerleri', en:'Back of the bag: ingredient shares and nutrition facts'}},
@@ -747,13 +762,19 @@ const GAL = [
 const PDPS = {
   dog:{pet:'dog', pid:'dry45', brand:'Orijen', g:4500, dry:'dry', gal:GAL, id:'orijen-small-breed-4.5kg', k:{title:'pdpTitle',desc:'descText',ben:['ben1','ben2','ben3','ben4'],taste:'aGame',size:'aSizeV'}},
   dogSmall:{pet:'dog', pid:'dry', brand:'Orijen', g:1800, dry:'dry', gal:[{src:GAL[0].src, alt:{tr:'Orijen Small Breed paketinin önü', en:'Front of the Orijen Small Breed bag'}}, ...GAL.slice(1)], id:'orijen-small-breed-1.8kg', k:{desc:'descText',ben:['ben1','ben2','ben3','ben4'],taste:'aGame',size:'aSizeV'}},
-  dogFish:{pet:'dog', pid:'dryAlt', brand:'Orijen', g:2000, dry:'dryAlt', gal:[{src:'img/orijen-six-fish.webp', alt:{tr:'Orijen Six Fish köpek maması paketinin önü', en:'Front of the Orijen Six Fish dog food bag'}}], id:'orijen-six-fish-dog-2kg', k:{taste:'tFish',size:'cSize'}},
-  dogRed:{pet:'dog', pid:'dryRed', brand:'Orijen', g:2000, dry:'dryRed', gal:[{src:'img/orijen-regional-red.webp', alt:{tr:'Orijen Regional Red köpek maması paketinin önü', en:'Front of the Orijen Regional Red dog food bag'}}], id:'orijen-regional-red-2kg', k:{taste:'tRed',size:'cSize'}},
+  dogFish:{pet:'dog', pid:'dryAlt', brand:'Orijen', g:2000, dry:'dryAlt', gal:shots('orijen-six-fish', 'Orijen Six Fish', ['back','first6','wholeprey']), id:'orijen-six-fish-dog-2kg', k:{taste:'tFish',size:'cSize'}},
+  dogRed:{pet:'dog', pid:'dryRed', brand:'Orijen', g:2000, dry:'dryRed', gal:shots('orijen-regional-red', 'Orijen Regional Red', ['back','lifestyle','first5']), id:'orijen-regional-red-2kg', k:{taste:'tRed',size:'cSize'}},
   dogOrig:{pet:'dog', pid:'dryOrig', brand:'Orijen', g:2000, dry:'dryOrig', gal:[{src:'img/orijen-original.webp', alt:{tr:'Orijen Original köpek maması paketinin önü', en:'Front of the Orijen Original dog food bag'}}], id:'orijen-original-dog-2kg', k:{taste:'tOrig',size:'cSize'}},
   dogTundra:{pet:'dog', pid:'dryTundra', brand:'Orijen', g:2000, dry:'dryTundra', gal:[{src:'img/orijen-tundra.webp', alt:{tr:'Orijen Tundra köpek maması paketinin önü', en:'Front of the Orijen Tundra dog food bag'}}], id:'orijen-tundra-dog-2kg', k:{taste:'tTundra',size:'cSize'}},
+  dogAcSmall:{pet:'dog', pid:'dryAcSmall', brand:'Acana', g:2000, dry:'dryAcSmall', gal:shots('acana-small-breed', 'Acana Adult Small Breed', ['back']), note:'photoBig', id:'acana-adult-small-breed-2kg', k:{taste:'tAcSmall',size:'aSizeV'}},
+  dogAcRed:{pet:'dog', pid:'dryAcRed', brand:'Acana', g:2000, dry:'dryAcRed', gal:shots('acana-red-meat', 'Acana Red Meat', ['back','kibble','fresh']), note:'photoBig', id:'acana-red-meat-2kg', k:{taste:'tAcRed',size:'cSize'}},
   dogWet:{pet:'dog', pid:'wet', brand:'N&D', can:140, dry:'wet', gal:[{src:'img/nd-pumpkin-lamb-mini.webp', alt:{tr:'N&D Pumpkin Kuzu Mini yaş mama kutusu', en:'Can of N&D Pumpkin Lamb Mini wet food'}}], id:'nd-pumpkin-lamb-mini-12x140g', k:{taste:'tLamb',size:'aSizeV'}},
-  cat:{pet:'cat', pid:'catDry', brand:'Orijen', g:1800, dry:'catDry', gal:[{src:'img/orijen-six-fish-cat.webp', alt:{tr:'Orijen Six Fish kedi maması paketinin önü, 5,4 kg', en:'Front of the Orijen Six Fish cat food bag, 5.4 kg pack'}}], note:'photoNote', id:'orijen-six-fish-cat-1.8kg', k:{title:'cTitle',desc:'cDesc',ben:['cBen1','cBen2','cBen3','cBen4'],taste:'cTaste',size:'cSize'}},
-  catWild:{pet:'cat', pid:'catWild', brand:'Orijen', g:2900, dry:'catWild', gal:[{src:'img/orijen-wild-reserve-cat.webp', alt:{tr:'Orijen Wild Reserve kedi maması paketinin önü, 2,9 kg', en:'Front of the Orijen Wild Reserve cat food bag, 2.9 kg'}}], priceNote:'wPrice', id:'orijen-wild-reserve-cat-2.9kg', k:{title:'wTitle',desc:'wDesc',ben:['wBen1','wBen2','wBen3','wBen4'],taste:'wTaste',size:'cSize'}},
+  cat:{pet:'cat', pid:'catDry', brand:'Orijen', g:1800, dry:'catDry', gal:shots('orijen-six-fish-cat', 'Orijen Six Fish', ['back','lifestyle','first6','wholeprey'], 'orijen-six-fish-cat-eu'), note:'photoNote', id:'orijen-six-fish-cat-1.8kg', k:{title:'cTitle',desc:'cDesc',ben:['cBen1','cBen2','cBen3','cBen4'],taste:'cTaste',size:'cSize'}},
+  catWild:{pet:'cat', pid:'catWild', brand:'Orijen', g:2900, dry:'catWild', gal:[{src:'img/orijen-wild-reserve-cat.webp', alt:{tr:'Orijen Wild Reserve kedi maması paketinin önü, 2,9 kg', en:'Front of the Orijen Wild Reserve cat food bag, 2.9 kg'}}, ...shots('orijen-wild-reserve-cat', 'Orijen Wild Reserve', ['back']).slice(1)], priceNote:'wPrice', id:'orijen-wild-reserve-cat-2.9kg', k:{title:'wTitle',desc:'wDesc',ben:['wBen1','wBen2','wBen3','wBen4'],taste:'wTaste',size:'cSize'}},
+  catOrigP:{pet:'cat', pid:'catOrig', brand:'Orijen', g:1800, dry:'catOrig', gal:shots('orijen-original-cat', 'Orijen Original Cat', ['back','lifestyle','first5','wholeprey']), note:'photoBig', id:'orijen-original-cat-1.8kg', k:{taste:'tOrig',size:'cSize'}},
+  catRedP:{pet:'cat', pid:'catRed', brand:'Orijen', g:1800, dry:'catRed', gal:shots('orijen-regional-red-cat', 'Orijen Regional Red', ['back','lifestyle','first5','wholeprey']), note:'photoBig', id:'orijen-regional-red-cat-1.8kg', k:{taste:'tRedCat',size:'cSize'}},
+  catPacP:{pet:'cat', pid:'catPac', brand:'Acana', g:1800, dry:'catPac', gal:shots('acana-pacifica-cat', 'Acana Pacifica', ['back']), note:'photoBig', id:'acana-pacifica-cat-1.8kg', k:{taste:'tFish',size:'cSize'}},
+  catGrassP:{pet:'cat', pid:'catGrass', brand:'Acana', g:1800, dry:'catGrass', gal:shots('acana-grasslands-cat', 'Acana Grasslands', ['back']), note:'photoBig', id:'acana-grasslands-cat-1.8kg', k:{taste:'tGrass',size:'cSize'}},
   catWetP:{pet:'cat', pid:'catWet', brand:'N&D', can:70, dry:'catWet', gal:[{src:'img/nd-pumpkin-lamb-cat.webp', alt:{tr:'N&D Pumpkin Kuzu kedi yaş maması kutusu', en:'Can of N&D Pumpkin Lamb cat wet food'}}], id:'nd-pumpkin-lamb-cat-12x70g', k:{taste:'tLamb',size:'cSize'}}
 };
 const speciesOf = d => d && d.species === 'cat' ? 'cat' : 'dog';
@@ -990,7 +1011,7 @@ VIEWS.liste = () => {
   const chip = (k, label, sel) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${sel}">${sel ? IC.check : ''}${label}</button>`;
   const active = S.sub && S.sub.status !== 'cancelled', mine = d && S.plan && canFit, p = S.plan;
   const nudge = active || (d && !mine) ? '' : `<li class="nudge s${3 - items.length % 3}"><h2>${mine ? t('nudgeT2',{n:esc(d.name)}) : t('nudgeT')}</h2><p>${mine ? t('nudgeP2',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can') + (p.dryG ? ' '+t('andW')+' '+p.dryG+' g' : '')}) : t('nudgeP')}</p><a class="btn btn-primary" href="#/${mine ? 'plan' : 'profil'}" id="list-plan">${t(mine ? 'pmSeePlan' : 'nudgeGo')}</a></li>`;
-  return `${crumbsHTML(tr, true)}
+  return `${tr.length > 1 ? crumbsHTML(tr, true) : ''}
   <div class="stack">
     <div class="list-head"><div><h1>${form ? t('h_'+pet+'_'+form) : tr[tr.length-1][1]}</h1><p class="small muted">${countText(items.length)}</p></div>
       <div class="sort"><label for="sort">${t('sortL')}</label><select id="sort">${[['rec','sortRec'],['up','sortUp'],['down','sortDown']].map(([v,k]) => `<option value="${v}" ${S.lf.sort===v?'selected':''}>${t(k)}</option>`).join('')}</select></div></div>
@@ -1080,7 +1101,7 @@ VIEWS.urun = () => {
   }
   return `${crumbsHTML(trail(K, pr.kind))}
   <div class="pdp">
-    <div><div class="gallery"><img id="gal-main" src="${P.gal[Math.min(S.gal||0, P.gal.length-1)].src}" alt="${P.gal[Math.min(S.gal||0, P.gal.length-1)].alt[S.lang]}"></div>${P.gal.length > 1 ? `<div class="thumbs" role="group" aria-label="${t('galLabel')}">${P.gal.map((g,i)=>`<button type="button" data-gal="${i}" aria-pressed="${i===(S.gal||0)}" aria-label="${t('galImg',{i:i+1,n:P.gal.length})}"><img src="${g.src}" alt=""></button>`).join('')}</div>` : ''}${P.note ? `<p class="xs muted" style="text-align:center;margin-top:8px">${t(P.note)}</p>` : ''}</div>
+    <div><div class="gallery"><img id="gal-main" src="${P.gal[Math.min(S.gal||0, P.gal.length-1)].src}" alt="${P.gal[Math.min(S.gal||0, P.gal.length-1)].alt[S.lang]}"></div>${P.gal.length > 1 ? `<div class="thumbs" role="group" aria-label="${t('galLabel')}">${P.gal.map((g,i)=>`<button type="button" data-gal="${i}" aria-pressed="${i===(S.gal||0)}" aria-label="${t('galImg',{i:i+1,n:P.gal.length})}"><img src="${g.src}" alt=""></button>`).join('')}</div>` : ''}${P.note ? `<p class="xs muted" style="text-align:center;margin-top:8px">${t(P.note,{g:P.g ? fmtNum(P.g/1000)+' kg' : ''})}</p>` : ''}</div>
     <div class="stack">
       <div><p class="small muted">${P.brand}</p><h1>${pdpTitleOf(P)}</h1></div>
       ${P === PDPS.cat || P === PDPS.catWild ? `<div><p class="small" id="recipe-l" style="font-weight:500;margin-bottom:6px">${t('recipe')}</p><div class="seg" role="radiogroup" aria-labelledby="recipe-l">${[['cat',t('recSix')],['catWild',t('recWild')]].map(([v,l]) => `<label><input type="radio" name="recipe" value="${v}" ${P === PDPS[v] ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div></div>` : ''}
