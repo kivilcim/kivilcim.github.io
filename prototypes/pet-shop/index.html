@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script data-goatcounter="https://kivilcim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<title>Feeding plan + subscription · Unofficial Hepsiburada pet shop concept</title>
+<style>
+:root{
+  --brand:#FF6000; --brand-strong:#FF6000; --brand-l:#FFF6F0; --brand-line:#FFE0CC;
+  --cta-1:#FF6000; --cta-2:#F25A00;
+  --ink:#26262B; --ink-2:#42424A; --ink-3:#676875;
+  --line:#EEEEF0; --ctrl:#878894; --bg:#F9F9FA; --sunken:#F7F7F8; --card:#FFFFFF;
+  --ok:#17784A; --ok-l:#EEF8F2; --warn:#8A5300; --warn-l:#FFF7E6; --err:#B4372E; --err-l:#FEF2F1;
+  --info:#2558B0; --info-l:#EEF4FD;
+  --r:12px; --r-s:6px; --r-in:10px;
+  --ease:cubic-bezier(.2,0,0,1);
+  --focus:0 0 0 2px #fff,0 0 0 4px #2558B0;
+  --e1:0 0 0 1px rgba(38,38,43,.06),0 1px 2px rgba(38,38,43,.05),0 2px 8px -4px rgba(38,38,43,.06);
+  --e2:0 0 0 1px rgba(38,38,43,.05),0 4px 12px -2px rgba(38,38,43,.08);
+  --e3:0 0 0 1px rgba(38,38,43,.05),0 12px 32px -8px rgba(38,38,43,.16);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --font: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-bottom:140px}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--info)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px #fff,0 0 0 4px #2558B0;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-60px;background:#fff;padding:8px 12px;z-index:100;border-radius:6px}
+.skip:focus{top:8px}
+
+/* concept banner */
+.concept{background:#F7F7F8;color:#42424A;border-bottom:1px solid #EEEEF0;font-size:12px;padding:6px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.concept strong{color:var(--ink);letter-spacing:.02em}
+.lang{display:inline-flex;background:#F7F7F8;border:1px solid #D9D9DE;border-radius:8px}
+.lang button{background:none;border:1px solid transparent;margin:-1px;border-radius:8px;color:#676875;padding:2px 14px;min-height:44px;min-width:44px;cursor:pointer;font-size:12px;font-weight:500;font-family:inherit}
+.lang button:focus-visible{outline:2px solid transparent;box-shadow:var(--focus)}
+.lang button[aria-pressed="true"]{background:#fff;border-color:#878894;color:#26262B;font-weight:600;box-shadow:0 1px 2px rgba(38,38,43,.06)}
+
+/* top bar */
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px}
+.wordmark{font-weight:800;font-size:22px;letter-spacing:-.03em;color:var(--brand);text-decoration:none;white-space:nowrap}
+.wordmark small{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-left:6px;vertical-align:middle}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:8px;padding:0 12px;min-height:40px;color:var(--ink-3);font-size:14px}
+.search span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.top-nav{display:flex;gap:4px}
+.icon-btn{background:none;border:0;min-width:44px;min-height:44px;border-radius:10px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;transition:background-color .12s var(--ease);color:var(--ink-2);text-decoration:none;position:relative;padding:2px 6px}
+.icon-btn:hover{background:var(--bg)}
+.icon-btn svg{width:22px;height:22px}
+.icon-btn[aria-current="page"]{color:var(--ink);font-weight:600}
+.icon-btn[aria-current="page"] svg{color:var(--brand)}
+.badge{position:absolute;top:0;right:2px;background:var(--brand);color:var(--ink);border-radius:999px;font-size:12px;font-weight:600;min-width:18px;min-height:18px;line-height:1.4;text-align:center;padding:0 5px}
+@media (max-width:640px){.search{display:none}.top-in{justify-content:space-between;gap:8px;padding:8px 12px}.wordmark{font-size:19px}.wordmark small{display:none}.top-nav{gap:0}.icon-btn{font-size:12px;padding:2px 4px}}
+
+/* layout */
+main{max-width:1120px;margin:0 auto;padding:16px 16px 120px}
+main:focus{outline:none}
+.crumbs{font-size:12px;color:var(--ink-3);margin:0 0 12px}
+.crumbs a{color:var(--ink-3);text-decoration:none}
+.card{background:var(--card);border:0;border-radius:16px;padding:24px;box-shadow:var(--e1)}
+.stack>*+*{margin-top:var(--s3)}
+.stack-l>*+*{margin-top:var(--s4)}
+.narrow{max-width:620px;margin:0 auto}
+h1{font-size:22px;line-height:28px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+b,strong{font-weight:600}
+h1:focus{outline:none}
+h2{font-size:18px;line-height:24px;font-weight:600;margin:0 0 8px}
+h3{font-size:16px;line-height:22px;font-weight:600;margin:0 0 4px}
+p{margin:0}
+.muted{color:var(--ink-3)}
+.small{font-size:14px;line-height:20px}
+.xs{font-size:12px}
+.row{display:flex;gap:var(--s3);align-items:center}
+.row.between{justify-content:space-between}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1}
+.sample{display:inline-block;font-size:12px;font-weight:600;color:var(--ink-3);border:1px dashed var(--ctrl);border-radius:999px;padding:0 8px;line-height:1.5;margin-left:6px;vertical-align:middle;letter-spacing:.02em}
+.new-tag{display:inline-block;font-size:12px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--brand);border-radius:999px;padding:1px 8px;line-height:1.4;letter-spacing:.02em;vertical-align:middle}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;transition:background .12s var(--ease),box-shadow .12s var(--ease);padding:6px 12px;border-radius:6px;border:1px solid transparent;font-weight:500;font-size:14px;line-height:24px;letter-spacing:0;cursor:pointer;text-decoration:none;box-shadow:0 1px 1px rgba(31,31,31,.08),0 2px 4px -2px rgba(31,31,31,.16),0 1px 5px -2px rgba(31,31,31,.16),inset 0 1px .5px rgba(255,255,255,.13)}
+.btn-primary{background:linear-gradient(180deg,var(--cta-1) 0%,var(--cta-2) 100%);color:#fff;box-shadow:0 1px 1px rgba(87,32,0,.12),0 2px 4px -2px rgba(87,32,0,.2),0 0 0 1px #F25A00,inset 0 1px .5px rgba(255,255,255,.13);font-size:16px;font-weight:600;letter-spacing:-0.01em}
+.btn-primary:hover{background:#F25A00}
+.btn:focus-visible,.btn-primary:focus-visible{box-shadow:var(--focus)}
+.btn-primary[disabled]{background:#EEEEF0;color:#676875;box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:#fff;color:#42424A;border-color:transparent;border-radius:6px;padding:0 14px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;box-shadow:0 0 0 1px rgba(38,38,43,.1)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-text{background:none;border:0;color:var(--info);font-weight:600;min-height:44px;padding:0 8px;cursor:pointer;border-radius:6px}
+.btn-danger{background:#fff;color:var(--err);border-color:transparent;border-radius:6px;padding:0 14px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;box-shadow:0 0 0 1px rgba(180,55,46,.3)}
+.btn-danger:hover{background:var(--err-l)}
+.btn-block{width:100%}
+.btn-sm{min-height:44px;padding:0 14px}
+
+/* PDP */
+.pdp{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:768px){.pdp{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}}
+.gallery{aspect-ratio:1/1;background:#fff;border-radius:16px;display:grid;place-items:center;border:0;box-shadow:var(--e1);position:relative;overflow:hidden}
+.gallery svg{width:72%;height:auto}
+.gallery .note{position:absolute;bottom:8px;left:8px}
+.gallery img{width:86%;height:86%;object-fit:contain}
+.thumbs{display:flex;gap:10px;margin-top:6px;overflow-x:auto;padding:4px}
+.thumbs button{flex:none;width:64px;height:64px;padding:0;border-radius:10px;background:#fff;border:1px solid #E4E4E8;cursor:pointer;overflow:hidden}
+.thumbs button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #26262B}
+.thumbs img{width:100%;height:100%;object-fit:contain;display:block}
+.rating{display:flex;align-items:center;gap:6px;font-size:14px}
+.stars{color:#F5B400;letter-spacing:1px}
+.price{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.02em}
+.seller{font-size:14px}
+.seller b{color:var(--info)}
+.score{background:var(--ok-l);color:var(--ok);border-radius:999px;padding:0 8px;font-size:12px;font-weight:600}
+.delivery{display:flex;gap:8px;align-items:center;font-size:14px}
+.delivery b{color:var(--ok)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;background:#EEEEF0;color:var(--ink-2)}
+.pill.warn{background:var(--warn-l);color:var(--warn)}
+.pill.ok{background:var(--ok-l);color:var(--ok)}
+.pill.err{background:var(--err-l);color:var(--err)}
+
+.plan-module{border:0;border-left:4px solid var(--brand);border-radius:16px;background:#fff;padding:20px;box-shadow:var(--e1)}
+.plan-module h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.benefits{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:8px;font-size:14px;line-height:20px}
+.benefits li{display:flex;gap:8px;align-items:flex-start}
+.benefits svg{flex:none;width:18px;height:18px;color:var(--brand-strong);margin-top:1px}
+.dog-chip{display:flex;gap:10px;align-items:center;background:var(--sunken);border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+.avatar{width:40px;height:40px;border-radius:50%;background:#FFD9BF;display:grid;place-items:center;flex:none}
+.avatar svg{width:26px;height:26px}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.attr{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.attr dt{color:var(--ink-3)}
+.attr dd{margin:0}
+
+/* wizard */
+.progress{display:flex;gap:6px;margin:8px 0 16px}
+.progress span{flex:1;height:6px;border-radius:3px;background:#E4E4E8}
+.progress span.on{background:var(--brand-strong)}
+.field{display:grid;gap:6px}
+.field label,.field legend{font-weight:600;font-size:14px}
+.field .hint{font-size:14px;line-height:20px;color:var(--ink-3)}
+.field .err-msg{font-size:14px;color:var(--err);display:flex;gap:6px;align-items:center}
+.err-msg[hidden]{display:none!important}
+input[type=text],input[type=number],select{min-height:48px;border:1px solid var(--ctrl);border-radius:var(--r-in);padding:0 14px;background:#fff;width:100%;font-size:16px;transition:border-color .12s var(--ease)}
+input[type=text]:hover,input[type=number]:hover,select:hover{border-color:#5E5F6B}
+input[type=text]:focus-visible,input[type=number]:focus-visible,select:focus-visible{border-color:var(--ink)}
+input[aria-invalid=true]{border-color:var(--err)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+fieldset.card>legend{float:left;width:100%;padding:0;margin:0 0 12px}fieldset.card>legend+*{clear:both}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;background:#F7F7F8;border:1px solid #D9D9DE;border-radius:8px}
+.seg label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;margin:-1px;border:1px solid transparent;border-radius:8px;cursor:pointer;padding:0 16px;font-weight:500;font-size:12px;line-height:20px;letter-spacing:0;color:var(--ink-3);background:transparent;margin:-1px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{font-weight:600;color:#26262B}
+.seg label:has(input:disabled){cursor:not-allowed}
+.seg input:disabled+span{color:#676875;text-decoration:line-through}
+.btn-ghost:disabled{background:#EEEEF0;color:#676875;box-shadow:none;cursor:not-allowed}
+.locked svg{flex:none}
+.metric .dots i{background:transparent;border-color:#7FD6A4}
+.metric .dots i.on{background:#7FD6A4}
+.plan-price{background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:14px;padding-top:4px}
+.plan-price span{color:var(--ink-3);font-size:12px;flex-basis:100%}
+.seg label:has(input:checked){border-color:#878894;background:#fff;box-shadow:0 1px 2px rgba(38,38,43,.06)}
+.seg label:has(input:focus-visible){box-shadow:var(--focus)}
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:10px;align-items:center;min-height:48px;border:1px solid #E4E4E8;border-radius:12px;padding:0 12px;background:#fff;cursor:pointer;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.check:has(input:checked){border-color:#FF6000;box-shadow:inset 0 0 0 .5px #FF6000,0 0 0 3px rgba(255,96,0,.12)}
+.check input,.opt input{appearance:none;-webkit-appearance:none;margin:0;width:20px;height:20px;border:1.5px solid var(--ctrl);background:#fff;display:inline-grid;place-content:center;flex:none;box-sizing:border-box;cursor:pointer;transition:border .15s var(--ease),background .15s var(--ease)}
+.check input[type=checkbox],.opt input[type=checkbox]{border-radius:6px}
+.check input[type=checkbox]:checked,.opt input[type=checkbox]:checked{background:#FF6000;border-color:#FF6000}
+.check input[type=checkbox]:checked::after,.opt input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.check input[type=radio],.opt input[type=radio]{border-radius:50%}
+.check input[type=radio]:checked,.opt input[type=radio]:checked{border:6px solid #FF6000}
+.check input:focus-visible,.opt input:focus-visible{outline:2px solid transparent;box-shadow:var(--focus)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:20px}
+.sticky-cta{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:16px 0 8px;margin-top:8px}
+
+/* plan */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--sunken);border:0;border-radius:12px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--ink-3)}
+.bowl{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin:6px 0}
+.bowl .w{background:var(--brand)}
+.bowl .d{background:#42424A}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--ink-2);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.prod{display:flex;gap:12px;align-items:flex-start}
+.thumb{width:56px;height:56px;border-radius:12px;background:var(--brand-l);flex:none;display:grid;place-items:center}
+.thumb svg{width:38px;height:38px}
+.thumb.ph{background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.alert{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;font-size:14px}
+.alert svg{flex:none;width:20px;height:20px;margin-top:1px}
+.alert.info{background:var(--info-l);color:#123E7A}
+.alert.warn{background:var(--warn-l);color:#5E3D00}
+.alert.err{background:var(--err-l);color:#7A1A14}
+.alert.ok{background:var(--ok-l);color:#0A5A2D}
+.alert b{display:block}
+.timeline{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.timeline li{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:center;font-size:14px}
+.mix{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#E4E4E8}
+.mix .n{background:var(--brand-strong)}
+.timeline li.today{font-weight:600}
+.disclaimer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:10px}
+
+/* subscription */
+.opt-grid{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid #E4E4E8;border-radius:12px;padding:12px;cursor:pointer;background:#fff;min-height:56px;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.opt:has(input:checked){border-color:#FF6000;background:#fff;box-shadow:inset 0 0 0 .5px #FF6000,0 0 0 3px rgba(255,96,0,.12)}
+.opt:has(input:focus-visible){box-shadow:var(--focus)}
+.opt .tag{margin-left:auto;font-size:12px;font-weight:600;color:var(--ok);background:var(--ok-l);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.opt[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.summary{display:grid;gap:6px;font-size:14px}
+.summary .line{display:flex;justify-content:space-between;gap:12px}
+.summary .total{font-weight:600;font-size:18px;line-height:24px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.disc{color:var(--ok)}
+.premium-tag{font-size:12px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:999px;padding:0 8px;line-height:1.5;letter-spacing:.04em}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--ctrl);border-radius:var(--r-in);overflow:hidden}
+.stepper button{width:44px;height:44px;border:0;background:#fff;font-size:20px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.stepper button:focus-visible{outline:2px solid transparent;box-shadow:inset 0 0 0 2px #2558B0}
+.stepper button:disabled{color:#A9AAB3;cursor:not-allowed}
+.stepper output{min-width:36px;text-align:center;font-weight:600}
+
+/* success */
+.success-hero{text-align:center;padding:24px 16px}
+.success-hero .ring{width:64px;height:64px;border-radius:50%;background:var(--ok-l);display:grid;place-items:center;margin:0 auto 12px}
+.success-hero svg{width:34px;height:34px;color:var(--ok)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0;font-weight:600}
+
+/* hub */
+.hub-head{display:flex;gap:12px;align-items:center}
+.hub-head .avatar{width:56px;height:56px}
+.meter{height:10px;background:#E4E4E8;border-radius:5px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--brand-strong)}
+.meter.low span{background:var(--err)}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#fff;border:1.5px solid var(--ok);box-sizing:border-box}
+.dots i.on{background:var(--ok);border-color:var(--ok)}
+.weight-row{display:flex;gap:8px;align-items:flex-end}
+.weight-row .field{flex:1}
+
+/* manage */
+.locked{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--ink-2)}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.action-grid .btn{min-height:52px;font-size:14px}
+.status{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+.status.active{background:var(--ok-l);color:var(--ok)}
+.status.paused{background:var(--warn-l);color:var(--warn)}
+.status.cancelled{background:#EEEEF0;color:var(--ink-3)}
+.status.failed{background:var(--err-l);color:var(--err)}
+.empty{text-align:center;padding:32px 16px}
+.empty svg{width:72px;height:72px;color:#A9AAB3}
+.radio-list{display:grid;gap:8px}
+
+/* skeleton */
+.sk{background:linear-gradient(90deg,#EEEEF0 25%,#F7F7F8 50%,#EEEEF0 75%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:8px}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+/* icon motion: Kivilcim's "Icons in motion" set (Lucide shapes, CSS motion), plays on hover / keyboard focus */
+.hi *{transform-box:view-box}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+:is(:hover,:focus-visible)>.a-check .e1{stroke-dasharray:1 2;animation:lc-check-d 1.6s ease-out infinite both}@keyframes lc-check-d{0%{stroke-dashoffset:1.02}40%,100%{stroke-dashoffset:0}}:is(:hover,:focus-visible)>.a-info>*{stroke-dasharray:1 2;animation:lc-info-d 2.6s ease-in-out infinite both}:is(:hover,:focus-visible)>.a-info .e2{animation-delay:0.10s}:is(:hover,:focus-visible)>.a-info .e3{animation-delay:0.20s}:is(:hover,:focus-visible)>.a-info .e4{animation-delay:0.30s}:is(:hover,:focus-visible)>.a-info .e5{animation-delay:0.40s}:is(:hover,:focus-visible)>.a-info .e6{animation-delay:0.50s}:is(:hover,:focus-visible)>.a-info .e7{animation-delay:0.60s}:is(:hover,:focus-visible)>.a-info .e8{animation-delay:0.70s}:is(:hover,:focus-visible)>.a-info .e9{animation-delay:0.80s}:is(:hover,:focus-visible)>.a-info .e10{animation-delay:0.90s}:is(:hover,:focus-visible)>.a-info .e11{animation-delay:1.00s}:is(:hover,:focus-visible)>.a-info .e12{animation-delay:1.10s}:is(:hover,:focus-visible)>.a-info .e13{animation-delay:1.20s}:is(:hover,:focus-visible)>.a-info .e14{animation-delay:1.30s}:is(:hover,:focus-visible)>.a-info .e15{animation-delay:1.40s}:is(:hover,:focus-visible)>.a-info .e16{animation-delay:1.50s}:is(:hover,:focus-visible)>.a-info .e17{animation-delay:1.60s}:is(:hover,:focus-visible)>.a-info .e18{animation-delay:1.70s}:is(:hover,:focus-visible)>.a-info .e19{animation-delay:1.80s}:is(:hover,:focus-visible)>.a-info .e20{animation-delay:1.90s}:is(:hover,:focus-visible)>.a-info .e21{animation-delay:2.00s}:is(:hover,:focus-visible)>.a-info .e22{animation-delay:2.10s}:is(:hover,:focus-visible)>.a-info .e23{animation-delay:2.20s}:is(:hover,:focus-visible)>.a-info .e24{animation-delay:2.30s}@keyframes lc-info-d{0%{stroke-dashoffset:1.02}55%,100%{stroke-dashoffset:0}}:is(:hover,:focus-visible)>.a-lock .e2{animation:lc-lock-s 2s ease-in-out infinite}:is(:hover,:focus-visible)>.a-lock .e1{transform-origin:12px 16px;animation:lc-lock-b 2s ease-in-out infinite}@keyframes lc-lock-s{0%,20%{transform:translateY(0)}35%,65%{transform:translateY(-3px)}84%{transform:translateY(.6px)}90%,100%{transform:translateY(0)}}@keyframes lc-lock-b{0%,82%{transform:scale(1)}87%{transform:scale(1.06,.94)}94%,100%{transform:scale(1)}}:is(:hover,:focus-visible)>.a-paw-print>*{animation:lc-paw-print-h 1.6s ease-in-out infinite}@keyframes lc-paw-print-h{0%,30%,60%,100%{transform:translateY(0)}15%,45%{transform:translateY(-2.5px)}}:is(:hover,:focus-visible)>.a-repeat>*{transform-origin:12px 12px;animation:lc-repeat-r 2s cubic-bezier(.6,0,.3,1) infinite}@keyframes lc-repeat-r{0%{transform:rotate(0)}60%,100%{transform:rotate(180deg)}}:is(:hover,:focus-visible)>.a-search>*{animation:lc-search-o 2s ease-in-out infinite;transform-origin:11px 11px}@keyframes lc-search-o{0%{transform:rotate(0) translate(0) rotate(0)}15%{transform:rotate(0) translate(2px) rotate(0)}85%{transform:rotate(360deg) translate(2px) rotate(-360deg)}100%{transform:rotate(360deg) translate(0) rotate(-360deg)}}:is(:hover,:focus-visible)>.a-shopping-cart>*{transform-origin:12px 20px;animation:lc-shopping-cart-c 2s ease-in-out infinite}@keyframes lc-shopping-cart-c{0%,80%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(3px) rotate(-3deg)}55%{transform:translateX(-2px) rotate(2deg)}}:is(:hover,:focus-visible)>.a-triangle-alert>*{transform-origin:12px 20px;animation:lc-triangle-exclamation-point-l 2s ease-in-out infinite}@keyframes lc-triangle-exclamation-point-l{0%,70%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-1.5px) rotate(-4deg)}55%{transform:translateY(0) rotate(1deg)}}:is(:hover,:focus-visible)>.a-truck>*{animation:lc-truck-c 3s ease-in-out infinite}@keyframes lc-truck-c{0%,10%{transform:translateX(0);opacity:1}45%{transform:translateX(16px);opacity:0}46%{transform:translateX(-16px);opacity:0}80%,100%{transform:translateX(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#26262B;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;z-index:60;box-shadow:var(--e3);max-width:calc(100% - 32px);font-size:14px}
+.toast .btn-text{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.toast[hidden]{display:none}
+
+/* demo panel */
+.demo-fab{background:#fff;color:var(--ink);border:1px solid var(--ctrl);border-radius:999px;min-height:44px;padding:0 14px;font-weight:600;font-size:12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.demo-fab .dot{background:var(--brand-strong)!important}
+.demo-fab .dot{width:8px;height:8px;border-radius:50%;background:#33D17A}
+.demo{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#141414;color:#EDEDED;z-index:70;overflow-y:auto;padding:16px;box-shadow:-8px 0 30px rgba(0,0,0,.3);font-size:13.5px}
+.demo[hidden]{display:none}
+.demo h2{color:#fff;font-size:16px}
+.demo h3{color:#FFB27F;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:18px 0 8px}
+.demo .seg{background:#1C1C1F;border-color:#55555E}
+.demo .seg label{background:#222;border-color:#3A3A3A;color:#EDEDED;min-height:44px;font-size:13px}
+.demo .seg label:has(input:checked){background:#3A2414;border-color:#FF8A3D;box-shadow:inset 0 0 0 1px #FF8A3D}
+.demo :focus-visible,.demo .seg label:has(input:focus-visible){box-shadow:0 0 0 2px #141414,0 0 0 4px #fff}
+.demo .seg input:checked+span{color:#fff}
+.demo .seg label{color:#EDEDED}
+.demo .seg.cols-2{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.demo .btn-ghost{background:#222;color:#EDEDED;border-color:#444}
+.demo .muted{color:#A8A8A8}
+.demo .close{position:absolute;top:8px;right:8px;background:none;border:0;color:#fff;min-width:44px;min-height:44px;font-size:22px;cursor:pointer;border-radius:8px}
+.metric{background:#1F1F1F;border:1px solid #333;border-radius:8px;padding:10px 12px;display:grid;gap:4px}
+.metric b{font-size:18px;color:#fff}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.log li{background:#1F1F1F;border-left:3px solid #555;padding:5px 8px;border-radius:4px;word-break:break-word}
+.log li.eng{border-left-color:#33D17A}
+.log time{color:#8A8A8A;margin-right:6px}
+.log .ev{color:#FFB27F}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.toggle-row input{width:22px;height:22px;accent-color:#FF8A3D}
+
+body.export .sticky-cta{position:static;background:none}
+footer.legal{max-width:1120px;margin:0 auto;padding:0 16px 96px;font-size:12px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<a class="skip" href="#app" data-i="skipLink">İçeriğe geç</a>
+<div class="concept" role="note">
+  <span><strong data-i="conceptTag">UNOFFICIAL CONCEPT</strong> · <span data-i="conceptText">Portfolyo için yeniden yorumlama. Hepsiburada ile bağlantılı değildir.</span></span>
+  <button type="button" class="demo-fab" id="demo-open" aria-controls="demo" aria-expanded="false"><span class="dot" aria-hidden="true"></span><span data-i="demoBtn">Demo paneli</span></button>
+  <span class="lang" role="group" aria-label="Language / Dil">
+    <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </span>
+</div>
+<header class="top">
+  <div class="top-in">
+    <a class="wordmark" href="#/urun" aria-label="hepsiburada concept, ana sayfa">hepsiburada<small>concept</small></a>
+    <div class="search" aria-hidden="true">
+      <svg width="18" height="18" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-search" data-lucide="search"><path class="e1" pathLength="1" d="m21 21-4.34-4.34"/><circle class="e2" pathLength="1" cx="11" cy="11" r="8"/></svg>
+      <span data-i="searchPh">Ürün, kategori veya marka ara</span>
+    </div>
+    <nav class="top-nav" aria-label="Hesap">
+      <a class="icon-btn" href="#/kopegim" id="nav-dog">
+        <svg aria-hidden="true" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-paw-print" data-lucide="paw-print"><circle class="e1" pathLength="1" cx="11" cy="4" r="2"/><circle class="e2" pathLength="1" cx="18" cy="8" r="2"/><circle class="e3" pathLength="1" cx="20" cy="16" r="2"/><path class="e4" pathLength="1" d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+        <span data-i="navDog">Köpeğim</span>
+      </a>
+      <a class="icon-btn" href="#/aboneliklerim" id="nav-subs">
+        <svg aria-hidden="true" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-repeat" data-lucide="repeat"><path class="e1" pathLength="1" d="m17 2 4 4-4 4"/><path class="e2" pathLength="1" d="M3 11v-1a4 4 0 0 1 4-4h14"/><path class="e3" pathLength="1" d="m7 22-4-4 4-4"/><path class="e4" pathLength="1" d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+        <span data-i="navSubs">Aboneliklerim</span>
+      </a>
+      <span class="icon-btn" aria-label="Sepet">
+        <svg aria-hidden="true" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-shopping-cart" data-lucide="shopping-cart"><path class="e1" pathLength="1" d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path class="e2" pathLength="1" d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle class="e3" pathLength="1" cx="18" cy="20" r="2"/><circle class="e4" pathLength="1" cx="8" cy="20" r="2"/></svg>
+        <span data-i="navCart">Sepetim</span>
+        <span class="badge" id="cart-count" hidden>0</span>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="alert-live" class="sr-only" role="alert"></div>
+
+<div class="toast" id="toast" role="status" hidden><span id="toast-msg"></span><button type="button" class="btn-text" id="toast-undo" data-i="undo">Geri al</button></div>
+
+<footer class="legal"><p data-i="legal">Bu prototip bağımsız bir portfolyo çalışmasıdır. Marka adları sahiplerine aittir. Porsiyon önerileri veteriner tavsiyesi değildir. © 2026 Kıvılcım Kökbil. Tüm hakları saklıdır. Bu konsept, akışları, ekranları ve metinleri yazılı izin olmadan Hepsiburada ya da başka bir perakendeci tarafından kullanılamaz, uyarlanamaz ve hayata geçirilemez.</p></footer>
+
+<aside class="demo" id="demo" hidden aria-labelledby="demo-title" role="dialog" aria-modal="false">
+  <button type="button" class="close" id="demo-close" aria-label="Kapat">×</button>
+  <h2 id="demo-title" data-i="demoTitle">Demo paneli</h2>
+  <p class="muted" data-i="demoIntro">Senaryoları değiştir, tüm durumları gör. Olay günlüğü engagement ölçümünü canlı gösterir.</p>
+  <div id="demo-body"></div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------------- i18n ---------------- */
+const STR = {
+tr:{
+ skipLink:'İçeriğe geç', conceptTag:'UNOFFICIAL CONCEPT', conceptText:'Portfolyo için yeniden yorumlama. Hepsiburada ile bağlantılı değildir.',
+ searchPh:'Ürün, kategori veya marka ara', navDog:'Köpeğim', navSubs:'Aboneliklerim', navCart:'Sepetim', undo:'Geri al',
+ legal:'Bu prototip bağımsız bir portfolyo çalışmasıdır. Marka adları sahiplerine aittir. Porsiyon önerileri veteriner tavsiyesi değildir. © 2026 Kıvılcım Kökbil. Tüm hakları saklıdır. Bu konsept, akışları, ekranları ve metinleri yazılı izin olmadan Hepsiburada ya da başka bir perakendeci tarafından kullanılamaz, uyarlanamaz ve hayata geçirilemez.',
+ demoBtn:'Demo paneli', demoTitle:'Demo paneli', demoIntro:'Senaryoları değiştir, tüm durumları gör. Olay günlüğü engagement ölçümünü canlı gösterir.',
+ sample:'örnek', newTag:'YENİ',
+ crumbs:'Pet Shop › Köpek › Köpek Maması › Kuru Mama',
+ pdpTitle:'Orijen Small Breed Tahılsız Küçük Irk Köpek Maması 4,5 kg', galLabel:'Ürün görselleri', galImg:'Görsel {i} / {n}',
+ seller:'Satıcı', sellerScore:'Satıcı puanı',
+ tomorrow:'Yarın kapında', tomorrowSub:'Tüm illerde ertesi gün teslimat',
+ stockLow:'Stok adedi 5 adetten az', stockOk:'Stokta',
+ addCart:'Sepete ekle', added:'Sepete eklendi',
+ pmTitle:'Köpeğine özel plan + abonelik', pmBen1:'Günlük porsiyonu ve paketin kaç gün yeteceğini gör', pmBen2:'Mama bitmeden düzenli teslimat, istediğin zaman ertele ya da atla', pmBen3:'Abonelikte %5 indirim', pmBen3p:'Premium ile +%5 ve ücretsiz kargo',
+ pmCta:'Plan oluştur', pmTime:'3 adım, yaklaşık 1 dakika',
+ pmFor:'{n} için plan hazır', pmLasts:'Bu paket {d} gün yeter', pmBag:'Abonelikte {kg} paket gelir, her biri {d} gün yeter.', pmSeePlan:'Planı gör', pmSubscribe:'Abone ol',
+ pmActive:'Aktif aboneliğin var', pmNext:'Sonraki teslimat: {d}', pmManage:'Aboneliği yönet',
+ allergyFlag:'{n} için uygun olmayabilir: {a} içeriyor', alternative:'Uygun alternatifi plana ekleyeceğiz.',
+ puppyFlag:'Bu ürün tüm yaşam evrelerine uygun. {n} için porsiyonu yavru ihtiyacına göre hesaplayacağız.',
+ tabDesc:'Ürün Açıklaması',
+ attrs:'Ürün bilgileri', aWeight:'Paket', aAge:'Yaş aralığı', aTaste:'İçerik', aAdult:'Tüm yaşam evreleri', aGame:'Hindi, tavuk, balık, bıldırcın', aForm:'Form', aFormV:'Kuru mama', aGrain:'Tahıl', aGrainV:'Tahılsız', aSize:'Irk boyutu', aSizeV:'Küçük ırk', benTitle:'Yararları', ben1:'İlk 5 içeriği taze ya da çiğ kümes hayvanı ve balık', ben2:'%39 ham protein, %18 ham yağ', ben3:'Küçük ağızlar için daha küçük mama tanesi', ben4:'Tahılsız tarif',
+ descText:'Küçük ırk köpekler için hazırlanan bu tarif; serbest dolaşan hindi ve tavuk eti, serbest avlanan balık ve bıldırcın içerir. Mama taneleri küçük köpeklerin kolayca yiyebileceği boyutta. Yavru ve yetişkin, tüm yaşam evrelerine uygundur.',
+ wizTitle:'Köpeğini tanıyalım', step:'Adım {a}/{b}',
+ s1:'Temel bilgiler', s2:'Vücut ve aktivite', s3:'Sağlık ve mevcut mama',
+ fName:'Adı', fNameErr:'Köpeğinin adını yaz.', fBreed:'Irkı', fBreedHint:'Bilmiyorsan "Karışık" seç.',
+ fAgeY:'Yaş (yıl)', fAgeM:'Ay', fAgeErr:'Geçerli bir yaş gir.',
+ fWeight:'Kilo (kg)', fWeightHint:'Küçük ırklar için genelde 1–10 kg.', fWeightErr:'1 ile 10 kg arasında bir değer gir.',
+ fAct:'Aktivite düzeyi', actLow:'Sakin', actNormal:'Normal', actHigh:'Hareketli',
+ fNeut:'Kısırlaştırıldı mı?', yes:'Evet', no:'Hayır',
+ fAll:'Alerjisi var mı?', allChicken:'Tavuk', allBeef:'Sığır', allGrain:'Tahıl', allNone:'Yok',
+ fNew:'Şu an farklı bir mama mı yiyor?', fNewHint:'Evet dersen kademeli geçiş takvimi hazırlarız.',
+ back:'Geri', next:'Devam', makePlan:'Planı oluştur',
+ calc:'Plan hesaplanıyor…', calcErr:'Plan şu anda hesaplanamadı.', calcErrSub:'Bağlantını kontrol edip tekrar dene. Girdiğin bilgiler korunuyor.', retry:'Tekrar dene',
+ planTitle:'{n} için beslenme planı', planSub:'{age} · {kg} kg · {act}',
+ kcalDay:'kcal / gün', wetDay:'yaş / gün', dryDay:'kuru / gün', can:'kutu', canOne:'kutu', g:'g',
+ mixTitle:'Kuru ve yaş dengesi', mixLess:'Daha az yaş', mixBal:'Dengeli', mixMore:'Daha çok yaş',
+ wet:'Yaş mama', dry:'Kuru mama',
+ inPlan:'Plandaki ürünler', lasts:'{d} gün yeter', perDay:'günde {x}',
+ openCan:'Açılan kutu', openCanText:'Günlük porsiyon tam kutuya denk gelmiyor. Açılan kutunun kalanını kapağı kapalı buzdolabında sakla ve 48 saat içinde tüket.',
+ openCanAssume:'Saklama süresi örnek bilgidir, ürün etiketine göre doğrulanmalı.',
+ bigPortion:'Günlük porsiyon 3 kutuyu aşıyor', bigPortionText:'Bu boyda bir köpek için kuru mama oranını artırmak daha pratik olabilir.',
+ transTitle:'7 günlük geçiş takvimi', transSub:'Yeni mamayı eskisiyle karıştırarak geç. Mide hassasiyetini azaltır.',
+ transDay:'{a}. gün', transPct:'%{p} yeni mama',
+ transAssume:'Takvim genel bir yaklaşımdır; veterinerinize danışın.',
+ allergyAlert:'Tavuk içeren kuru mama plandan çıkarıldı', allergyAlertText:'Yerine tavuk içermeyen, balıklı bir alternatif eklendi.',
+ puppyAlert:'Yavru ihtiyacına göre hesaplandı', puppyAlertText:'{n} henüz 12 aydan küçük. Plan daha yüksek enerji ihtiyacını, yavru yaş mamasını ve tüm yaşam evrelerine uygun kuru mamayı kullanıyor.',
+ seniorAlert:'Yaşlı köpek için daha düşük enerji', seniorAlertText:'{n} 10 yaşından büyük. Günlük kalori buna göre azaltıldı.',
+ disclaimer:'Veteriner tavsiyesi değildir. Hesap: dinlenme enerji ihtiyacı × yaşam evresi ve aktivite katsayısı.',
+ editProfile:'Profili düzenle', toSub:'Bu planla abone ol', buyOnce:'Tek seferlik sepete ekle',
+ subTitle:'Aboneliği kur', subSub:'{n} için plana göre önerildi',
+ cadence:'Teslimat sıklığı', every:'{w} haftada bir', recommended:'Önerilen', leftover:'{x} gün fazla',
+ shortfall:'{x} gün eksik kalır',
+ box:'Her teslimatta', packs:'{x} × 12\'li yaş mama', bags:'{x} × {kg} kuru mama',
+ firstDate:'İlk teslimat günü', addr:'Teslimat adresi', addrVal:'Ev · Moda Cad. No:12, Kadıköy / İstanbul',
+ sellerTitle:'Satıcı', sellerLowNote:'Bu satıcıda stok az. Teslimat günü stok yetmezse aynı ürünü başka satıcıdan göndermeyi önereceğiz.',
+ sellerAlt:'Alternatif satıcı: {s} · aynı ürün · {p}', sellerChanged:'Satıcı değişti', sellerChangedText:'{a} bu ürünü artık satmıyor. Aynı ürün {b} tarafından gönderilecek ({p}).',
+ sumTitle:'Teslimat başına özet', sub:'Ara toplam', subDisc:'Abonelik indirimi (%5)', premDisc:'Premium ek indirim (%5)', ship:'Kargo', free:'Ücretsiz', total:'Toplam',
+ premiumHint:'Premium üyesisin: ek indirim ve ücretsiz kargo uygulandı.', premiumNo:'Premium üyelerine ek %5 ve ücretsiz kargo.',
+ lockRule:'Her teslimattan 2 gün öncesine kadar değişiklik yapabilir, erteleyebilir ya da atlayabilirsin.',
+ toPay:'Ödemeye geç',
+ payTitle:'Ödeme yöntemi', paySub:'Ödeme her teslimattan önce otomatik çekilir. Çekimden 1 gün önce hatırlatma gönderilir.',
+ card:'Kayıtlı kart', cardVal:'Bonus •••• 4242', exp:'Son kullanma 08/28', expired:'Süresi doldu (11/26)', hepsipay:'Hepsipay Cüzdan', hepsipaySub:'Bakiye ₺1.250,00 · Yetmezse kalanı kayıtlı kartından çekilir',
+ expiredNote:'Bu kartın süresi dolmuş. Başka bir yöntem seç ya da kartını güncelle.',
+ pmUsable:'Abonelikte kullanılabilir', pmDefault:'Varsayılan', card2:'Kayıtlı kart', card2Val:'Maximum •••• 1881', card2Exp:'Son kullanma 03/27',
+ newCardT:'Yeni kart', walletBal:'Bakiye ₺1.250,00 · Yetmezse kalanı Bonus •••• 4242 kartından çekilir',
+ addCard:'Yeni kart ekle', cardNo:'Kart numarası', cardName:'Kart üzerindeki isim', cardExp:'Son kullanma (AA/YY)', cardCvc:'Güvenlik kodu (CVC)',
+ cardSave:'Kartı HepsiPay\'e kaydet', cardSaveHint:'Abonelik çekimleri için kartın kayıtlı olması gerekir.', cardAdd:'Kartı ekle', cardCancel:'Vazgeç',
+ cardNoErr:'16 haneli kart numarasını gir.', cardExpErr:'AA/YY biçiminde gir.', cardCvcErr:'3 haneli kodu gir.', cardNameErr:'Kart üzerindeki ismi gir.',
+ protoNote:'Prototip: bu alanlara girilen bilgiler hiçbir yere gönderilmez.', cardAdded:'Kart eklendi',
+ hpUse:'Hepsipara kullan', hpBal:'Kullanılabilir Hepsipara: ₺86,40 · Bu ödemede düşülür',
+ pmNot:'Abonelikte kullanılamayan yöntemler', pmNotSub:'Bu yöntemler tek seferlik siparişlerde geçerli. Her teslimatta otomatik çekim yapılamadığı için abonelikte gösterilmez.',
+ pmBnpl:'Hemen Al Sonra Öde (Hepsiburada Limiti)', pmCredit:'Alışveriş Kredisi', pmInst:'Kartla taksit',
+ hpLine:'Hepsipara', charge:'Karttan çekilecek', chargeW:'Cüzdandan ve karttan çekilecek',
+ tdsTitle:'3D Secure doğrulama', tdsSub:'{bank} cep telefonuna (+90 5•• ••• •• 47) gönderilen 6 haneli kodu gir.', tdsAmt:'Tutar', tdsMerchant:'İşyeri',
+ tdsCard:'Kart', yourBank:'Kartının bankası', tdsCode:'Doğrulama kodu', tdsErr:'6 haneli kodu gir.', tdsOk:'Onayla', tdsNo:'Kod gelmedi ya da işlemi reddet', tdsTime:'Kod 3 dakika geçerli.',
+ tdsNote:'Bu ekran bankanın sayfasıdır. Kart bilgilerin Hepsiburada ile paylaşılmaz.',
+ confirm:'Aboneliği başlat', paying:'Ödeme doğrulanıyor…',
+ declined:'Kart reddedildi', declinedText:'Bankan bu işlemi onaylamadı. HepsiPay ile ya da başka bir kartla tekrar dene. Aboneliğin taslak olarak kaydedildi.',
+ doneTitle:'Abonelik başladı', doneSub:'{n} için ilk teslimat {d} geliyor.',
+ nextDel:'İlk teslimat', changeUntil:'Değişiklik için son gün', freq:'Sıklık', perDelivery:'Teslimat başına',
+ remTitle:'Hatırlatmalar', remTrans:'Geçiş takvimi için günlük hatırlatma', remLeft:'Mama azalınca haber ver', remWeight:'Ayda bir kilo kontrolü', remPay:'Ödeme öncesi hatırlatma',
+ toHub:'Köpeğim sayfasına git', toManage:'Aboneliği yönet',
+ hubTitle:'{n}', hubSub:'Haftalık plan özeti',
+ thisWeek:'Bu hafta',
+ cansLeft:'Kalan yaş mama', cansLeftVal:'{x} / {y} kutu', runsOut:'Tahmini bitiş: {d}', nextArrives:'Sonraki teslimat {d} geliyor, mama yetecek.',
+ runsBefore:'Mama teslimattan {x} gün önce bitebilir.', bringForward:'Teslimatı öne al',
+ dryLeft:'Kalan kuru mama', noStock:'İlk teslimatın geldiğinde kalan mama burada görünür.', firstArrives:'İlk teslimat {d} geliyor. O zamana kadar mevcut mamasıyla devam et.', broughtFwd:'Teslimat {d} tarihine alındı', refitT:'Teslimat yeni plana uymuyor', refitText:'{w} haftalık teslimat için gereken: {box}. Teslimat başına {b} (şu an {a}).', refitGo:'Teslimatı güncelle', refitDone:'Teslimat yeni plana göre güncellendi', gramsLeft:'{x} g',
+ todayTrans:'Bugün geçişin {a}. günü', todayTransSub:'Kabın %{p}\'i yeni mama olsun.', transDone:'Geçiş tamamlandı',
+ weightQ:'Kilosu değişti mi?', weightQSub:'Son tartı: {kg} kg', update:'Güncelle',
+ weightUpdated:'Plan güncellendi: günde {a} kcal ({b})', weightSame:'Kilo aynı, plan değişmedi.',
+ noDogTitle:'Henüz köpek profili yok', noDogText:'Bir ürün sayfasından plan oluşturduğunda köpeğinin haftalık özeti burada görünür.',
+ goPdp:'Ürün sayfasına git',
+ viewPlan:'Planın tamamı', weekDots:'Son 4 hafta etkileşim',
+ manageTitle:'Aboneliklerim', noSubTitle:'Aktif aboneliğin yok', noSubText:'Plan oluşturup abone olduğunda teslimatlarını buradan yönetebilirsin.',
+ stActive:'Aktif', stPaused:'Duraklatıldı', stCancelled:'İptal edildi', stFailed:'Ödeme sorunu',
+ nextDelivery:'Sonraki teslimat', lockedUntil:'Bu teslimat kilitlendi. {d} tarihinden itibaren yeniden değişiklik yapabilirsin.', editableUntil:'{d} tarihine kadar değiştirilebilir',
+ postpone:'1 hafta ertele', skip:'Bu teslimatı atla', changeQty:'Miktarı değiştir', pause:'4 hafta duraklat', resume:'Devam ettir', cancel:'Aboneliği iptal et',
+ postponed:'Teslimat {d} tarihine ertelendi', skipped:'Bu teslimat atlandı. Sonraki: {d}', paused:'Abonelik 4 hafta duraklatıldı', resumed:'Abonelik devam ediyor',
+ qtyTitle:'Teslimat içeriği', save:'Kaydet', qtySaved:'Miktar güncellendi',
+ payMethod:'Ödeme yöntemi', updateCard:'Kartı güncelle', cardUpdated:'Kart güncellendi',
+ payWarn:'Kartının süresi doldu', payWarnText:'Sonraki teslimattan önce güncellemezsen teslimat beklemeye alınır.',
+ expiryWarn:'Son kullanma tarihi yakın stok', expiryWarnText:'Satıcının elindeki yaş mamanın son kullanma tarihine 3 ay var. Planına göre {d} günde tüketirsin, sorun yok. İstersen daha uzun tarihli stok için başka satıcı seçebilirsin.',
+ keep:'Böyle kalsın', otherSeller:'Başka satıcı seç', sellerSwitched:'Satıcı değiştirildi',
+ history:'Geçmiş teslimatlar', delivered:'Teslim edildi',
+ cancelTitle:'İptal etmeden önce', cancelSub:'Bir teslimatı atlayabilir ya da aboneliği duraklatabilirsin. İstersen doğrudan iptal edebilirsin.',
+ reasonQ:'Neden iptal ediyorsun? (isteğe bağlı)', r1:'Çok fazla mama birikti', r2:'Fiyat', r3:'Köpeğim bu mamayı sevmedi', r4:'Başka bir nedenle',
+ r1Tip:'Sıklığı uzatmak ya da bir teslimatı atlamak birikmeyi önler.', r2Tip:'Premium ile ek %5 indirim ve ücretsiz kargo alabilirsin.', r3Tip:'Planı başka bir tarifle güncelleyebilirsin.',
+ confirmCancel:'Yine de iptal et', keepSub:'Aboneliği koru', cancelled:'Abonelik iptal edildi. Planın Köpeğim sayfasında kalmaya devam ediyor.',
+ restart:'Yeniden abone ol',
+ dScenario:'Köpek profili', dAdult:'Yetişkin', dPuppy:'Yavru', dSenior:'Yaşlı', dAllergy:'Alerjili',
+ dStock:'Stok', dNormal:'Normal', dLow:'Az', dChanged:'Satıcı değişti', dExpiry:'SKT yakın',
+ dPay:'Ödeme', dOk:'Başarılı', dDeclined:'Reddedildi', dExpired:'Süresi doldu',
+ dNet:'Ağ', dFast:'Normal', dSlow:'Yavaş', dErr:'Hata (1 kez)',
+ dPremium:'Premium üye', dTime:'Zaman', dPlusDay:'+1 gün', dPlusWeek:'+1 hafta', dDay:'Simülasyon günü: {d}',
+ dPrefill:'Profili doldur', dReset:'Her şeyi sıfırla', dJump:'Ekrana git',
+ dMetric:'Ana metrik: haftalık aktif plan etkileşimi', dMetricVal:'{a} / {b} hafta aktif', dLog:'Olay günlüğü', dLogEmpty:'Henüz olay yok. Akışı kullandıkça olaylar burada görünür.',
+ dEngLegend:'Yeşil: ana metriğe sayılan olay',
+ jPdp:'Ürün sayfası', jWiz:'Profil', jPlan:'Plan', jSub:'Abonelik kurulumu', jPay:'Ödeme', jDone:'Onay', jHub:'Köpeğim', jManage:'Aboneliklerim', jCancel:'İptal',
+ lifePuppy:'{m} aylık yavru', lifeAdult:'{y} yaşında', lifeSenior:'{y} yaşında, yaşlı',
+ days:'{x} gün', today:'bugün', mixed:'Karışık',
+ mvTitle:'Mama teslimattan önce bitebilir', mvText:'Mama tahminen {r} günü bitiyor. Yeni teslimat {d} olur, yani {x} gün mamasız kalabilir.', mvFirst:'İlk teslimat {d} tarihine kayar. O zamana kadar evdeki mamanın yettiğinden emin ol.', mvFirstT:'Evde yeterli mama var mı?',
+ mvPost:'Yine de ertele', mvSkip:'Yine de atla', mvPause:'Yine de duraklat', mvKeep:'{d} teslimatını koru', nextIfPaused:'Duraklatma bitince ilk teslimat', pausedUntil:'{d} tarihine kadar duraklatıldı, sonra kendiliğinden devam eder.', finalDel:'{d} teslimatı kilitli olduğu için yine de gelecek. Sonrasında teslimat yok.', refitLocked:'Sıradaki teslimat kilitli. Güncellemeyi {d} tarihinden itibaren yapabilirsin.',
+ switchWaits:'Mama geçişi teslimatla başlar', switchWaitsText:'Yeni mama {d} geliyor. Karıştırmaya o gün %25 ile başla.', switchNoSub:'Yeni mama geldiğinde karıştırmaya %25 ile başla.',
+ planPrice:'{w} haftada bir teslimat', planPriceVal:'{p} / teslimat', planPriceSub:'%5 abonelik indirimi dahil', planPriceSubP:'Abonelik ve Premium indirimleri dahil',
+ mixNoLess:'Daha az yaş mama seçilemiyor: yarım kutu en küçük pratik porsiyon.', mixNoMore:'Daha çok yaş mama seçilemiyor: günlük kaloriyi aşar.', wet12:'12\'li paket',
+ cardExpPast:'Bu kartın süresi dolmuş. Geçerli bir kart gir.', expPh:'AA/YY', tdsStop:'Doğrulama tamamlanmadı', tdsStopText:'Kartından çekim yapılmadı. Tekrar deneyebilir ya da başka bir yöntem seçebilirsin. Aboneliğin taslak olarak kaydedildi.', closeL:'Kapat', accountL:'Hesap', last4:'Son 4 hafta',
+ gotoPlan:'Plan ekranı açıldı', screen:'{s} ekranı'
+},
+en:{
+ skipLink:'Skip to content', conceptTag:'UNOFFICIAL CONCEPT', conceptText:'A portfolio reinterpretation. Not affiliated with Hepsiburada.',
+ searchPh:'Search products, categories or brands', navDog:'My dog', navSubs:'Subscriptions', navCart:'Cart', undo:'Undo',
+ legal:'This prototype is an independent portfolio piece. Brand names belong to their owners. Portion suggestions are not veterinary advice. © 2026 Kıvılcım Kökbil. All rights reserved. This concept, its flows, screens and copy may not be used, adapted or built by Hepsiburada or any other retailer without written permission.',
+ demoBtn:'Demo panel', demoTitle:'Demo panel', demoIntro:'Switch scenarios to see every state. The event log shows engagement measurement live.',
+ sample:'sample', newTag:'NEW',
+ crumbs:'Pet Shop › Dog › Dog Food › Dry Food',
+ pdpTitle:'Orijen Small Breed Grain-Free Small Breed Dog Food 4.5 kg', galLabel:'Product images', galImg:'Image {i} of {n}',
+ seller:'Seller', sellerScore:'Seller score',
+ tomorrow:'At your door tomorrow', tomorrowSub:'Next-day delivery to all provinces',
+ stockLow:'Fewer than 5 left in stock', stockOk:'In stock',
+ addCart:'Add to cart', added:'Added to cart',
+ pmTitle:'A plan for your dog + subscription', pmBen1:'See the daily portion and how many days this pack lasts', pmBen2:'Regular delivery before food runs out; postpone or skip anytime', pmBen3:'5% off with subscription', pmBen3p:'+5% and free shipping with Premium',
+ pmCta:'Create a plan', pmTime:'3 steps, about 1 minute',
+ pmFor:'Plan ready for {n}', pmLasts:'This pack lasts {d} days', pmBag:'Subscriptions ship the {kg} bag, {d} days each.', pmSeePlan:'See plan', pmSubscribe:'Subscribe',
+ pmActive:'You have an active subscription', pmNext:'Next delivery: {d}', pmManage:'Manage subscription',
+ allergyFlag:'May not suit {n}: contains {a}', alternative:'We will add a suitable alternative to the plan.',
+ puppyFlag:'This food suits all life stages. We will size {n}\'s portion for a puppy.',
+ tabDesc:'Description',
+ attrs:'Product details', aWeight:'Pack', aAge:'Age range', aTaste:'Protein', aAdult:'All life stages', aGame:'Turkey, chicken, fish, quail', aForm:'Form', aFormV:'Dry food', aGrain:'Grain', aGrainV:'Grain-free', aSize:'Breed size', aSizeV:'Small breeds', benTitle:'Benefits', ben1:'First 5 ingredients are fresh or raw poultry and fish', ben2:'39% crude protein, 18% crude fat', ben3:'Smaller kibble for small mouths', ben4:'Grain-free recipe',
+ descText:'Made for small breeds with free-run turkey and chicken, wild-caught fish and quail. The kibble is sized for small mouths. Suitable for puppies and adults, all life stages.',
+ wizTitle:'Tell us about your dog', step:'Step {a} of {b}',
+ s1:'Basics', s2:'Body and activity', s3:'Health and current food',
+ fName:'Name', fNameErr:'Enter your dog\'s name.', fBreed:'Breed', fBreedHint:'Not sure? Choose "Mixed".',
+ fAgeY:'Age (years)', fAgeM:'Months', fAgeErr:'Enter a valid age.',
+ fWeight:'Weight (kg)', fWeightHint:'Small breeds are usually 1–10 kg.', fWeightErr:'Enter a value between 1 and 10 kg.',
+ fAct:'Activity level', actLow:'Calm', actNormal:'Normal', actHigh:'Active',
+ fNeut:'Neutered or spayed?', yes:'Yes', no:'No',
+ fAll:'Any allergies?', allChicken:'Chicken', allBeef:'Beef', allGrain:'Grain', allNone:'None',
+ fNew:'Is your dog on a different food now?', fNewHint:'If yes, we\'ll build a gradual transition schedule.',
+ back:'Back', next:'Continue', makePlan:'Create plan',
+ calc:'Calculating plan…', calcErr:'We couldn\'t calculate the plan right now.', calcErrSub:'Check your connection and try again. Your answers are saved.', retry:'Try again',
+ planTitle:'Feeding plan for {n}', planSub:'{age} · {kg} kg · {act}',
+ kcalDay:'kcal / day', wetDay:'wet / day', dryDay:'dry / day', can:'cans', canOne:'can', g:'g',
+ mixTitle:'Dry and wet balance', mixLess:'Less wet', mixBal:'Balanced', mixMore:'More wet',
+ wet:'Wet food', dry:'Dry food',
+ inPlan:'Products in the plan', lasts:'lasts {d} days', perDay:'{x} per day',
+ openCan:'Opened can', openCanText:'The daily portion isn\'t a whole number of cans. Keep the rest of an opened can covered in the fridge and use it within 48 hours.',
+ openCanAssume:'Storage time is sample information; confirm against the product label.',
+ bigPortion:'Daily portion is over 3 cans', bigPortionText:'For a dog this size, a higher dry share may be more practical.',
+ transTitle:'7-day transition schedule', transSub:'Mix the new food with the old one to ease the switch and reduce stomach upset.',
+ transDay:'Day {a}', transPct:'{p}% new food',
+ transAssume:'A general approach; check with your vet.',
+ allergyAlert:'Dry food with chicken removed from the plan', allergyAlertText:'Replaced with a chicken-free fish alternative.',
+ puppyAlert:'Sized for a puppy', puppyAlertText:'{n} is under 12 months. The plan uses a higher energy need, puppy wet food and a dry food made for all life stages.',
+ seniorAlert:'Lower energy for a senior dog', seniorAlertText:'{n} is over 10. Daily calories were reduced accordingly.',
+ disclaimer:'Not veterinary advice. Method: resting energy requirement × life stage and activity factor.',
+ editProfile:'Edit profile', toSub:'Subscribe with this plan', buyOnce:'Add to cart once',
+ subTitle:'Set up your subscription', subSub:'Recommended from {n}\'s plan',
+ cadence:'Delivery frequency', every:'Every {w} weeks', recommended:'Recommended', leftover:'{x} days spare',
+ shortfall:'{x} days short',
+ box:'Each delivery', packs:'{x} × 12-pack wet food', bags:'{x} × {kg} dry food',
+ firstDate:'First delivery date', addr:'Delivery address', addrVal:'Home · Moda Cad. No:12, Kadıköy / Istanbul',
+ sellerTitle:'Seller', sellerLowNote:'Stock is low at this seller. If it runs short on delivery day, we\'ll offer the same product from another seller.',
+ sellerAlt:'Alternative seller: {s} · same product · {p}', sellerChanged:'Seller changed', sellerChangedText:'{a} no longer sells this product. {b} will ship the same product ({p}).',
+ sumTitle:'Per-delivery summary', sub:'Subtotal', subDisc:'Subscription discount (5%)', premDisc:'Premium extra discount (5%)', ship:'Shipping', free:'Free', total:'Total',
+ premiumHint:'You\'re a Premium member: extra discount and free shipping applied.', premiumNo:'Premium members get an extra 5% and free shipping.',
+ lockRule:'You can change, postpone or skip up to 2 days before each delivery.',
+ toPay:'Continue to payment',
+ payTitle:'Payment method', paySub:'Payment is charged automatically before each delivery. We\'ll remind you 1 day before.',
+ card:'Saved card', cardVal:'Bonus •••• 4242', exp:'Expires 08/28', expired:'Expired (11/26)', hepsipay:'Hepsipay wallet', hepsipaySub:'Balance ₺1,250.00 · Any remainder is charged to your saved card',
+ expiredNote:'This card has expired. Choose another method or update your card.',
+ pmUsable:'Available for subscriptions', pmDefault:'Default', card2:'Saved card', card2Val:'Maximum •••• 1881', card2Exp:'Expires 03/27',
+ newCardT:'New card', walletBal:'Balance ₺1,250.00 · Any remainder is charged to Bonus •••• 4242',
+ addCard:'Add a new card', cardNo:'Card number', cardName:'Name on card', cardExp:'Expiry (MM/YY)', cardCvc:'Security code (CVC)',
+ cardSave:'Save card to HepsiPay', cardSaveHint:'Subscription charges need a saved card.', cardAdd:'Add card', cardCancel:'Cancel',
+ cardNoErr:'Enter the 16-digit card number.', cardExpErr:'Use MM/YY.', cardCvcErr:'Enter the 3-digit code.', cardNameErr:'Enter the name on the card.',
+ protoNote:'Prototype: nothing typed here is sent anywhere.', cardAdded:'Card added',
+ hpUse:'Use Hepsipara', hpBal:'Available Hepsipara: ₺86.40 · Deducted from this payment',
+ pmNot:'Not available for subscriptions', pmNotSub:'These work for one-off orders. They can\'t be charged automatically on every delivery, so subscriptions don\'t offer them.',
+ pmBnpl:'Buy now, pay later (Hepsiburada Limit)', pmCredit:'Shopping loan', pmInst:'Card instalments',
+ hpLine:'Hepsipara', charge:'Charged to card', chargeW:'Charged to wallet and card',
+ tdsTitle:'3D Secure verification', tdsSub:'Enter the 6-digit code {bank} sent to your phone (+90 5•• ••• •• 47).', tdsAmt:'Amount', tdsMerchant:'Merchant',
+ tdsCard:'Card', yourBank:'Your bank', tdsCode:'Verification code', tdsErr:'Enter the 6-digit code.', tdsOk:'Confirm', tdsNo:'No code, or decline this payment', tdsTime:'The code is valid for 3 minutes.',
+ tdsNote:'This is your bank\'s page. Your card details are not shared with Hepsiburada.',
+ confirm:'Start subscription', paying:'Verifying payment…',
+ declined:'Card declined', declinedText:'Your bank didn\'t approve this charge. Try again with HepsiPay or another card. Your subscription is saved as a draft.',
+ doneTitle:'Subscription started', doneSub:'{n}\'s first delivery arrives {d}.',
+ nextDel:'First delivery', changeUntil:'Last day to change', freq:'Frequency', perDelivery:'Per delivery',
+ remTitle:'Reminders', remTrans:'Daily reminder for the transition schedule', remLeft:'Tell me when food is running low', remWeight:'Monthly weight check', remPay:'Reminder before payment',
+ toHub:'Go to My dog', toManage:'Manage subscription',
+ hubTitle:'{n}', hubSub:'Weekly plan summary',
+ thisWeek:'This week',
+ cansLeft:'Wet food left', cansLeftVal:'{x} / {y} cans', runsOut:'Estimated to run out: {d}', nextArrives:'Next delivery arrives {d}; food will last.',
+ runsBefore:'Food may run out {x} days before delivery.', bringForward:'Bring delivery forward',
+ dryLeft:'Dry food left', noStock:'Food left appears here once your first delivery arrives.', firstArrives:'First delivery arrives {d}. Keep to the current food until then.', broughtFwd:'Delivery moved to {d}', refitT:'The delivery no longer fits the plan', refitText:'{w} weeks now needs {box}. {b} per delivery (now {a}).', refitGo:'Update delivery', refitDone:'Delivery updated to match the plan', gramsLeft:'{x} g',
+ todayTrans:'Day {a} of the transition', todayTransSub:'Make {p}% of the bowl new food today.', transDone:'Transition complete',
+ weightQ:'Has their weight changed?', weightQSub:'Last weigh-in: {kg} kg', update:'Update',
+ weightUpdated:'Plan updated: {a} kcal a day ({b})', weightSame:'Same weight; plan unchanged.',
+ noDogTitle:'No dog profile yet', noDogText:'When you create a plan from a product page, your dog\'s weekly summary appears here.',
+ goPdp:'Go to product page',
+ viewPlan:'Full plan', weekDots:'Engagement, last 4 weeks',
+ manageTitle:'Subscriptions', noSubTitle:'No active subscriptions', noSubText:'Once you create a plan and subscribe, you can manage deliveries here.',
+ stActive:'Active', stPaused:'Paused', stCancelled:'Cancelled', stFailed:'Payment issue',
+ nextDelivery:'Next delivery', lockedUntil:'This delivery is locked. You can make changes again from {d}.', editableUntil:'Editable until {d}',
+ postpone:'Postpone 1 week', skip:'Skip this delivery', changeQty:'Change quantity', pause:'Pause 4 weeks', resume:'Resume', cancel:'Cancel subscription',
+ postponed:'Delivery postponed to {d}', skipped:'Delivery skipped. Next: {d}', paused:'Subscription paused for 4 weeks', resumed:'Subscription resumed',
+ qtyTitle:'Delivery contents', save:'Save', qtySaved:'Quantity updated',
+ payMethod:'Payment method', updateCard:'Update card', cardUpdated:'Card updated',
+ payWarn:'Your card has expired', payWarnText:'If you don\'t update it before the next delivery, the delivery will be put on hold.',
+ expiryWarn:'Stock close to expiry date', expiryWarnText:'The seller\'s wet food expires in 3 months. Your plan uses it within {d} days, so that\'s fine. You can pick another seller for longer-dated stock.',
+ keep:'Keep as is', otherSeller:'Choose another seller', sellerSwitched:'Seller switched',
+ history:'Past deliveries', delivered:'Delivered',
+ cancelTitle:'Before you cancel', cancelSub:'You can skip a delivery or pause instead. You can still cancel directly.',
+ reasonQ:'Why are you cancelling? (optional)', r1:'Too much food piling up', r2:'Price', r3:'My dog didn\'t like it', r4:'Something else',
+ r1Tip:'A longer frequency or skipping one delivery prevents a pile-up.', r2Tip:'Premium gives an extra 5% and free shipping.', r3Tip:'You can update the plan with another recipe.',
+ confirmCancel:'Cancel anyway', keepSub:'Keep subscription', cancelled:'Subscription cancelled. Your plan stays on My dog.',
+ restart:'Subscribe again',
+ dScenario:'Dog profile', dAdult:'Adult', dPuppy:'Puppy', dSenior:'Senior', dAllergy:'Allergy',
+ dStock:'Stock', dNormal:'Normal', dLow:'Low', dChanged:'Seller changed', dExpiry:'Near expiry',
+ dPay:'Payment', dOk:'Succeeds', dDeclined:'Declined', dExpired:'Expired',
+ dNet:'Network', dFast:'Normal', dSlow:'Slow', dErr:'Fails once',
+ dPremium:'Premium member', dTime:'Time', dPlusDay:'+1 day', dPlusWeek:'+1 week', dDay:'Simulated day: {d}',
+ dPrefill:'Fill profile', dReset:'Reset everything', dJump:'Jump to screen',
+ dMetric:'North-star metric: weekly active plan engagement', dMetricVal:'{a} / {b} weeks active', dLog:'Event log', dLogEmpty:'No events yet. They appear here as you use the flow.',
+ dEngLegend:'Green: counts toward the north-star metric',
+ jPdp:'Product page', jWiz:'Profile', jPlan:'Plan', jSub:'Subscription setup', jPay:'Payment', jDone:'Confirmation', jHub:'My dog', jManage:'Subscriptions', jCancel:'Cancel',
+ lifePuppy:'{m}-month-old puppy', lifeAdult:'{y} years old', lifeSenior:'{y} years old, senior',
+ days:'{x} days', today:'today', mixed:'Mixed',
+ mvTitle:'Food may run out before the delivery', mvText:'Food is estimated to run out {r}. The delivery would arrive {d}, leaving a gap of {x} days.', mvFirst:'The first delivery would move to {d}. Make sure the food you have at home lasts until then.', mvFirstT:'Do you have enough food at home?',
+ mvPost:'Postpone anyway', mvSkip:'Skip anyway', mvPause:'Pause anyway', mvKeep:'Keep {d}', nextIfPaused:'First delivery after the pause', pausedUntil:'Paused until {d}, then it resumes by itself.', finalDel:'The {d} delivery is locked, so it will still arrive. Nothing comes after it.', refitLocked:'The next delivery is locked. You can update from {d}.',
+ switchWaits:'The food switch starts with the delivery', switchWaitsText:'The new food arrives {d}. Start mixing it in that day, at 25% of the bowl.', switchNoSub:'Start mixing at 25% of the bowl when the new food arrives.',
+ planPrice:'Delivered every {w} weeks', planPriceVal:'{p} per delivery', planPriceSub:'5% subscription discount included', planPriceSubP:'Subscription and Premium discounts included',
+ mixNoLess:'Less wet isn\'t available: half a can is the smallest practical portion.', mixNoMore:'More wet isn\'t available: it would exceed the daily calories.', wet12:'12-pack',
+ cardExpPast:'This card has expired. Enter a card that is still valid.', expPh:'MM/YY', tdsStop:'Verification not completed', tdsStopText:'Your card was not charged. Try again or choose another method. Your subscription is saved as a draft.', closeL:'Close', accountL:'Account', last4:'Last 4 weeks',
+ gotoPlan:'Plan screen opened', screen:'{s} screen'
+}};
+const t = (k, v={}) => { let s = (STR[S.lang][k] ?? STR.tr[k] ?? k); for (const [a,b] of Object.entries(v)) s = s.split('{'+a+'}').join(b); return s; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------------- sample data ---------------- */
+const BREEDS = ['Jack Russell Terrier','Maltese','Pomeranian','Yorkshire Terrier','Shih Tzu','Chihuahua','Toy Poodle','Pug','mixed'];
+const PRESETS = {
+  adult:  {name:'Bella', breed:'Jack Russell Terrier', ageY:4, ageM:0, kg:6.5, act:'normal', neut:'yes', all:[], newFood:'no'},
+  puppy:  {name:'Fıstık', breed:'Pomeranian', ageY:0, ageM:5, kg:1.8, act:'high', neut:'no', all:[], newFood:'yes'},
+  senior: {name:'Paşa', breed:'Yorkshire Terrier', ageY:11, ageM:0, kg:3.6, act:'low', neut:'yes', all:[], newFood:'no'},
+  allergy:{name:'Luna', breed:'Shih Tzu', ageY:3, ageM:0, kg:5.5, act:'normal', neut:'yes', all:['chicken'], newFood:'yes'}
+};
+const PRODUCTS = {
+  wet:      {kind:'wet', kcal:160, price:2138.40, contains:['lamb'], stage:'adult', tr:'N&D Pumpkin Kuzu, Bal Kabağı & Yaban Mersini Mini Yaş Mama 12x140 g', en:'N&D Pumpkin Lamb, Pumpkin & Blueberry Mini Wet Food 12x140 g', img:'img/nd-pumpkin-lamb-mini.webp'},
+  wetPuppy: {kind:'wet', kcal:160, price:2028.00, contains:['lamb'], stage:'puppy', tr:'N&D Pumpkin Kuzu & Bal Kabağı Mini Yavru Yaş Mama 12x140 g', en:'N&D Pumpkin Lamb & Pumpkin Mini Puppy Wet Food 12x140 g'},
+  wetPuppyAlt:{kind:'wet', kcal:80, price:979.90, contains:['lamb'], stage:'puppy', tr:'Küçük ırk yavru kuzu etli yaş mama 12x85 g', en:'Small-breed puppy lamb wet food 12x85 g', sample:true},
+  dry:      {kind:'dry', kcalg:3.9, g:1800, price:1818.81, contains:['chicken'], stage:'all', tr:'Orijen Small Breed Kuru Mama 1,8 kg', en:'Orijen Small Breed Dry Food 1.8 kg', img:'img/orijen-small-breed.webp'},
+  dryAlt:   {kind:'dry', kcalg:3.9, g:2000, price:3999.00, contains:[], stage:'all', tr:'Orijen Six Fish Kuru Mama 2 kg', en:'Orijen Six Fish Dry Food 2 kg', img:'img/orijen-six-fish.webp'},
+  dryPuppy: {kind:'dry', kcalg:3.9, g:1800, price:1818.81, contains:['chicken'], stage:'all', tr:'Orijen Small Breed Kuru Mama 1,8 kg', en:'Orijen Small Breed Dry Food 1.8 kg', img:'img/orijen-small-breed.webp'},
+  dryPuppyAlt:{kind:'dry', kcalg:3.9, g:2000, price:3999.00, contains:[], stage:'all', tr:'Orijen Six Fish Kuru Mama 2 kg', en:'Orijen Six Fish Dry Food 2 kg', img:'img/orijen-six-fish.webp'}
+};
+const PDP_G = 4500; // the bag this product page sells
+const SELLER = {name:'AKSUVETERİNERLİK', score:'9,7'};
+const ALT_SELLER = {name:'PatiDepo', score:'9,4', delta:24.90};
+const ALLERGEN = {chicken:{tr:'tavuk',en:'chicken'}, beef:{tr:'sığır',en:'beef'}, grain:{tr:'tahıl',en:'grain'}, game:{tr:'av eti',en:'game meat'}, lamb:{tr:'kuzu',en:'lamb'}};
+// Bella (demo persona) has a photo; any other pet keeps the generic icon
+const dogPic = d => d && d.name === 'Bella' && d.breed === 'Jack Russell Terrier' ? '<img src="img/bella.webp" alt="">' : IC.dog;
+const GAL = [
+  {src:'img/orijen-small-breed.webp', alt:{tr:'Orijen Small Breed 4,5 kg paketinin önü', en:'Front of the Orijen Small Breed 4.5 kg bag'}},
+  {src:'img/orijen-sb-back.webp', alt:{tr:'Paketin arkası: içerik oranları ve besin değerleri', en:'Back of the bag: ingredient shares and nutrition facts'}},
+  {src:'img/orijen-sb-lifestyle.webp', alt:{tr:'Gün batımında küçük bir köpekle oynayan kadın; yüzde 85 kaliteli hayvansal içerik', en:'A woman playing with a small dog at sunset; 85% quality animal ingredients'}},
+  {src:'img/orijen-sb-first5.webp', alt:{tr:'İlk 5 içerik taze ya da çiğ: hindi, tavuk, bıldırcın, berlam, ringa', en:'First 5 ingredients fresh or raw: turkey, chicken, quail, hake, herring'}},
+  {src:'img/orijen-sb-wholeprey.webp', alt:{tr:'WholePrey içerikleri: kümes hayvanı, sakatat ve balık', en:'WholePrey ingredients: poultry, organs and fish'}}
+];
+const bagKg = id => { const g = PRODUCTS[id].g; return (g/1000).toLocaleString(S.lang==='tr'?'tr-TR':'en-US') + ' kg'; };
+
+/* ---------------- state ---------------- */
+const KEY = 'hb-plan-concept-v3';
+const fresh = () => ({
+  lang:'tr',
+  sc:{profile:'adult', stock:'normal', pay:'ok', net:'normal', premium:false},
+  dog:null, draft:{}, wizStep:1, wetShare:0.3, plan:null,
+  sub:null, inv:null, transStart:null, subDraft:null, payMethod:'card', cardFixed:false, payStep:null, newCard:null, useHp:false, cardForm:false, netFailedOnce:false,
+  simDay:0, events:[], cart:0, cancelReason:null, reminders:{trans:true,left:true,weight:true,pay:true}, lastWeightMsg:null, payError:false
+});
+let S;
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){ S = fresh(); }
+try { const l = new URLSearchParams(location.search).get('lang'); if (l === 'tr' || l === 'en') S.lang = l; } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+/* ---------------- helpers ---------------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const BASE = new Date(); BASE.setHours(12,0,0,0);
+const dayDate = n => { const d = new Date(BASE); d.setDate(d.getDate() + n); return d; };
+const fmtDate = n => dayDate(n).toLocaleDateString(S.lang==='tr'?'tr-TR':'en-US', {weekday:'short', day:'numeric', month:'short'});
+const fmtMoney = v => '₺' + v.toLocaleString(S.lang==='tr'?'tr-TR':'en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const fmtNum = (v, d=1) => v.toLocaleString(S.lang==='tr'?'tr-TR':'en-US', {maximumFractionDigits:d});
+const announce = m => { const l = $('#live'); l.textContent = ''; setTimeout(() => l.textContent = m, 30); };
+const delay = () => S.sc.net === 'slow' ? 1800 : 700;
+const sampleTag = () => '';
+const thumb = (id, icon) => { const im = PRODUCTS[id] && PRODUCTS[id].img; return im ? `<div class="thumb ph"><img src="${im}" alt=""></div>` : `<div class="thumb">${icon}</div>`; };
+const prodName = id => PRODUCTS[id][S.lang];
+const scoreText = v => fmtNum(parseFloat(v.replace(',','.')));
+const week = () => Math.floor(S.simDay / 7);
+
+const ENG = new Set(['plan_viewed','plan_mix_changed','dog_hub_viewed','weight_updated','transition_step_viewed','delivery_postponed','delivery_skipped','quantity_changed','subscription_paused','subscription_resumed','reminder_set','delivery_brought_forward']);
+function track(name, props={}) {
+  S.events.unshift({name, props, day:S.simDay, w:week(), ts:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
+  S.events = S.events.slice(0, 80);
+  save(); renderLog();
+}
+const activeWeeks = () => new Set(S.events.filter(e => ENG.has(e.name)).map(e => e.w));
+
+/* ---------------- plan math (sample) ---------------- */
+function lifeStage(d){ const m = d.ageY*12 + d.ageM; return m < 12 ? 'puppy' : (d.ageY >= 10 ? 'senior' : 'adult'); }
+function computePlan(d, share){
+  const stage = lifeStage(d);
+  const rer = 70 * Math.pow(d.kg, 0.75);
+  let f = stage === 'puppy' ? ((d.ageY*12 + d.ageM) < 4 ? 3.0 : 2.0) : stage === 'senior' ? 1.4 : (d.neut === 'yes' ? 1.6 : 1.8);
+  f *= d.act === 'low' ? 0.9 : d.act === 'high' ? 1.2 : 1;
+  const kcal = Math.round(rer * f / 5) * 5;
+  const allergic = a => d.all.includes(a);
+  let wetId = stage === 'puppy' ? 'wetPuppy' : 'wet';
+  if (PRODUCTS[wetId].contains.some(allergic)) wetId = stage === 'puppy' ? 'wetPuppyAlt' : wetId;
+  let dryId = stage === 'puppy' ? 'dryPuppy' : 'dry';
+  let swapped = false;
+  if (PRODUCTS[dryId].contains.some(allergic)) { dryId = stage === 'puppy' ? 'dryPuppyAlt' : 'dryAlt'; swapped = true; }
+  const W = PRODUCTS[wetId], D = PRODUCTS[dryId];
+  const halfCans = x => Math.max(0.5, Math.round((kcal * x / W.kcal) * 2) / 2);
+  const bal = halfCans(0.3), less = halfCans(0.2);
+  let more = halfCans(0.5); if (more <= bal && (bal + 0.5) * W.kcal <= kcal * 0.75) more = bal + 0.5;
+  const mixOff = {less: less >= bal, more: more <= bal};
+  const cans = share <= 0.2 ? less : share >= 0.5 ? more : bal;
+  const wetK = cans * W.kcal;
+  const dryG = Math.max(0, Math.round(((kcal - wetK) / D.kcalg) / 5) * 5);
+  return {stage, kcal, mixOff, wetId, dryId, cans, dryG, swapped, wetDays: Math.floor(12 / cans), dryDays: dryG ? Math.floor(D.g / dryG) : 999};
+}
+function cadenceOptions(p){
+  return [2,3,4].map(w => {
+    const days = w*7;
+    const packs = Math.max(1, Math.ceil(p.cans * days / 12));
+    const bags = p.dryG ? Math.max(1, Math.ceil(p.dryG * days / PRODUCTS[p.dryId].g)) : 0;
+    const spare = Math.min(Math.floor(packs*12/p.cans), bags ? Math.floor(bags*PRODUCTS[p.dryId].g/p.dryG) : 999) - days;
+    const waste = (packs*12 - p.cans*days)/(packs*12) + (bags ? (bags*PRODUCTS[p.dryId].g - p.dryG*days)/(bags*PRODUCTS[p.dryId].g) : 0);
+    return {w, days, packs, bags, spare, waste};
+  });
+}
+function recommendCadence(p){ const o = cadenceOptions(p); return o.reduce((a,b) => b.waste < a.waste - 0.02 ? b : a).w; }
+function priceFor(p, packs, bags){
+  const sellerDelta = (S.sc.stock === 'changed' || (S.sub && S.sub.altSeller)) ? ALT_SELLER.delta : 0;
+  const sub = packs * (PRODUCTS[p.wetId].price + sellerDelta) + bags * PRODUCTS[p.dryId].price;
+  const d1 = sub * 0.05, d2 = S.sc.premium ? sub * 0.05 : 0;
+  const ship = S.sc.premium || sub > 1500 ? 0 : 49.90;
+  return {sub, d1, d2, ship, total: sub - d1 - d2 + ship};
+}
+/* Food at home: a ledger that only deliveries fill. Consumption is settled before any plan change or delivery. */
+const invAt = day => { const v = S.inv, p = S.plan; if (!v || !p) return null; const n = Math.max(0, day - v.day); return Object.assign({}, v, {day, cans:Math.max(0, v.cans - p.cans*n), dry:Math.max(0, v.dry - p.dryG*n)}); };
+function receiveDelivery(day){ const v = invAt(day) || {cans:0, dry:0}; const cans = v.cans + S.sub.packs*12, dry = v.dry + S.sub.bags*PRODUCTS[S.plan.dryId].g; S.inv = {day, cans, dry, capCans:cans}; if (S.dog.newFood === 'yes' && S.transStart == null) S.transStart = day; }
+function setPlan(){ if (S.inv) S.inv = invAt(S.simDay); S.plan = computePlan(S.dog, S.wetShare); if (S.sub && S.sub.status !== 'cancelled') S.sub.refit = true; }
+const boxText = (p, packs, bags) => t('packs',{x:packs}) + (bags ? ' + ' + t('bags',{kg:bagKg(p.dryId),x:bags}) : '');
+const isLocked = () => !!S.sub && S.sub.status === 'active' && S.sub.next - S.simDay < 2;
+/* Moving a delivery: warn first if the food at home would run out before the new date. */
+let pendingMove = null;
+const MOVES = {post:{days:() => 7, go:'mvPost'}, skip:{days:() => S.sub.w*7, go:'mvSkip'}, pause:{days:() => 28, go:'mvPause'}};
+function moveRisk(kind){ const to = S.sub.next + MOVES[kind].days(), st = stock(); if (!st) return {first:true, to}; const out = S.simDay + st.daysLeft; return to > out ? {to, out, gap:to - out} : null; }
+function moveBox(){ if (!pendingMove || !S.sub || S.sub.status !== 'active' || isLocked()) return ''; const r = moveRisk(pendingMove); if (!r) return '';
+  return `<div class="alert warn" id="mv-box" role="group" aria-labelledby="mv-t" tabindex="-1">${IC.warn}<div><b id="mv-t">${t(r.first?'mvFirstT':'mvTitle')}</b>${r.first ? t('mvFirst',{d:fmtDate(r.to)}) : t('mvText',{r:fmtDate(r.out), d:fmtDate(r.to), x:r.gap})}<div class="row wrap" style="margin-top:6px"><button type="button" class="btn-text" id="mv-keep">${t('mvKeep',{d:fmtDate(S.sub.next)})}</button><button type="button" class="btn-text" id="mv-go">${t(MOVES[pendingMove].go)}</button></div></div></div>`; }
+function doMove(kind, from){
+  const s = S.sub, j = JSON.stringify(s), days = MOVES[kind].days(), props = from ? {from} : {};
+  pendingMove = null; s.next += days;
+  if (kind === 'pause') { s.status = 'paused'; s.pausedUntil = S.simDay + 28; }
+  track(kind === 'post' ? 'delivery_postponed' : kind === 'skip' ? 'delivery_skipped' : 'subscription_paused', Object.assign({days}, props));
+  if (from) { track('cancel_saved',{by:kind}); BIND.iptal.seen = false; go('aboneliklerim'); } else render();
+  showToast(t(kind === 'post' ? 'postponed' : kind === 'skip' ? 'skipped' : 'paused',{d:fmtDate(s.next)}), () => { S.sub = JSON.parse(j); save(); render(); track('undo',{action:kind}); });
+}
+function requestMove(kind, from){ if (isLocked()) return; if (!moveRisk(kind)) { doMove(kind, from); return; } pendingMove = kind; track('move_warning_shown',{kind}); render(); $('#mv-box').focus(); }
+function bindMove(from){ const g = $('#mv-go'), k = $('#mv-keep'); if (g) g.onclick = () => doMove(pendingMove, from); if (k) k.onclick = () => { const id = (from ? '#c-' : '#a-') + pendingMove; pendingMove = null; track('move_kept'); render(); const b = $(id); if (b) b.focus(); }; }
+function refitNeed(){ const s = S.sub, p = S.plan; if (!s || !s.refit || s.status !== 'active') return null; const o = cadenceOptions(p).find(o => o.w === s.w); return o.packs === s.packs && o.bags === s.bags ? null : o; }
+function refitBox(){ const o = refitNeed(); if (!o) return ''; const s = S.sub, p = S.plan;
+  if (isLocked()) return `<div class="alert info">${IC.lock}<div><b>${t('refitT')}</b>${t('refitLocked',{d:fmtDate(s.next)})}</div></div>`;
+  return `<div class="alert warn">${IC.warn}<div><b>${t('refitT')}</b>${t('refitText',{w:s.w, box:boxText(p,o.packs,o.bags), a:fmtMoney(priceFor(p,s.packs,s.bags).total), b:fmtMoney(priceFor(p,o.packs,o.bags).total)})}<div class="row" style="margin-top:6px"><button type="button" class="btn-text" id="refit-go">${t('refitGo')}</button><button type="button" class="btn-text" id="refit-keep">${t('keep')}</button></div></div></div>`; }
+function bindRefit(){ const g = $('#refit-go'), k = $('#refit-keep');
+  if (g) g.onclick = () => { const o = refitNeed(); S.sub.packs = o.packs; S.sub.bags = o.bags; S.sub.refit = false; track('quantity_changed',{from:'plan_change', packs:o.packs, bags:o.bags}); render(true); showToast(t('refitDone')); };
+  if (k) k.onclick = () => { S.sub.refit = false; track('plan_refit_declined'); render(true); }; }
+const ageText = d => { const st = lifeStage(d); return st === 'puppy' ? t('lifePuppy',{m:d.ageY*12+d.ageM}) : st === 'senior' ? t('lifeSenior',{y:d.ageY}) : t('lifeAdult',{y:d.ageY}); };
+const actText = a => t(a === 'low' ? 'actLow' : a === 'high' ? 'actHigh' : 'actNormal');
+const breedText = b => b === 'mixed' ? t('mixed') : b;
+
+/* ---------------- icons ---------------- */
+const IC = {
+ check:'<svg aria-hidden="true" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-check" data-lucide="check"><path class="e1" pathLength="1" d="M20 6 9 17l-5-5"/></svg>',
+ info:'<svg aria-hidden="true" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-info" data-lucide="info"><circle class="e1" pathLength="1" cx="12" cy="12" r="10"/><path class="e2" pathLength="1" d="M12 16v-4"/><path class="e3" pathLength="1" d="M12 8h.01"/></svg>',
+ warn:'<svg aria-hidden="true" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-triangle-alert" data-lucide="triangle-alert"><path class="e1" pathLength="1" d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path class="e2" pathLength="1" d="M12 9v4"/><path class="e3" pathLength="1" d="M12 17h.01"/></svg>',
+ lock:'<svg width="14" height="14" aria-hidden="true" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-lock" data-lucide="lock"><rect class="e1" pathLength="1" width="18" height="11" x="3" y="11" rx="2" ry="2"/><path class="e2" pathLength="1" d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+ truck:'<svg width="20" height="20" aria-hidden="true" width="1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="hi a-truck" data-lucide="truck"><path class="e1" pathLength="1" d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path class="e2" pathLength="1" d="M15 18H9"/><path class="e3" pathLength="1" d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle class="e4" pathLength="1" cx="17" cy="18" r="2"/><circle class="e5" pathLength="1" cx="7" cy="18" r="2"/></svg>',
+ dog:'<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#E07A3F" d="M8 10c0-3 2-5 4-5l2 3h4l2-3c2 0 4 2 4 5l-1 4v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-5z"/><circle cx="13" cy="15" r="1.3" fill="#1F1F1F"/><circle cx="19" cy="15" r="1.3" fill="#1F1F1F"/><ellipse cx="16" cy="19" rx="2" ry="1.4" fill="#1F1F1F"/></svg>',
+ can:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="12" width="26" height="20" rx="4" fill="#E07A3F"/><rect x="7" y="10" width="26" height="5" rx="2.5" fill="#C45E22"/><rect x="11" y="18" width="18" height="8" rx="2" fill="#FFF1E8"/></svg>',
+ bag:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 8h20l3 24H7z" fill="#C9A27E"/><rect x="13" y="16" width="14" height="9" rx="2" fill="#FFF8EE"/></svg>',
+ empty:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><ellipse cx="32" cy="44" rx="22" ry="7"/><path d="M10 44c0 8 10 12 22 12s22-4 22-12"/><path d="M24 30c0-6 4-10 8-10s8 4 8 10"/></svg>'
+};
+const packArt = `<svg viewBox="0 0 300 300" role="img" aria-label="Ürün görseli (illüstrasyon)">
+ <g transform="translate(30 70)">${[0,1,2,3].map(i => `<g transform="translate(${i*55} ${i%2?10:0})"><rect x="0" y="40" width="70" height="110" rx="10" fill="#C45E22"/><rect x="0" y="30" width="70" height="20" rx="8" fill="#9E4413"/><rect x="8" y="70" width="54" height="44" rx="6" fill="#FFF1E8"/><circle cx="35" cy="92" r="12" fill="#E07A3F"/></g>`).join('')}</g>
+ <text x="150" y="272" text-anchor="middle" font-size="13" fill="#6B6B6B" font-family="system-ui">12 × 85 g</text></svg>`;
+
+/* ---------------- router ---------------- */
+const ROUTES = ['urun','profil','plan','abonelik','odeme','onay','kopegim','aboneliklerim','iptal'];
+// Router: in-memory route; the URL hash is synced only where the host allows it (sandboxed iframes may not).
+const hashRoute = () => { let h = ''; try { h = location.hash; } catch(e){} const r = (h.replace(/^#\/?/, '') || '').split('/')[0]; return ROUTES.includes(r) ? r : null; };
+let CUR = hashRoute() || 'urun';
+const route = () => CUR;
+const setHash = (r, replace) => { try { if (replace) history.replaceState(null, '', '#/' + r); else history.pushState(null, '', '#/' + r); } catch(e){} };
+const go = (r, replace) => { pendingMove = null; CUR = ROUTES.includes(r) ? r : 'urun'; setHash(CUR, replace); render(true); };
+window.addEventListener('popstate', () => { const r = hashRoute(); if (r && r !== CUR) { pendingMove = null; CUR = r; render(true); } });
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#/"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(a.getAttribute('href').slice(2)); });
+window.addEventListener('hashchange', () => { const r = hashRoute(); if (r && r !== CUR) { pendingMove = null; CUR = r; render(true); } });
+
+/* ---------------- render ---------------- */
+let loading = false;
+function render(focus){
+  const r = route();
+  // guards
+  if (['plan','abonelik','odeme','onay'].includes(r) && !S.dog) { go('profil', true); return; }
+  if (['odeme'].includes(r) && !S.subDraft) { go('abonelik', true); return; }
+  if (r === 'onay' && !S.sub) { go('urun', true); return; }
+  const app = $('#app');
+  app.innerHTML = VIEWS[r]();
+  BIND[r] && BIND[r]();
+  document.documentElement.lang = S.lang;
+  $('#demo-close').setAttribute('aria-label', t('closeL')); $('.top-nav').setAttribute('aria-label', t('accountL'));
+  $$('[data-i]').forEach(el => el.textContent = t(el.dataset.i));
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
+  $('#nav-dog').toggleAttribute('aria-current', r === 'kopegim'); if (r==='kopegim') $('#nav-dog').setAttribute('aria-current','page');
+  $('#nav-subs').toggleAttribute('aria-current', r === 'aboneliklerim'); if (r==='aboneliklerim') $('#nav-subs').setAttribute('aria-current','page');
+  const cc = $('#cart-count'); cc.hidden = !S.cart; cc.textContent = S.cart;
+  renderDemo();
+  if (focus && r === 'plan' && !loading && S.plan && !S.planError) track('plan_viewed');
+  if (focus) { const h = $('h1', app); if (h) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } window.scrollTo(0,0); announce(t('screen',{s:h ? h.textContent : ''})); }
+  save();
+}
+
+const VIEWS = {}, BIND = {};
+
+/* PDP */
+VIEWS.urun = () => {
+  const lowStock = S.sc.stock === 'low';
+  const changed = S.sc.stock === 'changed';
+  const d = S.dog;
+  let mod;
+  if (S.sub && S.sub.status !== 'cancelled') {
+    mod = `<div class="dog-chip">${`<div class="avatar">${dogPic(S.dog)}</div>`}<div class="grow"><b>${t('pmActive')}</b><p class="small muted">${t('pmNext',{d:fmtDate(S.sub.next)})}</p></div></div>
+      <a class="btn btn-ghost btn-block" href="#/aboneliklerim" style="margin-top:12px">${t('pmManage')}</a>`;
+  } else if (d && S.plan) {
+    const p = S.plan;
+    const pdpLasts = p.swapped || !p.dryG ? '' : t('pmLasts',{d:Math.floor(PDP_G/p.dryG)}) + ' · ';
+    const flag = d.all.length && PRODUCTS.dry.contains.some(a => d.all.includes(a)) ? `<div class="alert warn" style="margin-top:10px">${IC.warn}<div>${t('allergyFlag',{n:esc(d.name),a:ALLERGEN[d.all.find(a=>PRODUCTS.dry.contains.includes(a))||d.all[0]][S.lang]})}</div></div>` : (p.stage === 'puppy' ? `<div class="alert info" style="margin-top:10px">${IC.info}<div>${t('puppyFlag',{n:esc(d.name)})}</div></div>` : '');
+    mod = `<div class="dog-chip"><div class="avatar">${dogPic(d)}</div><div class="grow"><b>${t('pmFor',{n:esc(d.name)})}</b><p class="small muted">${p.swapped ? prodName(p.dryId) + ' · ' : pdpLasts}${p.dryG ? t('perDay',{x:p.dryG+' g'}) : t('perDay',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can')})}</p>${pdpLasts ? `<p class="xs muted">${t('pmBag',{kg:bagKg(p.dryId), d:p.dryDays})}</p>` : ''}</div></div>${flag}
+      <div class="row" style="margin-top:12px"><a class="btn btn-ghost grow" href="#/plan">${t('pmSeePlan')}</a><a class="btn btn-primary grow" href="#/abonelik">${t('pmSubscribe')}</a></div>`;
+  } else {
+    mod = `<ul class="benefits"><li>${IC.check}<span>${t('pmBen1')}</span></li><li>${IC.check}<span>${t('pmBen2')}</span></li><li>${IC.check}<span>${t('pmBen3')} ${sampleTag()} · <span class="premium-tag">PREMIUM</span> ${t('pmBen3p')}</span></li></ul>
+      <a class="btn btn-primary btn-block" href="#/profil" id="pm-cta">${t('pmCta')}</a><p class="xs muted" style="text-align:center;margin-top:6px">${t('pmTime')}</p>`;
+  }
+  return `<p class="crumbs">${t('crumbs')}</p>
+  <div class="pdp">
+    <div><div class="gallery"><img id="gal-main" src="${GAL[S.gal||0].src}" alt="${GAL[S.gal||0].alt[S.lang]}"></div><div class="thumbs" role="group" aria-label="${t('galLabel')}">${GAL.map((g,i)=>`<button type="button" data-gal="${i}" aria-pressed="${i===(S.gal||0)}" aria-label="${t('galImg',{i:i+1,n:GAL.length})}"><img src="${g.src}" alt=""></button>`).join('')}</div></div>
+    <div class="stack">
+      <div><p class="small muted">Orijen</p><h1>${t('pdpTitle')}</h1></div>
+      <p class="price">${fmtMoney(4295.00 + (changed ? ALT_SELLER.delta : 0))}${sampleTag()}</p>
+      <p class="seller">${t('seller')}: <b>${changed ? ALT_SELLER.name : SELLER.name}</b> <span class="score" aria-label="${t('sellerScore')}">${scoreText(changed ? ALT_SELLER.score : SELLER.score)}</span></p>
+      <div class="delivery">${IC.truck}<span><b>${t('tomorrow')}</b> · <span class="muted">${t('tomorrowSub')}</span></span></div>
+      <span class="pill ${lowStock ? 'warn' : 'ok'}">${lowStock ? t('stockLow') : t('stockOk')}</span>
+      <section class="plan-module" aria-labelledby="pm-title">
+        <h2 id="pm-title"><span class="new-tag">${t('newTag')}</span>${t('pmTitle')}</h2>
+        ${mod}
+      </section>
+      <button type="button" class="btn btn-ghost btn-block" id="add-cart">${t('addCart')}</button>
+    </div>
+  </div>
+  <section class="card" style="margin-top:16px" aria-label="${t('tabDesc')}">
+    <div class="stack">
+      <h2>${t('tabDesc')}</h2>
+      <p class="small">${t('descText')}</p>
+      <h2>${t('benTitle')}</h2>
+      <ul class="benefits" style="margin:0"><li>${IC.check}<span>${t('ben1')}</span></li><li>${IC.check}<span>${t('ben2')}</span></li><li>${IC.check}<span>${t('ben3')}</span></li><li>${IC.check}<span>${t('ben4')}</span></li></ul>
+      <h2>${t('attrs')}</h2>
+      <dl class="attr"><dt>${t('aWeight')}</dt><dd>${fmtNum(PDP_G/1000)} kg</dd><dt>${t('aForm')}</dt><dd>${t('aFormV')}</dd><dt>${t('aAge')}</dt><dd>${t('aAdult')}</dd><dt>${t('aSize')}</dt><dd>${t('aSizeV')}</dd><dt>${t('aTaste')}</dt><dd>${t('aGame')}</dd><dt>${t('aGrain')}</dt><dd>${t('aGrainV')}</dd></dl>
+    </div>
+  </section>`;
+};
+BIND.urun = () => {
+  if (!BIND.urun.seen) { track('pdp_viewed', {product:'orijen-small-breed-4.5kg', module: S.dog ? 'personalized' : 'invite'}); BIND.urun.seen = true; }
+  $('#add-cart').onclick = () => { S.cart++; save(); $('#cart-count').hidden = false; $('#cart-count').textContent = S.cart; track('add_to_cart_once'); showToast(t('added')); };
+  const c = $('#pm-cta'); if (c) c.addEventListener('click', () => track('plan_started', {entry:'pdp_module'}));
+  document.querySelectorAll('[data-gal]').forEach(b => b.onclick = () => { S.gal = +b.dataset.gal; const g = GAL[S.gal], m = $('#gal-main'); m.src = g.src; m.alt = g.alt[S.lang]; document.querySelectorAll('[data-gal]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+};
+
+/* Wizard */
+VIEWS.profil = () => {
+  const d = Object.assign({name:'', breed:'', ageY:'', ageM:0, kg:'', act:'normal', neut:'yes', all:[], newFood:'no'}, S.dog || {}, S.draft);
+  const n = S.wizStep;
+  const steps = [t('s1'), t('s2'), t('s3')];
+  let body = '';
+  if (n === 1) body = `
+    <div class="field"><label for="f-name">${t('fName')}</label><input type="text" id="f-name" autocomplete="off" value="${esc(d.name)}" aria-describedby="e-name"><p class="err-msg" id="e-name" hidden>${IC.warn.replace('<svg','<svg width="14" height="14"')}${t('fNameErr')}</p></div>
+    <div class="field"><label for="f-breed">${t('fBreed')}</label><select id="f-breed" aria-describedby="h-breed">${BREEDS.map(b => `<option value="${b}" ${d.breed===b?'selected':''}>${breedText(b)}</option>`).join('')}</select><p class="hint" id="h-breed">${t('fBreedHint')}</p></div>
+    <div class="two"><div class="field"><label for="f-agey">${t('fAgeY')}</label><input type="number" inputmode="numeric" id="f-agey" min="0" max="20" value="${esc(d.ageY)}" aria-describedby="e-age"></div>
+    <div class="field"><label for="f-agem">${t('fAgeM')}</label><select id="f-agem">${[...Array(12).keys()].map(m => `<option ${+d.ageM===m?'selected':''}>${m}</option>`).join('')}</select></div></div>
+    <p class="err-msg" id="e-age" hidden>${t('fAgeErr')}</p>`;
+  if (n === 2) body = `
+    <div class="field"><label for="f-kg">${t('fWeight')}</label><input type="number" inputmode="decimal" step="0.1" id="f-kg" min="1" max="10" value="${esc(d.kg)}" aria-describedby="h-kg e-kg"><p class="hint" id="h-kg">${t('fWeightHint')}</p><p class="err-msg" id="e-kg" hidden>${t('fWeightErr')}</p></div>
+    <fieldset class="field"><legend>${t('fAct')}</legend><div class="seg">${['low','normal','high'].map(a => `<label><input type="radio" name="act" value="${a}" ${d.act===a?'checked':''}><span>${actText(a)}</span></label>`).join('')}</div></fieldset>
+    <fieldset class="field"><legend>${t('fNeut')}</legend><div class="seg">${['yes','no'].map(a => `<label><input type="radio" name="neut" value="${a}" ${d.neut===a?'checked':''}><span>${t(a)}</span></label>`).join('')}</div></fieldset>`;
+  if (n === 3) body = `
+    <fieldset class="field"><legend>${t('fAll')}</legend><div class="checks">${['chicken','beef','grain'].map(a => `<label class="check"><input type="checkbox" name="all" value="${a}" ${d.all.includes(a)?'checked':''}><span>${t('all'+a[0].toUpperCase()+a.slice(1))}</span></label>`).join('')}</div></fieldset>
+    <fieldset class="field"><legend>${t('fNew')}</legend><p class="hint" id="h-new">${t('fNewHint')}</p><div class="seg" aria-describedby="h-new">${['yes','no'].map(a => `<label><input type="radio" name="newFood" value="${a}" ${d.newFood===a?'checked':''}><span>${t(a)}</span></label>`).join('')}</div></fieldset>`;
+  return `<div class="narrow">
+    <p class="small muted">${t('step',{a:n,b:3})} · ${steps[n-1]}</p>
+    <h1>${t('wizTitle')}</h1>
+    <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${n}" aria-label="${t('step',{a:n,b:3})}">${[1,2,3].map(i => `<span class="${i<=n?'on':''}"></span>`).join('')}</div>
+    <form class="card stack-l" id="wiz" novalidate>${body}
+      <div class="actions">${n>1 ? `<button type="button" class="btn btn-ghost" id="wiz-back">${t('back')}</button>` : `<a class="btn btn-ghost" href="#/urun">${t('back')}</a>`}
+      <button type="submit" class="btn btn-primary">${n<3 ? t('next') : t('makePlan')}</button></div>
+    </form></div>`;
+};
+function readWiz(){
+  const f = $('#wiz'); const dr = S.draft;
+  if ($('#f-name', f)) { dr.name = $('#f-name').value.trim(); dr.breed = $('#f-breed').value; dr.ageY = $('#f-agey').value === '' ? '' : +$('#f-agey').value; dr.ageM = +$('#f-agem').value; }
+  if ($('#f-kg', f)) { dr.kg = $('#f-kg').value === '' ? '' : +$('#f-kg').value; dr.act = (f.querySelector('[name=act]:checked')||{}).value || 'normal'; dr.neut = (f.querySelector('[name=neut]:checked')||{}).value || 'yes'; }
+  if (f.querySelector('[name=all]')) { dr.all = $$('[name=all]:checked', f).map(i => i.value); dr.newFood = (f.querySelector('[name=newFood]:checked')||{}).value || 'no'; }
+}
+function fieldErr(input, errId, bad){ input.setAttribute('aria-invalid', String(bad)); $('#'+errId).hidden = !bad; return bad; }
+BIND.profil = () => {
+  const f = $('#wiz');
+  const back = $('#wiz-back'); if (back) back.onclick = () => { readWiz(); S.wizStep--; render(true); };
+  f.onsubmit = e => {
+    e.preventDefault(); readWiz();
+    const d = Object.assign({}, S.dog || {}, S.draft);
+    if (S.wizStep === 1) {
+      const b1 = fieldErr($('#f-name'), 'e-name', !d.name);
+      const ageBad = d.ageY === '' || d.ageY < 0 || d.ageY > 20 || (d.ageY === 0 && d.ageM < 2);
+      const b2 = fieldErr($('#f-agey'), 'e-age', ageBad);
+      if (b1 || b2) { (b1 ? $('#f-name') : $('#f-agey')).focus(); $('#alert-live').textContent = b1 ? t('fNameErr') : t('fAgeErr'); return; }
+    }
+    if (S.wizStep === 2) {
+      const bad = !(d.kg >= 1 && d.kg <= 10);
+      if (fieldErr($('#f-kg'), 'e-kg', bad)) { $('#f-kg').focus(); $('#alert-live').textContent = t('fWeightErr'); return; }
+    }
+    track('plan_step_completed', {step:S.wizStep});
+    if (S.wizStep < 3) { S.wizStep++; render(true); return; }
+    S.dog = Object.assign({ageM:0, all:[], newFood:'no'}, d); S.dog.since = S.simDay; S.draft = {}; S.wizStep = 1;
+    calculateAndShowPlan();
+  };
+};
+function calculateAndShowPlan(){
+  loading = true; go('plan');
+}
+
+/* Plan */
+const priceLine = p => { const w = recommendCadence(p), o = cadenceOptions(p).find(o => o.w === w); return `<p class="plan-price"><b>${t('planPrice',{w})}</b><b id="plan-price">${t('planPriceVal',{p:fmtMoney(priceFor(p,o.packs,o.bags).total)})}</b><span>${t(S.sc.premium?'planPriceSubP':'planPriceSub')}</span></p>`; };
+VIEWS.plan = () => {
+  if (loading) return `<div class="narrow stack-l" aria-busy="true"><h1>${t('calc')}</h1><div class="kpis"><div class="sk" style="height:72px"></div><div class="sk" style="height:72px"></div><div class="sk" style="height:72px"></div></div><div class="sk" style="height:120px"></div><div class="sk" style="height:160px"></div></div>`;
+  if (S.planError) return `<div class="narrow"><h1>${t('calcErr')}</h1><div class="card stack"><div class="alert err">${IC.warn}<div>${t('calcErrSub')}</div></div><div class="row"><a class="btn btn-ghost" href="#/profil">${t('editProfile')}</a><button type="button" class="btn btn-primary" id="retry">${t('retry')}</button></div></div></div>`;
+  const d = S.dog, p = S.plan, W = PRODUCTS[p.wetId], D = PRODUCTS[p.dryId];
+  const pct = n => S.lang==='en' ? n+'%' : '%'+n;
+  const wetPct = Math.round(p.cans * W.kcal / p.kcal * 100);
+  const shareKey = S.wetShare <= 0.2 && !p.mixOff.less ? 'less' : S.wetShare >= 0.5 && !p.mixOff.more ? 'more' : 'bal';
+  const alerts = [];
+  if (p.swapped) alerts.push(`<div class="alert warn">${IC.warn}<div><b>${t('allergyAlert')}</b>${t('allergyAlertText')}</div></div>`);
+  if (p.stage === 'puppy') alerts.push(`<div class="alert info">${IC.info}<div><b>${t('puppyAlert')}</b>${t('puppyAlertText',{n:esc(d.name)})}</div></div>`);
+  if (p.stage === 'senior') alerts.push(`<div class="alert info">${IC.info}<div><b>${t('seniorAlert')}</b>${t('seniorAlertText',{n:esc(d.name)})}</div></div>`);
+  if (p.cans % 1) alerts.push(`<div class="alert info">${IC.info}<div><b>${t('openCan')}</b>${t('openCanText')}</div></div>`);
+  if (p.cans > 3) alerts.push(`<div class="alert warn">${IC.warn}<div><b>${t('bigPortion')}</b>${t('bigPortionText')}</div></div>`);
+  const trans = d.newFood === 'yes' ? `<section class="card" aria-labelledby="tr-h"><h2 id="tr-h">${t('transTitle')}</h2><p class="small muted">${t('transSub')}</p>
+    <ol class="timeline">${[[1,25],[3,50],[5,75],[7,100]].map(([a,pc],i) => `<li><span>${t('transDay',{a: a===7 ? '7' : a+'–'+(a+1)})}</span><div><div class="mix" aria-hidden="true"><span class="n" style="width:${pc}%"></span></div><span class="xs muted">${t('transPct',{p:pc})}</span></div></li>`).join('')}</ol>
+    <p class="xs muted" style="margin-top:8px">${t('transAssume')}</p></section>` : '';
+  return `<div class="narrow stack-l">
+    <div><h1>${t('planTitle',{n:esc(d.name)})}</h1><p class="muted small">${esc(breedText(d.breed))} · ${t('planSub',{age:ageText(d), kg:fmtNum(d.kg), act:actText(d.act)})} · <a href="#/profil" id="edit-prof">${t('editProfile')}</a></p></div>
+    <div class="kpis" role="list">
+      <div class="kpi" role="listitem"><b>${p.kcal}</b><span>${t('kcalDay')}</span></div>
+      <div class="kpi" role="listitem"><b>${fmtNum(p.cans)} ${t(p.cans===1?'canOne':'can')}</b><span>${t('wetDay')}</span></div>
+      <div class="kpi" role="listitem"><b>${p.dryG} ${t('g')}</b><span>${t('dryDay')}</span></div>
+    </div>
+    ${alerts.join('')}
+    <section class="card" aria-labelledby="mix-h"><h2 id="mix-h">${t('mixTitle')}</h2>
+      <div class="bowl" aria-hidden="true"><span class="w" style="width:${wetPct}%"></span><span class="d" style="width:${100-wetPct}%"></span></div>
+      <div class="legend"><span><i style="background:#FF6000"></i>${t('wet')} ${pct(wetPct)}</span><span><i style="background:#42424A"></i>${t('dry')} ${pct(100-wetPct)}</span></div>
+      <fieldset style="margin-top:12px"><legend class="sr-only">${t('mixTitle')}</legend><div class="seg">${[['less',0.2],['bal',0.3],['more',0.5]].map(([k,v]) => `<label><input type="radio" name="mix" value="${v}" ${shareKey===k?'checked':''} ${p.mixOff[k]?'disabled':''}><span>${t('mix'+k[0].toUpperCase()+k.slice(1))}</span></label>`).join('')}</div></fieldset>
+      ${p.mixOff.less || p.mixOff.more ? `<p class="xs muted" style="margin-top:8px">${[p.mixOff.less?t('mixNoLess'):'', p.mixOff.more?t('mixNoMore'):''].filter(Boolean).join(' ')}</p>` : ''}
+    </section>
+    <section class="card stack" aria-labelledby="ip-h"><h2 id="ip-h">${t('inPlan')}</h2>
+      <div class="prod">${thumb(p.wetId,IC.can)}<div class="grow"><b class="small">${prodName(p.wetId)}</b>${W.sample?sampleTag():''}<p class="small muted">${t('perDay',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can')})} · ${t('lasts',{d:p.wetDays})}</p></div></div>
+      ${p.dryG ? `<div class="prod">${thumb(p.dryId,IC.bag)}<div class="grow"><b class="small">${prodName(p.dryId)}</b>${sampleTag()}<p class="small muted">${t('perDay',{x:p.dryG+' g'})} · ${t('lasts',{d:p.dryDays})}</p></div></div>` : ''}
+    </section>
+    ${trans}
+    <p class="disclaimer">${t('disclaimer')}</p>
+    <div class="sticky-cta stack">
+      ${S.sub && S.sub.status !== 'cancelled' ? `<a class="btn btn-primary btn-block" href="#/aboneliklerim">${t('toManage')}</a>` : `${priceLine(p)}<a class="btn btn-primary btn-block" href="#/abonelik" id="to-sub">${t('toSub')}</a><button type="button" class="btn btn-ghost btn-block" id="buy-once">${t('buyOnce')}</button>`}
+    </div></div>`;
+};
+BIND.plan = () => {
+  if (loading) {
+    if (BIND.plan.pending) return; BIND.plan.pending = true;
+    setTimeout(() => {
+      BIND.plan.pending = false;
+      loading = false;
+      if (S.sc.net === 'error' && !S.netFailedOnce) { S.netFailedOnce = true; S.planError = true; track('plan_error'); render(true); $('#alert-live').textContent = t('calcErr'); return; }
+      S.planError = false; setPlan();
+      track('plan_completed', {kcal:S.plan.kcal, stage:S.plan.stage, allergy_swap:S.plan.swapped});
+      render(true);
+    }, delay());
+    return;
+  }
+  const rt = $('#retry'); if (rt) { rt.onclick = () => { S.planError = false; loading = true; render(true); }; return; }
+  if (!BIND.plan.lastView || BIND.plan.lastView !== S.simDay + ':' + S.events.length) {}
+  $$('[name=mix]').forEach(r => r.onchange = () => { S.wetShare = +r.value; setPlan(); track('plan_mix_changed', {wet_share:S.wetShare}); render(); $('[name=mix]:checked').focus(); announce(`${S.plan.kcal} kcal · ${fmtNum(S.plan.cans)} ${t('can')} · ${S.plan.dryG} g`); });
+  const b = $('#buy-once'); if (b) b.onclick = () => { S.cart++; track('add_to_cart_once', {from:'plan'}); render(); showToast(t('added')); };
+  const ts = $('#to-sub'); if (ts) ts.onclick = () => track('subscription_setup_started');
+  const ep = $('#edit-prof'); if (ep) ep.onclick = () => { S.wizStep = 1; };
+};
+
+/* Subscription setup */
+VIEWS.abonelik = () => {
+  const d = S.dog, p = S.plan || (S.plan = computePlan(d, S.wetShare));
+  const opts = cadenceOptions(p); const rec = recommendCadence(p);
+  const sd = S.subDraft || (S.subDraft = {w:rec, start:3, packs:null, bags:null});
+  const cur = opts.find(o => o.w === sd.w);
+  const packs = cur.packs, bags = cur.bags;
+  const pr = priceFor(p, packs, bags);
+  const low = S.sc.stock === 'low', changed = S.sc.stock === 'changed';
+  const sellerBox = changed
+    ? `<div class="alert warn">${IC.warn}<div><b>${t('sellerChanged')}</b>${t('sellerChangedText',{a:SELLER.name,b:ALT_SELLER.name,p:'+'+fmtMoney(ALT_SELLER.delta)})}</div></div>`
+    : `<p class="small"><b>${SELLER.name}</b> <span class="score">${scoreText(SELLER.score)}</span></p>${low ? `<div class="alert warn">${IC.warn}<div>${t('sellerLowNote')}<br><span class="xs">${t('sellerAlt',{s:ALT_SELLER.name, p:'+'+fmtMoney(ALT_SELLER.delta)})}</span></div></div>` : ''}`;
+  return `<div class="narrow stack-l">
+    <div><h1>${t('subTitle')}</h1><p class="muted small">${t('subSub',{n:esc(d.name)})}</p></div>
+    <section class="card" aria-labelledby="cad-h"><h2 id="cad-h">${t('cadence')}</h2>
+      <div class="opt-grid" role="radiogroup" aria-labelledby="cad-h">${opts.map(o => `<label class="opt"><input type="radio" name="cad" value="${o.w}" ${o.w===sd.w?'checked':''}><span><b>${t('every',{w:o.w})}</b><br><span class="xs muted">${t('packs',{x:o.packs})}${o.bags?' + '+t('bags',{kg:bagKg(p.dryId),x:o.bags}):''} · ${o.spare>=0?t('leftover',{x:o.spare}):t('shortfall',{x:-o.spare})}</span></span>${o.w===rec?`<span class="tag">${t('recommended')}</span>`:''}</label>`).join('')}</div>
+    </section>
+    <section class="card" aria-labelledby="dt-h"><h2 id="dt-h">${t('firstDate')}</h2>
+      <div class="seg" role="radiogroup" aria-labelledby="dt-h">${[3,5,7].map(n => `<label><input type="radio" name="start" value="${n}" ${sd.start===n?'checked':''}><span>${fmtDate(S.simDay+n)}</span></label>`).join('')}</div>
+    </section>
+    <section class="card stack" aria-labelledby="ad-h"><h2 id="ad-h">${t('addr')}</h2><p class="small">${t('addrVal')}${sampleTag()}</p></section>
+    <section class="card stack" aria-labelledby="sl-h"><h2 id="sl-h">${t('sellerTitle')}</h2>${sellerBox}</section>
+    <section class="card" aria-labelledby="sum-h"><h2 id="sum-h">${t('sumTitle')} ${sampleTag()}</h2>
+      <div class="summary">
+        <div class="line"><span>${t('packs',{x:packs})}</span><span>${fmtMoney(packs*(PRODUCTS[p.wetId].price + (changed?ALT_SELLER.delta:0)))}</span></div>
+        ${bags?`<div class="line"><span>${t('bags',{kg:bagKg(p.dryId),x:bags})}</span><span>${fmtMoney(bags*PRODUCTS[p.dryId].price)}</span></div>`:''}
+        <div class="line disc"><span>${t('subDisc')}</span><span>−${fmtMoney(pr.d1)}</span></div>
+        ${S.sc.premium?`<div class="line disc"><span><span class="premium-tag">PREMIUM</span> ${t('premDisc')}</span><span>−${fmtMoney(pr.d2)}</span></div>`:''}
+        <div class="line"><span>${t('ship')}</span><span>${pr.ship?fmtMoney(pr.ship):t('free')}</span></div>
+        <div class="line total"><span>${t('total')}</span><span>${fmtMoney(pr.total)}</span></div>
+      </div>
+      <p class="xs muted" style="margin-top:8px">${S.sc.premium?t('premiumHint'):t('premiumNo')}</p>
+    </section>
+    <div class="alert info">${IC.lock.replace('width="14" height="14"','width="20" height="20"')}<div>${t('lockRule')}</div></div>
+    <div class="sticky-cta"><a class="btn btn-primary btn-block" href="#/odeme" id="to-pay">${t('toPay')} · ${fmtMoney(pr.total)}</a></div>
+  </div>`;
+};
+BIND.abonelik = () => {
+  const tp = $('#to-pay'); if (tp) tp.onclick = () => { S.payStep = null; };
+  $$('[name=cad]').forEach(r => r.onchange = () => { S.subDraft.w = +r.value; track('cadence_selected',{weeks:S.subDraft.w, recommended: S.subDraft.w === recommendCadence(S.plan)}); render(); $('[name=cad]:checked').focus(); });
+  $$('[name=start]').forEach(r => r.onchange = () => { S.subDraft.start = +r.value; render(); $('[name=start]:checked').focus(); });
+};
+
+/* Payment */
+// Set to true to bring back the "Not available for subscriptions" box.
+const SHOW_UNAVAILABLE_METHODS = false;
+const unavailableHTML = () => `<section class="card stack" aria-labelledby="pn-h"><h2 id="pn-h" class="small" style="margin:0">${t('pmNot')}</h2>
+      <p class="xs muted" style="margin:0">${t('pmNotSub')}</p>
+      <ul class="small muted" style="margin:0;padding-left:18px;display:grid;gap:4px"><li>${t('pmBnpl')}</li><li>${t('pmCredit')}</li><li>${t('pmInst')}</li></ul>
+    </section>`;
+const HP_BAL = 86.40;
+const methodLabel = m => m==='card' ? t('cardVal') : m==='card2' ? t('card2Val') : m==='newcard' && S.newCard ? `${S.newCard.brand} •••• ${S.newCard.last4}` : t('hepsipay');
+const bankOf = m => m==='card' ? 'Bonus (Garanti BBVA)' : m==='card2' ? 'Maximum (İş Bankası)' : t('yourBank');
+const cardPast = ex => { const [m,y] = ex.split('/').map(Number), d = dayDate(S.simDay); return 2000 + y < d.getFullYear() || (2000 + y === d.getFullYear() && m < d.getMonth() + 1); };
+const cardFormHTML = () => `<form class="card stack" id="card-form" novalidate aria-labelledby="cf-h">
+    <h2 id="cf-h">${t('addCard')}</h2>
+    <div class="field"><label for="cf-no">${t('cardNo')}</label><input type="text" id="cf-no" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19" aria-describedby="cf-no-e"><p class="err-msg" id="cf-no-e" hidden>${IC.warn}${t('cardNoErr')}</p></div>
+    <div class="field"><label for="cf-name">${t('cardName')}</label><input type="text" id="cf-name" autocomplete="cc-name" aria-describedby="cf-name-e"><p class="err-msg" id="cf-name-e" hidden>${IC.warn}${t('cardNameErr')}</p></div>
+    <div class="row" style="gap:12px;align-items:flex-start">
+      <div class="field" style="flex:1"><label for="cf-exp">${t('cardExp')}</label><input type="text" id="cf-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="${t('expPh')}" maxlength="5" aria-describedby="cf-exp-e"><p class="err-msg" id="cf-exp-e" hidden>${IC.warn}${t('cardExpErr')}</p></div>
+      <div class="field" style="flex:1"><label for="cf-cvc">${t('cardCvc')}</label><input type="text" id="cf-cvc" inputmode="numeric" autocomplete="cc-csc" maxlength="3" aria-describedby="cf-cvc-e"><p class="err-msg" id="cf-cvc-e" hidden>${IC.warn}${t('cardCvcErr')}</p></div>
+    </div>
+    <label class="check"><input type="checkbox" id="cf-save" checked disabled><span>${t('cardSave')}<br><span class="xs muted">${t('cardSaveHint')}</span></span></label>
+    <p class="xs muted">${t('protoNote')}</p>
+    <div class="row" style="gap:8px"><button type="submit" class="btn btn-primary">${t('cardAdd')}</button><button type="button" class="btn btn-ghost" id="cf-cancel">${t('cardCancel')}</button></div>
+  </form>`;
+VIEWS.odeme = () => {
+  if (S.payStep === '3ds') return tdsHTML();
+  const p = S.plan, sd = S.subDraft, cur = cadenceOptions(p).find(o => o.w === sd.w);
+  const pr = priceFor(p, cur.packs, cur.bags);
+  const exp = S.sc.pay === 'expired' && !S.cardFixed;
+  if (exp && S.payMethod === 'card') S.payMethod = 'hepsipay';
+  return `<div class="narrow stack-l">
+    <div><h1>${t('payTitle')}</h1><p class="muted small">${t('paySub')}</p></div>
+    ${S.payError ? `<div class="alert ${S.payError==='stopped'?'info':'err'}" id="pay-err" tabindex="-1">${S.payError==='stopped'?IC.info:IC.warn}<div><b>${t(S.payError==='stopped'?'tdsStop':'declined')}</b>${t(S.payError==='stopped'?'tdsStopText':'declinedText')}</div></div>` : ''}
+    <section class="card stack" aria-labelledby="pu-h"><h2 id="pu-h" class="small" style="margin:0">${t('pmUsable')}</h2>
+    <div class="opt-grid" role="radiogroup" aria-labelledby="pu-h">
+      <label class="opt" ${exp?'aria-disabled="true"':''}><input type="radio" name="pm" value="card" ${S.payMethod==='card'?'checked':''} ${exp?'disabled':''}><span><b>${t('card')} · ${t('cardVal')}</b><br><span class="xs muted">${exp?`<span style="color:var(--err)">${t('expired')}</span>`:t('exp')}</span></span>${exp?'':`<span class="tag">${t('pmDefault')}</span>`}</label>
+      <label class="opt"><input type="radio" name="pm" value="card2" ${S.payMethod==='card2'?'checked':''}><span><b>${t('card2')} · ${t('card2Val')}</b><br><span class="xs muted">${t('card2Exp')}</span></span></label>
+      ${S.newCard?`<label class="opt"><input type="radio" name="pm" value="newcard" ${S.payMethod==='newcard'?'checked':''}><span><b>${t('newCardT')} · ${methodLabel('newcard')}</b><br><span class="xs muted">${t('exp').replace(/[0-9/]+$/, S.newCard.exp)}</span></span></label>`:''}
+      <label class="opt"><input type="radio" name="pm" value="hepsipay" ${S.payMethod==='hepsipay'?'checked':''}><span><b>${t('hepsipay')}</b><br><span class="xs muted">${t('hepsipaySub')}</span></span></label>
+    </div>
+    ${S.cardForm?'':`<div><button type="button" class="btn-text" id="add-card" aria-expanded="false" aria-controls="card-form">+ ${t('addCard')}</button></div>`}
+    ${exp?`<div class="alert warn">${IC.warn}<div>${t('expiredNote')} <button type="button" class="btn-text" id="fix-card">${t('updateCard')}</button></div></div>`:''}
+    </section>
+    ${S.cardForm?cardFormHTML():''}
+    <section class="card"><label class="check" style="border:0;padding:0"><input type="checkbox" id="hp-use" ${S.useHp?'checked':''}><span><b>${t('hpUse')}</b><br><span class="xs muted">${t('hpBal')}</span></span></label></section>
+    ${SHOW_UNAVAILABLE_METHODS ? unavailableHTML() : ''}
+    <section class="card"><dl class="kv">
+      <dt>${t('freq')}</dt><dd>${t('every',{w:sd.w})}</dd>
+      <dt>${t('nextDel')}</dt><dd>${fmtDate(S.simDay+sd.start)}</dd>
+      <dt>${t('perDelivery')}</dt><dd>${fmtMoney(pr.total)}</dd>
+      ${S.useHp?`<dt>${t('hpLine')}</dt><dd>−${fmtMoney(HP_BAL)}</dd>`:''}
+      <dt><b>${S.payMethod==='hepsipay'?t('chargeW'):t('charge')}</b></dt><dd><b>${fmtMoney(pr.total-(S.useHp?HP_BAL:0))}</b></dd>
+    </dl></section>
+    <div class="sticky-cta"><button type="button" class="btn btn-primary btn-block" id="pay-btn">${t('confirm')}</button></div>
+  </div>`;
+};
+const tdsHTML = () => {
+  const p = S.plan, sd = S.subDraft, cur = cadenceOptions(p).find(o => o.w === sd.w);
+  const pr = priceFor(p, cur.packs, cur.bags);
+  return `<div class="narrow stack-l">
+    <section class="card stack" aria-labelledby="tds-h">
+      <p class="xs muted" style="margin:0">${bankOf(S.payMethod)} · 3D Secure</p>
+      <h1 id="tds-h" tabindex="-1">${t('tdsTitle')}</h1>
+      <dl class="kv"><dt>${t('tdsMerchant')}</dt><dd>Hepsiburada</dd><dt>${t('tdsAmt')}</dt><dd>${fmtMoney(pr.total-(S.useHp?HP_BAL:0))}</dd><dt>${t('tdsCard')}</dt><dd>${methodLabel(S.payMethod)}</dd></dl>
+      <p class="small">${t('tdsSub',{bank:bankOf(S.payMethod)})}</p>
+      <form id="tds-form" class="stack" novalidate>
+        <div class="field"><label for="otp">${t('tdsCode')}</label><input type="text" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="otp-h otp-e"><p class="hint" id="otp-h">${t('tdsTime')}</p><p class="err-msg" id="otp-e" hidden>${IC.warn}${t('tdsErr')}</p></div>
+        <button type="submit" class="btn btn-primary btn-block" id="otp-btn">${t('tdsOk')}</button>
+        <button type="button" class="btn btn-ghost btn-block" id="otp-cancel">${t('tdsNo')}</button>
+      </form>
+      <p class="xs muted" style="margin:0">${t('tdsNote')}</p>
+    </section>
+  </div>`;
+};
+const finishSub = () => {
+  S.payError = false; S.payStep = null;
+  const p = S.plan, sd = S.subDraft, cur = cadenceOptions(p).find(o => o.w === sd.w);
+  S.sub = {status:'active', w:sd.w, next:S.simDay+sd.start, packs:cur.packs, bags:cur.bags, startDay:S.simDay, method:S.payMethod, altSeller:S.sc.stock==='changed', history:[]};
+  S.subDraft = null;
+  track('subscription_created',{weeks:sd.w, packs:cur.packs, bags:cur.bags, method:S.payMethod, hepsipara:S.useHp, premium:S.sc.premium});
+  go('onay');
+};
+const failPay = () => { S.payError = true; S.payStep = null; track('payment_failed',{reason:'declined'}); render(); $('#alert-live').textContent = t('declined'); };
+BIND.odeme = () => {
+  if (S.payStep === '3ds') {
+    $('#tds-h').focus();
+    $('#tds-form').onsubmit = e => { e.preventDefault();
+      const v = $('#otp').value.replace(/\D/g,''), bad = v.length !== 6;
+      $('#otp-e').hidden = !bad; $('#otp').setAttribute('aria-invalid', bad); if (bad) { $('#otp').focus(); return; }
+      const b = $('#otp-btn'); b.disabled = true; b.textContent = t('paying'); announce(t('paying'));
+      setTimeout(() => { if (S.sc.pay === 'declined') { track('3ds_completed',{ok:false}); failPay(); return; } track('3ds_completed',{ok:true}); finishSub(); }, delay());
+    };
+    $('#otp-cancel').onclick = () => { track('3ds_cancelled'); S.payStep = null; S.payError = 'stopped'; render(); $('#alert-live').textContent = t('tdsStop'); };
+    return;
+  }
+  const ac = $('#add-card'); if (ac) ac.onclick = () => { S.cardForm = true; track('add_card_opened'); render(); $('#cf-no').focus(); };
+  const cf = $('#card-form'); if (cf) {
+    $('#cf-cancel').onclick = () => { S.cardForm = false; render(); $('#add-card').focus(); };
+    $('#cf-no').oninput = e => { const d = e.target.value.replace(/\D/g,'').slice(0,16); e.target.value = d.replace(/(.{4})(?=.)/g,'$1 '); };
+    $('#cf-exp').oninput = e => { const d = e.target.value.replace(/\D/g,'').slice(0,4); e.target.value = d.length > 2 ? d.slice(0,2)+'/'+d.slice(2) : d; };
+    cf.onsubmit = e => { e.preventDefault();
+      const no = $('#cf-no').value.replace(/\D/g,''), nm = $('#cf-name').value.trim(), ex = $('#cf-exp').value, cv = $('#cf-cvc').value.replace(/\D/g,'');
+      const errs = {no: no.length !== 16, name: !nm, exp: !/^(0[1-9]|1[0-2])\/\d\d$/.test(ex) || cardPast(ex), cvc: cv.length !== 3};
+      $('#cf-exp-e').innerHTML = IC.warn + t(/^(0[1-9]|1[0-2])\/\d\d$/.test(ex) && cardPast(ex) ? 'cardExpPast' : 'cardExpErr');
+      let first = null;
+      Object.entries(errs).forEach(([k,bad]) => { $('#cf-'+k+'-e').hidden = !bad; $('#cf-'+k).setAttribute('aria-invalid', bad); if (bad && !first) first = '#cf-'+k; });
+      if (first) { $(first).focus(); return; }
+      S.newCard = {last4: no.slice(-4), exp: ex, brand: no[0]==='4' ? 'Visa' : no[0]==='5' ? 'Mastercard' : 'Troy'};
+      S.cardForm = false; S.payMethod = 'newcard'; track('card_added',{brand:S.newCard.brand}); save(); render(); showToast(t('cardAdded')); $('[name=pm]:checked').focus();
+    };
+  }
+  const hp = $('#hp-use'); hp.onchange = () => { S.useHp = hp.checked; track('hepsipara_toggled',{on:S.useHp}); save(); render(); $('#hp-use').focus(); };
+  $$('[name=pm]').forEach(r => r.onchange = () => { S.payMethod = r.value; S.payError = false; track('payment_method_selected',{method:r.value}); save(); render(); $('[name=pm]:checked').focus(); });
+  const fc = $('#fix-card'); if (fc) fc.onclick = () => { S.cardFixed = true; S.payMethod = 'card'; track('card_updated'); render(); showToast(t('cardUpdated')); $('#pay-btn').focus(); };
+  const pe = $('#pay-err'); if (pe) pe.focus();
+  $('#pay-btn').onclick = e => {
+    const b = e.currentTarget; b.disabled = true; b.textContent = t('paying'); announce(t('paying'));
+    setTimeout(() => {
+      if (S.payMethod === 'hepsipay') { finishSub(); return; }
+      S.payStep = '3ds'; track('3ds_started',{method:S.payMethod}); render();
+    }, delay());
+  };
+};
+
+/* Confirmation */
+VIEWS.onay = () => {
+  const s = S.sub, d = S.dog, p = S.plan; const pr = priceFor(p, s.packs, s.bags);
+  return `<div class="narrow stack-l">
+    <div class="card success-hero"><div class="ring">${IC.check}</div><h1>${t('doneTitle')}</h1><p class="muted">${t('doneSub',{n:esc(d.name), d:fmtDate(s.next)})}</p></div>
+    <section class="card"><dl class="kv">
+      <dt>${t('nextDel')}</dt><dd>${fmtDate(s.next)}</dd>
+      <dt>${t('changeUntil')}</dt><dd>${fmtDate(s.next-2)}</dd>
+      <dt>${t('freq')}</dt><dd>${t('every',{w:s.w})}</dd>
+      <dt>${t('box')}</dt><dd>${t('packs',{x:s.packs})}${s.bags?'<br>'+t('bags',{kg:bagKg(p.dryId),x:s.bags}):''}</dd>
+      <dt>${t('perDelivery')}</dt><dd>${fmtMoney(pr.total)}</dd>
+    </dl></section>
+    <section class="card" aria-labelledby="rem-h"><h2 id="rem-h">${t('remTitle')}</h2><div class="checks">
+      ${[d.newFood==='yes'?'trans':null,'left','weight','pay'].filter(Boolean).map(k => `<label class="check"><input type="checkbox" name="rem" value="${k}" ${S.reminders[k]?'checked':''}><span>${t('rem'+k[0].toUpperCase()+k.slice(1))}</span></label>`).join('')}
+    </div></section>
+    <div class="stack"><a class="btn btn-primary btn-block" href="#/kopegim">${t('toHub')}</a><a class="btn btn-ghost btn-block" href="#/aboneliklerim">${t('toManage')}</a></div>
+  </div>`;
+};
+BIND.onay = () => { $$('[name=rem]').forEach(c => c.onchange = () => { S.reminders[c.value] = c.checked; track('reminder_set',{type:c.value, on:c.checked}); }); };
+
+/* Hub: Köpeğim */
+function stock(){
+  const v = invAt(S.simDay), p = S.plan;
+  if (!v) return null;
+  const wetDays = Math.floor(v.cans / p.cans), dryDays = p.dryG ? Math.floor(v.dry / p.dryG) : 999;
+  return {left:v.cans, total:v.capCans, dryLeft:Math.round(v.dry), wetDays, dryDays, daysLeft:Math.min(wetDays, dryDays)};
+}
+VIEWS.kopegim = () => {
+  const d = S.dog;
+  if (!d || !S.plan) return `<div class="narrow"><h1 class="sr-only">${t('navDog')}</h1><div class="card empty">${IC.empty}<h2>${t('noDogTitle')}</h2><p class="muted small">${t('noDogText')}</p><a class="btn btn-primary" href="#/urun" style="margin-top:16px">${t('goPdp')}</a></div></div>`;
+  const p = S.plan, s = S.sub, st = stock();
+  const switching = S.transStart != null, dayInTrans = switching ? S.simDay - S.transStart + 1 : 0, switchDone = dayInTrans > 7;
+  const transPct = dayInTrans <= 2 ? 25 : dayInTrans <= 4 ? 50 : dayInTrans <= 6 ? 75 : 100;
+  const activeSub = s && s.status === 'active';
+  const untilNext = activeSub ? s.next - S.simDay : null;
+  const short = activeSub && st && st.daysLeft < untilNext;
+  const pct = st ? Math.round(st.left / st.total * 100) : 0;
+  return `<div class="narrow stack-l">
+    <div class="hub-head"><div class="avatar">${dogPic(d)}</div><div><h1>${esc(d.name)}</h1><p class="muted small">${esc(breedText(d.breed))} · ${ageText(d)} · ${fmtNum(d.kg)} kg</p></div></div>
+    <section class="card stack" aria-labelledby="w-h"><h2 id="w-h">${t('thisWeek')} · ${fmtDate(S.simDay)}</h2>
+      ${st ? `<div><div class="row between small"><span>${t('cansLeft')}</span><b>${t('cansLeftVal',{x:fmtNum(st.left),y:fmtNum(st.total)})}</b></div>
+      <div class="meter ${pct<25?'low':''}" role="meter" aria-valuemin="0" aria-valuemax="${st.total}" aria-valuenow="${st.left}" aria-label="${t('cansLeft')}"><span style="width:${pct}%"></span></div>
+      <p class="xs muted" style="margin-top:4px">${t('runsOut',{d:fmtDate(S.simDay+st.wetDays)})}</p></div>
+      ${p.dryG ? `<div><div class="row between small"><span>${t('dryLeft')}</span><b>${t('gramsLeft',{x:st.dryLeft})}</b></div><p class="xs muted" style="margin-top:4px">${t('runsOut',{d:fmtDate(S.simDay+st.dryDays)})}</p></div>` : ''}
+      ${activeSub ? (short ? `<div class="alert warn">${IC.warn}<div>${t('runsBefore',{x:untilNext-st.daysLeft})} ${isLocked()?'':`<button type="button" class="btn-text" id="bring">${t('bringForward')}</button>`}</div></div>` : `<div class="alert ok">${IC.truck}<div>${t('nextArrives',{d:fmtDate(s.next)})}</div></div>`) : ''}`
+      : activeSub ? `<div class="alert info">${IC.truck}<div>${t('firstArrives',{d:fmtDate(s.next)})}</div></div>` : `<p class="small muted">${t('noStock')}</p>`}
+      ${refitBox()}
+    </section>
+    ${d.newFood==='yes' ? `<section class="card" aria-labelledby="t-h"><h2 id="t-h">${!switching?t('switchWaits'):switchDone?t('transDone'):t('todayTrans',{a:dayInTrans})}</h2>${!switching?`<p class="small muted">${activeSub?t('switchWaitsText',{d:fmtDate(s.next)}):t('switchNoSub')}</p>`:switchDone?'':`<p class="small muted">${t('todayTransSub',{p:transPct})}</p><div class="mix" style="margin-top:8px" aria-hidden="true"><span class="n" style="width:${transPct}%"></span></div>`}</section>` : ''}
+    <section class="card stack" aria-labelledby="wt-h"><h2 id="wt-h">${t('weightQ')}</h2><p class="small muted">${t('weightQSub',{kg:fmtNum(d.kg)})}</p>
+      <form class="weight-row" id="wform" novalidate><div class="field"><label for="w-in" class="sr-only">${t('fWeight')}</label><input type="number" step="0.1" min="1" max="10" id="w-in" value="${d.kg}" inputmode="decimal" aria-describedby="w-err"></div><button class="btn btn-ghost">${t('update')}</button></form>
+      <p class="err-msg" id="w-err" hidden>${t('fWeightErr')}</p>
+      ${S.lastWeightMsg && S.lastWeightMsg.k?`<div class="alert ok">${IC.check}<div>${esc(t(S.lastWeightMsg.k, S.lastWeightMsg.v))}</div></div>`:''}
+    </section>
+    <div class="row"><a class="btn btn-ghost grow" href="#/plan">${t('viewPlan')}</a>${activeSub||s?`<a class="btn btn-ghost grow" href="#/aboneliklerim">${t('navSubs')}</a>`:`<a class="btn btn-primary grow" href="#/abonelik">${t('pmSubscribe')}</a>`}</div>
+  </div>`;
+};
+BIND.kopegim = () => {
+  if (!S.dog || !S.plan) return;
+  if (BIND.kopegim.lastDay !== S.simDay) { BIND.kopegim.lastDay = S.simDay; track('dog_hub_viewed'); if (S.dog.newFood==='yes' && S.transStart != null && S.simDay - S.transStart < 7) track('transition_step_viewed'); render(); return; }
+  bindRefit();
+  $('#wform').onsubmit = e => {
+    e.preventDefault(); const v = +$('#w-in').value;
+    if (fieldErr($('#w-in'), 'w-err', !(v >= 1 && v <= 10))) { $('#w-in').focus(); return; }
+    const old = S.plan.kcal;
+    if (v === S.dog.kg) { S.lastWeightMsg = {k:'weightSame', v:{}}; }
+    else { S.dog.kg = v; setPlan(); S.lastWeightMsg = {k:'weightUpdated', v:{a:S.plan.kcal, b:(S.plan.kcal>=old?'+':'')+(S.plan.kcal-old)+' kcal'}}; track('plan_recalculated',{kcal:S.plan.kcal}); }
+    track('weight_updated',{kg:v});
+    render(); announce(t(S.lastWeightMsg.k, S.lastWeightMsg.v));
+  };
+  const b = $('#bring'); if (b) b.onclick = () => { const st = stock(); S.sub.next = S.simDay + Math.max(1, st.daysLeft); track('delivery_brought_forward',{to_day:S.sub.next}); render(); showToast(t('broughtFwd',{d:fmtDate(S.sub.next)})); };
+};
+
+/* Manage */
+let undoFn = null, toastTimer = null;
+function showToast(msg, undo){
+  const el = $('#toast'); $('#toast-msg').textContent = msg; el.hidden = false;
+  $('#toast-undo').hidden = !undo; undoFn = undo || null;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; undoFn = null; }, undo ? 5000 : 2500);
+}
+$('#toast-undo').onclick = () => { if (undoFn) { undoFn(); undoFn = null; $('#toast').hidden = true; } };
+
+VIEWS.aboneliklerim = () => {
+  const s = S.sub;
+  if (!s) return `<div class="narrow"><h1>${t('manageTitle')}</h1><div class="card empty">${IC.empty}<h2>${t('noSubTitle')}</h2><p class="muted small">${t('noSubText')}</p><a class="btn btn-primary" href="#/urun" style="margin-top:16px">${t('goPdp')}</a></div></div>`;
+  const p = S.plan, pr = priceFor(p, s.packs, s.bags);
+  const payExpired = S.sc.pay === 'expired' && !S.cardFixed && s.method === 'card';
+  const status = s.status === 'cancelled' ? 'cancelled' : s.status === 'paused' ? 'paused' : payExpired ? 'failed' : 'active';
+  const stLabel = {active:t('stActive'), paused:t('stPaused'), cancelled:t('stCancelled'), failed:t('stFailed')}[status];
+  const locked = isLocked();
+  const dis = (locked || s.status !== 'active') ? 'disabled' : '';
+  const expiry = S.sc.stock === 'expiry' && !s.altSeller && s.status === 'active';
+  return `<div class="narrow stack-l">
+    <h1>${t('manageTitle')}</h1>
+    ${payExpired && s.status!=='cancelled' ? `<div class="alert err">${IC.warn}<div><b>${t('payWarn')}</b>${t('payWarnText')} <button type="button" class="btn-text" id="fix-card">${t('updateCard')}</button></div></div>` : ''}
+    ${refitBox()}
+    ${expiry ? `<div class="alert warn">${IC.warn}<div><b>${t('expiryWarn')}</b>${t('expiryWarnText',{d:p.wetDays})}<div class="row" style="margin-top:6px"><button type="button" class="btn-text" id="keep-stock">${t('keep')}</button><button type="button" class="btn-text" id="alt-seller">${t('otherSeller')}</button></div></div></div>` : ''}
+    <section class="card stack" aria-labelledby="sub-h">
+      <div class="row between"><h2 id="sub-h" style="margin:0">${esc(S.dog.name)} · ${t('every',{w:s.w})}</h2><span class="status ${status}">${stLabel}</span></div>
+      <div class="prod">${thumb(p.wetId,IC.can)}<div class="grow small"><b>${prodName(p.wetId)}</b><br><span class="muted">${t('packs',{x:s.packs})}</span></div></div>
+      ${s.bags?`<div class="prod">${thumb(p.dryId,IC.bag)}<div class="grow small"><b>${prodName(p.dryId)}</b>${sampleTag()}<br><span class="muted">${t('bags',{kg:bagKg(p.dryId),x:s.bags})}</span></div></div>`:''}
+      ${s.status!=='cancelled' ? `<dl class="kv"><dt>${t(s.status==='paused'?'nextIfPaused':'nextDelivery')}</dt><dd>${fmtDate(s.next)}</dd><dt>${t('perDelivery')}</dt><dd>${fmtMoney(pr.total)} ${sampleTag()}</dd><dt>${t('sellerTitle')}</dt><dd>${s.altSeller?ALT_SELLER.name:SELLER.name}</dd></dl>
+      ${s.status==='active' ? `<p class="locked">${IC.lock} ${locked?t('lockedUntil',{d:fmtDate(s.next)}):t('editableUntil',{d:fmtDate(s.next-2)})}</p>` : `<p class="small muted">${t('pausedUntil',{d:fmtDate(s.pausedUntil)})}</p>`}` : `<p class="small muted">${s.finalDay!=null && s.finalDay > S.simDay ? t('finalDel',{d:fmtDate(s.finalDay)})+' ' : ''}${t('cancelled')}</p>`}
+    </section>
+    ${s.status==='cancelled' ? `<a class="btn btn-primary btn-block" href="#/abonelik" id="restart">${t('restart')}</a>` : `
+    <div class="action-grid">
+      <button type="button" class="btn btn-ghost" id="a-post" ${dis}>${t('postpone')}</button>
+      <button type="button" class="btn btn-ghost" id="a-skip" ${dis}>${t('skip')}</button>
+      <button type="button" class="btn btn-ghost" id="a-qty" aria-expanded="false" aria-controls="qty-panel" ${dis}>${t('changeQty')}</button>
+      <button type="button" class="btn btn-ghost" id="a-pause" ${locked?'disabled':''}>${s.status==='paused'?t('resume'):t('pause')}</button>
+    </div>
+    ${moveBox()}
+    <section class="card stack" id="qty-panel" hidden aria-labelledby="q-h"><h2 id="q-h">${t('qtyTitle')}</h2>
+      <div class="row between"><span class="small">${t('wet')} (${t('wet12')})</span><span class="stepper"><button type="button" data-q="packs" data-d="-1" aria-label="${t('wet')} −">−</button><output id="q-packs" aria-live="polite">${s.packs}</output><button type="button" data-q="packs" data-d="1" aria-label="${t('wet')} +">+</button></span></div>
+      ${p.dryG?`<div class="row between"><span class="small">${t('dry')} (${bagKg(p.dryId)})</span><span class="stepper"><button type="button" data-q="bags" data-d="-1" aria-label="${t('dry')} −">−</button><output id="q-bags" aria-live="polite">${s.bags}</output><button type="button" data-q="bags" data-d="1" aria-label="${t('dry')} +">+</button></span></div>`:''}
+      <button type="button" class="btn btn-primary" id="q-save">${t('save')}</button>
+    </section>
+    <section class="card stack" aria-labelledby="pm-h"><h2 id="pm-h">${t('payMethod')}</h2><div class="row between small"><span>${s.method==='card'?`${t('cardVal')} · ${payExpired?`<span style="color:var(--err)">${t('expired')}</span>`:t('exp')}`:methodLabel(s.method)}</span>${s.method==='card'?`<button type="button" class="btn-text" id="fix-card2">${t('updateCard')}</button>`:''}</div></section>
+    <a class="btn btn-danger btn-block" href="#/iptal">${t('cancel')}</a>`}
+  </div>`;
+};
+BIND.aboneliklerim = () => {
+  const s = S.sub; if (!s) return;
+  bindRefit();
+  const fixCard = () => { S.cardFixed = true; track('card_updated'); render(); showToast(t('cardUpdated')); };
+  ['#fix-card','#fix-card2'].forEach(id => { const b = $(id); if (b) b.onclick = fixCard; });
+  const ks = $('#keep-stock'); if (ks) ks.onclick = () => { S.sc.stock = 'normal'; track('near_expiry_accepted'); render(); };
+  const as = $('#alt-seller'); if (as) as.onclick = () => { s.altSeller = true; track('seller_switched',{reason:'near_expiry'}); render(); showToast(t('sellerSwitched')); };
+  const rs = $('#restart'); if (rs) rs.onclick = () => { S.sub = null; S.subDraft = null; track('subscription_restart_started'); };
+  bindMove();
+  ['post','skip'].forEach(k => { const b = $('#a-'+k); if (b) b.onclick = () => requestMove(k); });
+  const pa = $('#a-pause'); if (pa) pa.onclick = () => { if (s.status !== 'paused') { requestMove('pause'); return; } s.status = 'active'; s.next = Math.max(s.next - 28, S.simDay + 3); delete s.pausedUntil; track('subscription_resumed'); render(); showToast(t('resumed')); };
+  const q = $('#a-qty'); if (q) q.onclick = () => { const pn = $('#qty-panel'); pn.hidden = !pn.hidden; q.setAttribute('aria-expanded', String(!pn.hidden)); if (!pn.hidden) $('button', pn).focus(); };
+  const tmp = {packs:s.packs, bags:s.bags};
+  const upd = () => { $$('[data-q]').forEach(b => { const k = b.dataset.q, dd = +b.dataset.d; b.disabled = (dd<0 && tmp[k] <= (k==='packs'?1:1)) || (dd>0 && tmp[k] >= 6); }); const a = $('#q-packs'); if (a) a.textContent = tmp.packs; const c = $('#q-bags'); if (c) c.textContent = tmp.bags; };
+  $$('[data-q]').forEach(b => b.onclick = () => { tmp[b.dataset.q] += +b.dataset.d; upd(); });
+  upd();
+  const qs = $('#q-save'); if (qs) qs.onclick = () => { s.packs = tmp.packs; s.bags = tmp.bags; s.refit = false; track('quantity_changed',{packs:s.packs, bags:s.bags}); render(); showToast(t('qtySaved')); };
+};
+
+/* Cancel */
+VIEWS.iptal = () => {
+  if (!S.sub || S.sub.status === 'cancelled') { setTimeout(() => go('aboneliklerim')); return ''; }
+  const r = S.cancelReason;
+  const off = isLocked() || S.sub.status !== 'active' ? 'disabled' : '';
+  const tip = r === 'r1' ? t('r1Tip') : r === 'r2' ? t('r2Tip') : r === 'r3' ? t('r3Tip') : '';
+  return `<div class="narrow stack-l">
+    <div><h1>${t('cancelTitle')}</h1><p class="muted small">${t('cancelSub')}</p></div>
+    <div class="action-grid"><button type="button" class="btn btn-ghost" id="c-skip" ${off}>${t('skip')}</button><button type="button" class="btn btn-ghost" id="c-pause" ${off}>${t('pause')}</button></div>
+    ${moveBox()}${isLocked()?`<p class="locked">${IC.lock} ${t('finalDel',{d:fmtDate(S.sub.next)})}</p>`:''}
+    <fieldset class="card field"><legend>${t('reasonQ')}</legend><div class="radio-list">${['r1','r2','r3','r4'].map(k => `<label class="check"><input type="radio" name="reason" value="${k}" ${r===k?'checked':''}><span>${t(k)}</span></label>`).join('')}</div>
+    ${tip?`<div class="alert info" style="margin-top:8px" role="status">${IC.info}<div>${tip}</div></div>`:''}</fieldset>
+    <div class="stack"><a class="btn btn-primary btn-block" href="#/aboneliklerim" id="c-keep">${t('keepSub')}</a><button type="button" class="btn btn-danger btn-block" id="c-confirm">${t('confirmCancel')}</button></div>
+  </div>`;
+};
+BIND.iptal = () => {
+  if (!$('#c-confirm')) return;
+  if (!BIND.iptal.seen) { BIND.iptal.seen = true; track('cancel_flow_started'); }
+  $$('[name=reason]').forEach(x => x.onchange = () => { S.cancelReason = x.value; track('cancel_reason_selected',{reason:x.value}); render(); $('[name=reason]:checked').focus(); });
+  bindMove('cancel_flow');
+  $('#c-skip').onclick = () => requestMove('skip','cancel_flow');
+  $('#c-pause').onclick = () => requestMove('pause','cancel_flow');
+  $('#c-keep').onclick = () => { track('cancel_saved',{by:'keep'}); BIND.iptal.seen = false; };
+  $('#c-confirm').onclick = () => { if (isLocked()) S.sub.finalDay = S.sub.next; S.sub.status = 'cancelled'; track('subscription_cancelled',{reason:S.cancelReason||'none'}); S.cancelReason = null; BIND.iptal.seen = false; go('aboneliklerim'); };
+};
+
+/* ---------------- demo panel ---------------- */
+function segHTML(name, opts, cur){ return `<div class="seg ${opts.length>3?'cols-2':''}" role="radiogroup">${opts.map(([v,l]) => `<label><input type="radio" name="d-${name}" value="${v}" ${String(cur)===String(v)?'checked':''}><span>${l}</span></label>`).join('')}</div>`; }
+function renderDemo(){
+  const b = $('#demo-body'); if (!b) return;
+  const aw = activeWeeks();
+  b.innerHTML = `
+    <h3>${t('dMetric')}</h3>
+    <div class="metric"><b id="metric-val">${t('dMetricVal',{a:aw.size, b:week()+1})}</b><span class="dots" role="img" aria-label="${t('weekDots')}">${[3,2,1,0].map(k => `<i class="${aw.has(week()-k)?'on':''}"></i>`).join('')}</span><span class="muted xs">${t('dEngLegend')}</span></div>
+    <h3>${t('dScenario')}</h3>${segHTML('profile',[['adult',t('dAdult')],['puppy',t('dPuppy')],['senior',t('dSenior')],['allergy',t('dAllergy')]],S.sc.profile)}
+    <button type="button" class="btn btn-ghost btn-sm btn-block" id="d-prefill" style="margin-top:8px">${t('dPrefill')}</button>
+    <h3>${t('dStock')}</h3>${segHTML('stock',[['normal',t('dNormal')],['low',t('dLow')],['changed',t('dChanged')],['expiry',t('dExpiry')]],S.sc.stock)}
+    <h3>${t('dPay')}</h3>${segHTML('pay',[['ok',t('dOk')],['declined',t('dDeclined')],['expired',t('dExpired')]],S.sc.pay)}
+    <h3>${t('dNet')}</h3>${segHTML('net',[['normal',t('dFast')],['slow',t('dSlow')],['error',t('dErr')]],S.sc.net)}
+    <div class="toggle-row"><label for="d-prem">${t('dPremium')}</label><input type="checkbox" id="d-prem" ${S.sc.premium?'checked':''}></div>
+    <h3>${t('dTime')}</h3><p class="muted xs">${t('dDay',{d:S.simDay+' · '+fmtDate(S.simDay)})}</p>
+    <div class="row" style="margin-top:6px"><button type="button" class="btn btn-ghost btn-sm grow" id="d-day">${t('dPlusDay')}</button><button type="button" class="btn btn-ghost btn-sm grow" id="d-week">${t('dPlusWeek')}</button></div>
+    <h3>${t('dJump')}</h3>
+    <div class="seg cols-2">${[['urun','jPdp'],['profil','jWiz'],['plan','jPlan'],['abonelik','jSub'],['odeme','jPay'],['kopegim','jHub'],['aboneliklerim','jManage'],['iptal','jCancel']].map(([r,k]) => `<label><input type="radio" name="d-jump" value="${r}" ${route()===r?'checked':''}><span>${t(k)}</span></label>`).join('')}</div>
+    <h3>${t('dLog')}</h3><ol class="log" id="log"></ol>
+    <button type="button" class="btn btn-ghost btn-sm btn-block" id="d-reset" style="margin-top:16px">${t('dReset')}</button>`;
+  renderLog();
+  $$('[name=d-profile]').forEach(r => r.onchange = () => { S.sc.profile = r.value; save(); });
+  $('#d-prefill').onclick = () => { S.sub = null; S.subDraft = null; S.inv = null; S.transStart = null; S.payError = false; S.payStep = null; S.wetShare = 0.3; S.lastWeightMsg = null; S.dog = Object.assign({}, PRESETS[S.sc.profile], {since:S.simDay}); S.draft = {}; S.wizStep = 1; setPlan(); S.netFailedOnce = false; track('demo_profile_filled',{preset:S.sc.profile}); go('plan'); };
+  $$('[name=d-stock]').forEach(r => r.onchange = () => { S.sc.stock = r.value; if (S.sub) S.sub.altSeller = r.value === 'changed'; render(); });
+  $$('[name=d-pay]').forEach(r => r.onchange = () => { S.sc.pay = r.value; S.cardFixed = false; S.payError = false; if (r.value==='expired' && S.payMethod==='hepsipay') S.payMethod = 'card'; render(); });
+  $$('[name=d-net]').forEach(r => r.onchange = () => { S.sc.net = r.value; S.netFailedOnce = false; save(); });
+  $('#d-prem').onchange = e => { S.sc.premium = e.target.checked; render(); };
+  const deliver = day => { S.sub.history.push(day); receiveDelivery(day); track('delivery_completed',{day}); };
+  const adv = n => { S.lastWeightMsg = null; pendingMove = null; for (let i = 0; i < n; i++) { S.simDay++; const s = S.sub; if (!s) continue;
+    if (s.status === 'paused' && s.pausedUntil <= S.simDay) { s.status = 'active'; delete s.pausedUntil; track('pause_ended'); }
+    if (s.status === 'active' && s.next <= S.simDay) { deliver(s.next); s.next += s.w*7; }
+    if (s.status === 'cancelled' && s.finalDay === S.simDay) { deliver(s.finalDay); s.finalDay = null; } } render(); };
+  $('#d-day').onclick = () => adv(1);
+  $('#d-week').onclick = () => adv(7);
+  $$('[name=d-jump]').forEach(r => r.onchange = () => {
+    const to = r.value;
+    if (['plan','abonelik','odeme','kopegim'].includes(to) && !S.dog) { S.dog = Object.assign({}, PRESETS[S.sc.profile], {since:S.simDay}); S.plan = computePlan(S.dog, S.wetShare); }
+    if (to === 'odeme' && !S.subDraft) { S.subDraft = {w:recommendCadence(S.plan), start:3}; }
+    if ((to === 'aboneliklerim' || to === 'iptal') && !S.sub && S.dog) {}
+    go(to);
+  });
+  $('#d-reset').onclick = () => { const lang = S.lang; try { localStorage.removeItem(KEY); } catch(e){} S = fresh(); S.lang = lang; BIND.urun.seen = false; BIND.kopegim.lastDay = undefined; go('urun'); };
+}
+function renderLog(){
+  const l = $('#log'); if (!l) return;
+  l.innerHTML = S.events.length ? S.events.map(e => `<li class="${ENG.has(e.name)?'eng':''}"><time>${e.ts} · D${e.day}</time><span class="ev">${e.name}</span>${Object.keys(e.props).length?' '+esc(JSON.stringify(e.props)):''}</li>`).join('') : `<li>${t('dLogEmpty')}</li>`;
+  const m = $('#metric-val'); if (m) m.textContent = t('dMetricVal',{a:activeWeeks().size, b:week()+1});
+}
+const demo = $('#demo'), fab = $('#demo-open');
+const openDemo = o => { demo.hidden = !o; fab.setAttribute('aria-expanded', String(o)); if (o) $('#demo-close').focus(); else fab.focus(); };
+fab.onclick = () => openDemo(demo.hidden);
+$('#demo-close').onclick = () => openDemo(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !demo.hidden) openDemo(false); });
+
+$$('.lang button').forEach(b => b.onclick = () => { S.lang = b.dataset.lang; render(); });
+
+try { if (/export/.test(location.search)) document.body.classList.add('export'); } catch(e){}
+setHash(CUR, true);
+render(false);
+})();
+</script>
+</body>
+</html>
