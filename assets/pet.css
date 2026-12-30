@@ -66,3 +66,11 @@ body:has(:where(#theme-light:checked)) .pet .vc-after{background:none}
 .pet-btn:focus-visible{outline:2px solid var(--vc-txt);outline-offset:3px}
 .pet .story .q a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
 @media(max-width:700px){.pet-try{justify-content:flex-start}}
+/* synthetic persona check */
+.pet-check{margin-top:64px;padding-top:24px;border-top:1px solid var(--n-850)}
+.pet-check h3{margin:0;font-weight:400}
+.pet-check .pet-phones{margin-top:88px;align-items:start}
+.pet-check .pet-phones figcaption{color:var(--n-300)}.pet-check .pet-phones figcaption b{color:var(--n-100)}
+body:has(:where(#theme-light:checked)) .pet-check{border-color:var(--n-300)}
+body:has(:where(#theme-light:checked)) .pet-check .pet-phones figcaption{color:var(--n-850)}body:has(:where(#theme-light:checked)) .pet-check .pet-phones figcaption b{color:var(--n-950)}
+@media(max-width:700px){.pet-check .pet-phones{grid-template-columns:1fr;gap:32px;margin-top:40px}.pet-check .pet-phones figure,.pet-check .pet-phones figure:nth-child(3){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:20px}}
