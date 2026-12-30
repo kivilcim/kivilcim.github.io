@@ -213,7 +213,8 @@ fieldset.card>legend{float:left;width:100%;padding:0;margin:0 0 12px}fieldset.ca
 .locked svg{flex:none}
 .metric .dots i{background:transparent;border-color:#7FD6A4}
 .metric .dots i.on{background:#7FD6A4}
-.plan-price{background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:14px;padding-top:4px}
+.plan-price{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px}
+.seg .cost{display:block;font-weight:400;color:var(--ink-3)}
 .plan-price span{color:var(--ink-3);font-size:12px;flex-basis:100%}
 .seg label:has(input:checked){border-color:#878894;background:#fff;box-shadow:0 1px 2px rgba(38,38,43,.06)}
 .seg label:has(input:focus-visible){box-shadow:var(--focus)}
@@ -415,6 +416,28 @@ footer.legal{max-width:1120px;margin:0 auto;padding:0 16px 96px;font-size:12px;c
 /* ---------------- i18n ---------------- */
 const STR = {
 tr:{
+ allFish:'Balık', allOther:'Başka bir şey',
+ fishT:'Balık alerjisi için henüz plan yok', fishP:'Buradaki mamaların hepsinde balık var. {n} için uygun bir mamayı veterinerine sor.', fishSub:'Aktif aboneliğindeki mamalarda da balık var. Aboneliği duraklatabilir ya da iptal edebilirsin.', fishGoSub:'Aboneliğe git', fishGo:'Pet Shop\'a dön',
+ otherT:'Bu alerjiyi kontrol edemiyoruz', otherP:'Yalnızca tavuk, sığır, tahıl ve balığı kontrol ediyoruz. Abone olmadan önce paketlerin içerik listesini {n} için dokunan şeylerle karşılaştır.',
+ lifeAdult1:'1 yaşında',
+ growT:'{n} büyüdü: {age}', growSeniorT:'{n} artık yaşlı köpek grubunda: {age}', growP:'Yeni plan günde {b} kcal (şu an {a}).', growFoods:'Mamalar: {f}.', growCost:'Teslimat başına {b} (şu an {a}).', growGo:'Yeni plana geç', growLock:'Sıradaki teslimat kilitli. {d} tarihinden itibaren geçebilirsin.', growDone:'Plan güncellendi',
+ foodsT:'Plan artık başka mama kullanıyor', foodsBadT:'Sıradaki teslimatta {a} var', foodsP:'Yeni teslimat: {box}. Teslimat başına {b} (şu an {a}).', foodsLock:'Bu teslimat kilitli. {n} için vermeden önce veterinerine sor. {d} tarihinden itibaren mamayı değiştirebilirsin.', foodsEgg:'tavuk yumurtası',
+ changeDel:'Teslimatı değiştir', delTitle:'Teslimat içeriği ve sıklığı', newTotal:'Yeni tutar, teslimat başına', nowTotal:'şu an {p}', wNote:'Sonraki teslimat {d} olarak kalır. Yeni sıklık o günden sonra başlar.', delSaved:'Teslimat güncellendi', covers:'Sıklığa göre: {x}',
+ costDay:'Günde yaklaşık {d}, ayda {m}', perDayShort:'{p}/gün',
+ addrWork:'İş · Büyükdere Cad. No:45, Şişli / İstanbul', addrChange:'Değiştir', addrClose:'Kapat', addrNew:'Yeni adres ekle', addrName:'Adres adı', addrLine:'Adres', addrAdd:'Adresi ekle', addrErr:'İki alanı da doldur.', addrSaved:'Teslimat adresi güncellendi', addrLocked:'Bu teslimat kilitli olduğu için adres {d} tarihinden itibaren değiştirilebilir.',
+ r2Less:'Daha az yaş mamalı plan günde yaklaşık {b} tutar (şu an {a}).', r3Go:'Kuru ve yaş dengesini değiştir', r2Go:'Plana bak',
+ limits:'Planlar 12 aylıktan büyük kediler ve 10 kg\'a kadar köpekler için.',
+ pmBen1x:'Günlük porsiyonu ve petine uygun mamayı gör', pmOtherPre:'Planda başka bir mama olabilir. Abone olmadan önce hangisi olduğunu görürsün.',
+ pmOtherT:'Planda bu mama yok', pmOther:'{n} için plan {f} kullanıyor. Bu mamayla henüz plan hazırlayamıyoruz, ama tek seferlik alabilirsin.', pmSubPlan:'Plana abone ol', andF:'ve', boxFoods:'Teslimattaki mamalar',
+ kittenT:'Yavru kediler için henüz plan yok', kittenP:'Kedi planları 12 aylıktan itibaren hazırlanıyor. Yavru kediler için uygun mamalara bakabilirsin. Porsiyon için paketteki tabloya bak ya da veterinerine sor.', kittenGo:'Yavru kedi mamalarına bak',
+ bigT:'10 kg üzeri için henüz plan yok', bigP:'Daha küçük bir kilo yazarsan porsiyon yanlış çıkar. Mamalara yine de göz atabilirsin. Porsiyon için paketteki tabloya bak ya da veterinerine sor.', bigGoDog:'Köpek mamalarına bak', bigGoCat:'Kedi mamalarına bak',
+ repT:'{a} için aktif bir abonelik var', repP:'Şimdilik hesapta tek pet olabiliyor. {b} için plan oluşturursan {a} için olan plan ve abonelik sona erer.', repLock:'Şimdilik hesapta tek pet olabiliyor ve {a} için sıradaki teslimat kilitli. {d} tarihinden itibaren değiştirebilirsin.', repKeep:'{a} kalsın', repSame:'Aynı pet, sadece adını düzelt', repGo:'{b} ile değiştir',
+ repNote:'Planı oluşturduğunda {a} için olan abonelik sona erecek.', repDone:'{a} için olan abonelik sona erdi',
+ fBody:'Vücudu nasıl?', bodySlim:'Zayıf', bodyIdeal:'İdeal', bodyHeavy:'Kilolu', fBodyHint:'İdeal: kaburgalarını hafifçe dokununca hissedersin, üstten bakınca beli belli olur.',
+ heavyT:'Bu porsiyon kilo verdirmez', heavyP:'Hesap {n} için bugünkü kiloya göre. Hedef kiloyu ve ona uygun porsiyonu veterinerine sor.', slimT:'Bu porsiyon kilo aldırmaz', slimP:'Hesap {n} için bugünkü kiloya göre. Zayıflığın nedenini ve hedef kiloyu veterinerine sor.',
+ oldCatT:'10 yaşından büyük kedi', oldCatP:'Porsiyon yaşa göre azaltılmadı. {n} için her ay kilo kontrolü yap, kilo kaybı olursa veterinerine haber ver.',
+ holdLoss:'{n} {x} kg verdi, porsiyonu azaltmadık', holdGain:'{n} {x} kg aldı, porsiyonu artırmadık', holdP:'Yeni kilo kaydedildi ({b} kg). Porsiyon {a} kg\'a göre günde {k} kcal olarak kalıyor. Değiştirmeden önce veterinerine danış.', holdGo:'Veterinerimle konuştum, porsiyonu güncelle',
+ haveSub:'Zaten aktif bir aboneliğin var',
  crPet:'Pet Shop', crDog:'Köpek maması', crCat:'Kedi maması', crDry:'Kuru mama', crWet:'Yaş mama', crL:'Sayfa yolu',
  h_all_dry:'Kuru mama', h_all_wet:'Yaş mama', h_dog_dry:'Kuru köpek maması', h_dog_wet:'Yaş köpek maması', h_cat_dry:'Kuru kedi maması', h_cat_wet:'Yaş kedi maması',
  listCount:'{x} ürün gösteriliyor', listCount1:'1 ürün gösteriliyor', sortL:'Sırala', sortRec:'Önerilen', sortUp:'En düşük fiyat', sortDown:'En yüksek fiyat', chAll:'Tümü', petL:'Pet türü', filtL:'Filtreler', chNoChicken:'Tavuk eti içermeyen', chPuppy:'Yavruya uygun', chKitten:'Yavruya uygun',
@@ -528,7 +551,7 @@ tr:{
  history:'Geçmiş teslimatlar', delivered:'Teslim edildi',
  cancelTitle:'İptal etmeden önce', cancelSub:'Bir teslimatı atlayabilir ya da aboneliği duraklatabilirsin. İstersen doğrudan iptal edebilirsin.',
  reasonQ:'Neden iptal ediyorsun? (isteğe bağlı)', r1:'Çok fazla mama birikti', r2:'Fiyat', r3:'Petim bu mamayı sevmedi', r4:'Başka bir nedenle',
- r1Tip:'Sıklığı uzatmak ya da bir teslimatı atlamak birikmeyi önler.', r2Tip:'Premium ile ek %5 indirim ve ücretsiz kargo alabilirsin.', r3Tip:'Planı başka bir tarifle güncelleyebilirsin.',
+ r1Tip:'Sıklığı uzatmak ya da bir teslimatı atlamak birikmeyi önler.', r2Tip:'Premium ile ek %5 indirim ve ücretsiz kargo alabilirsin.', r3Tip:'Planda şimdilik tek tarif var. Kuru ve yaş dengesini değiştirebilir ya da başka bir mama denerken aboneliği duraklatabilirsin.',
  confirmCancel:'Yine de iptal et', keepSub:'Aboneliği koru', cancelled:'Abonelik iptal edildi. Planın Petim sayfasında kalmaya devam ediyor.',
  restart:'Yeniden abone ol',
  dScenario:'Pet profili', dAdult:'Yetişkin köpek', dPuppy:'Yavru köpek', dSenior:'Yaşlı köpek', dAllergy:'Alerjili köpek',
@@ -555,6 +578,28 @@ tr:{
  gotoPlan:'Plan ekranı açıldı', screen:'{s} ekranı'
 },
 en:{
+ allFish:'Fish', allOther:'Something else',
+ fishT:'No plans for a fish allergy yet', fishP:'Every food here contains fish. Ask your vet for a food that suits {n}.', fishSub:'The food in your active subscription contains fish too. You can pause or cancel it.', fishGoSub:'Go to subscription', fishGo:'Back to Pet Shop',
+ otherT:'We can\'t check this allergy', otherP:'We only check chicken, beef, grain and fish. Before you subscribe, compare the ingredient list on the packs with what {n} reacts to.',
+ lifeAdult1:'1 year old',
+ growT:'{n} has grown up: {age}', growSeniorT:'{n} is now in the senior group: {age}', growP:'The new plan is {b} kcal a day (now {a}).', growFoods:'Food: {f}.', growCost:'{b} per delivery (now {a}).', growGo:'Switch to the new plan', growLock:'The next delivery is locked. You can switch from {d}.', growDone:'Plan updated',
+ foodsT:'The plan now uses different food', foodsBadT:'The next delivery contains {a}', foodsP:'New delivery: {box}. {b} per delivery (now {a}).', foodsLock:'This delivery is locked. Ask your vet before giving it to {n}. You can change the food from {d}.', foodsEgg:'chicken egg',
+ changeDel:'Change delivery', delTitle:'Delivery contents and frequency', newTotal:'New total per delivery', nowTotal:'now {p}', wNote:'The next delivery stays {d}. The new frequency starts after it.', delSaved:'Delivery updated', covers:'For this frequency: {x}',
+ costDay:'About {d} a day, {m} a month', perDayShort:'{p}/day',
+ addrWork:'Work · Büyükdere Cad. No:45, Şişli / Istanbul', addrChange:'Change', addrClose:'Close', addrNew:'Add a new address', addrName:'Address name', addrLine:'Address', addrAdd:'Add address', addrErr:'Fill in both fields.', addrSaved:'Delivery address updated', addrLocked:'This delivery is locked, so the address can be changed from {d}.',
+ r2Less:'A plan with less wet food costs about {b} a day (now {a}).', r3Go:'Change the dry and wet balance', r2Go:'See the plan',
+ limits:'Plans cover cats from 12 months and dogs up to 10 kg.',
+ pmBen1x:'See the daily portion and a food that suits your pet', pmOtherPre:'Your plan may use a different food. You\'ll see which one before you subscribe.',
+ pmOtherT:'This food is not in the plan', pmOther:'{n}\'s plan uses {f}. We can\'t build a plan with this food yet, but you can buy it once.', pmSubPlan:'Subscribe to plan', andF:'and', boxFoods:'Food in each delivery',
+ kittenT:'No plans for kittens yet', kittenP:'Cat plans start at 12 months. You can still browse foods that suit kittens. For portions, use the table on the pack or ask your vet.', kittenGo:'See food for kittens',
+ bigT:'No plans above 10 kg yet', bigP:'Entering a lower weight would give the wrong portion. You can still browse the food. For portions, use the table on the pack or ask your vet.', bigGoDog:'See dog food', bigGoCat:'See cat food',
+ repT:'{a} has an active subscription', repP:'An account holds one pet for now. Creating a plan for {b} ends {a}\'s plan and subscription.', repLock:'An account holds one pet for now, and {a}\'s next delivery is locked. You can make this change from {d}.', repKeep:'Keep {a}', repSame:'Same pet, just fix the name', repGo:'Replace with {b}',
+ repNote:'{a}\'s subscription ends when you create this plan.', repDone:'{a}\'s subscription has ended',
+ fBody:'Body shape', bodySlim:'Slim', bodyIdeal:'Ideal', bodyHeavy:'Heavy', fBodyHint:'Ideal: you can feel the ribs with a light touch and see a waist from above.',
+ heavyT:'This portion won\'t bring weight down', heavyP:'It is based on {n}\'s weight today. Ask your vet for a target weight and a portion to match.', slimT:'This portion won\'t add weight', slimP:'It is based on {n}\'s weight today. Ask your vet about the cause and a target weight.',
+ oldCatT:'Cat over 10 years old', oldCatP:'The portion is not reduced for age. Weigh {n} every month and tell your vet about any weight loss.',
+ holdLoss:'{n} lost {x} kg, so we didn\'t cut the portion', holdGain:'{n} gained {x} kg, so we didn\'t raise the portion', holdP:'The new weight is saved ({b} kg). The portion stays at {k} kcal a day, based on {a} kg. Check with your vet before changing it.', holdGo:'I\'ve spoken to my vet, update the portion',
+ haveSub:'You already have an active subscription',
  crPet:'Pet Shop', crDog:'Dog food', crCat:'Cat food', crDry:'Dry food', crWet:'Wet food', crL:'Breadcrumbs',
  h_all_dry:'Dry food', h_all_wet:'Wet food', h_dog_dry:'Dry dog food', h_dog_wet:'Wet dog food', h_cat_dry:'Dry cat food', h_cat_wet:'Wet cat food',
  listCount:'Showing {x} products', listCount1:'Showing 1 product', sortL:'Sort by', sortRec:'Recommended', sortUp:'Lowest price', sortDown:'Highest price', chAll:'All', petL:'Type of pet', filtL:'Filters', chNoChicken:'No chicken meat', chPuppy:'Suits puppies', chKitten:'Suits kittens',
@@ -668,7 +713,7 @@ en:{
  history:'Past deliveries', delivered:'Delivered',
  cancelTitle:'Before you cancel', cancelSub:'You can skip a delivery or pause instead. You can still cancel directly.',
  reasonQ:'Why are you cancelling? (optional)', r1:'Too much food piling up', r2:'Price', r3:'My pet didn\'t like it', r4:'Something else',
- r1Tip:'A longer frequency or skipping one delivery prevents a pile-up.', r2Tip:'Premium gives an extra 5% and free shipping.', r3Tip:'You can update the plan with another recipe.',
+ r1Tip:'A longer frequency or skipping one delivery prevents a pile-up.', r2Tip:'Premium gives an extra 5% and free shipping.', r3Tip:'Plans have one recipe for now. You can change the dry and wet balance, or pause while you try another food.',
  confirmCancel:'Cancel anyway', keepSub:'Keep subscription', cancelled:'Subscription cancelled. Your plan stays on My pet.',
  restart:'Subscribe again',
  dScenario:'Pet profile', dAdult:'Adult dog', dPuppy:'Puppy', dSenior:'Senior dog', dAllergy:'Dog, allergy',
@@ -709,39 +754,40 @@ const PRESETS = {
   allergy:{name:'Luna', breed:'Shih Tzu', ageY:3, ageM:0, kg:5.5, act:'normal', neut:'yes', all:['chicken'], newFood:'yes'},
   cat:    {species:'cat', name:'Mia', breed:'Domestic Shorthair', ageY:4, ageM:0, kg:4.5, act:'normal', neut:'yes', all:[], newFood:'no'}
 };
+/* Allergens: N&D wet from farmina.com (herring, fish oil and chicken egg in every can; chicken meat in the puppy can). Every dry food lists fish. December 2026. */
 const PRODUCTS = {
-  wet:      {kind:'wet', kcal:160, price:2138.40, contains:['lamb'], stage:'adult', tr:'N&D Pumpkin Kuzu, Bal Kabağı & Yaban Mersini Mini Yaş Mama 12x140 g', en:'N&D Pumpkin Lamb, Pumpkin & Blueberry Mini Wet Food 12x140 g', img:'img/nd-pumpkin-lamb-mini.webp'},
-  wetPuppy: {kind:'wet', kcal:160, price:2028.00, contains:['lamb'], stage:'puppy', tr:'N&D Pumpkin Kuzu & Bal Kabağı Mini Yavru Yaş Mama 12x140 g', en:'N&D Pumpkin Lamb & Pumpkin Mini Puppy Wet Food 12x140 g'},
+  wet:      {kind:'wet', kcal:160, price:2138.40, contains:['lamb','fish'], egg:true, stage:'adult', tr:'N&D Pumpkin Kuzu, Bal Kabağı & Yaban Mersini Mini Yaş Mama 12x140 g', en:'N&D Pumpkin Lamb, Pumpkin & Blueberry Mini Wet Food 12x140 g', img:'img/nd-pumpkin-lamb-mini.webp'},
+  wetPuppy: {kind:'wet', kcal:160, price:2028.00, contains:['lamb','chicken','fish'], egg:true, stage:'puppy', tr:'N&D Pumpkin Kuzu & Bal Kabağı Mini Yavru Yaş Mama 12x140 g', en:'N&D Pumpkin Lamb & Pumpkin Mini Puppy Wet Food 12x140 g'},
   wetPuppyAlt:{kind:'wet', kcal:80, price:979.90, contains:['lamb'], stage:'puppy', tr:'Küçük ırk yavru kuzu etli yaş mama 12x85 g', en:'Small-breed puppy lamb wet food 12x85 g', sample:true},
-  dry:      {kind:'dry', kcalg:3.9, g:1800, price:1818.81, contains:['chicken'], stage:'all', tr:'Orijen Small Breed Kuru Mama 1,8 kg', en:'Orijen Small Breed Dry Food 1.8 kg', img:'img/orijen-small-breed.webp'},
-  dryAlt:   {kind:'dry', kcalg:3.9, g:2000, price:3999.00, contains:[], stage:'all', tr:'Orijen Six Fish Kuru Mama 2 kg', en:'Orijen Six Fish Dry Food 2 kg', img:'img/orijen-six-fish.webp'},
-  dryPuppy: {kind:'dry', kcalg:3.9, g:1800, price:1818.81, contains:['chicken'], stage:'all', tr:'Orijen Small Breed Kuru Mama 1,8 kg', en:'Orijen Small Breed Dry Food 1.8 kg', img:'img/orijen-small-breed.webp'},
-  dryPuppyAlt:{kind:'dry', kcalg:3.9, g:2000, price:3999.00, contains:[], stage:'all', tr:'Orijen Six Fish Kuru Mama 2 kg', en:'Orijen Six Fish Dry Food 2 kg', img:'img/orijen-six-fish.webp'},
+  dry:      {kind:'dry', kcalg:3.9, g:1800, price:1818.81, contains:['chicken','fish'], stage:'all', tr:'Orijen Small Breed Kuru Mama 1,8 kg', en:'Orijen Small Breed Dry Food 1.8 kg', img:'img/orijen-small-breed.webp'},
+  dryAlt:   {kind:'dry', kcalg:3.9, g:2000, price:3999.00, contains:['fish'], stage:'all', tr:'Orijen Six Fish Kuru Mama 2 kg', en:'Orijen Six Fish Dry Food 2 kg', img:'img/orijen-six-fish.webp'},
+  dryPuppy: {kind:'dry', kcalg:3.9, g:1800, price:1818.81, contains:['chicken','fish'], stage:'all', tr:'Orijen Small Breed Kuru Mama 1,8 kg', en:'Orijen Small Breed Dry Food 1.8 kg', img:'img/orijen-small-breed.webp'},
+  dryPuppyAlt:{kind:'dry', kcalg:3.9, g:2000, price:3999.00, contains:['fish'], stage:'all', tr:'Orijen Six Fish Kuru Mama 2 kg', en:'Orijen Six Fish Dry Food 2 kg', img:'img/orijen-six-fish.webp'},
   /* One-off products: sold on the listing and product pages, not used in plans. */
-  dry45:    {kind:'dry', kcalg:3.9, g:4500, price:4295.00, contains:['chicken'], stage:'all', tr:'Orijen Small Breed Kuru Mama 4,5 kg', en:'Orijen Small Breed Dry Food 4.5 kg', img:'img/orijen-small-breed.webp'},
+  dry45:    {kind:'dry', kcalg:3.9, g:4500, price:4295.00, contains:['chicken','fish'], stage:'all', tr:'Orijen Small Breed Kuru Mama 4,5 kg', en:'Orijen Small Breed Dry Food 4.5 kg', img:'img/orijen-small-breed.webp'},
   // maybe: chicken-derived ingredients not checked, so it is never offered to a pet with a chicken allergy.
-  dryRed:   {kind:'dry', kcalg:3.9, g:2000, price:4800.00, contains:['beef','lamb'], maybe:['chicken'], stage:'all', tr:'Orijen Regional Red Kuru Mama 2 kg', en:'Orijen Regional Red Dry Food 2 kg', img:'img/orijen-regional-red.webp'},
+  dryRed:   {kind:'dry', kcalg:3.9, g:2000, price:4800.00, contains:['beef','lamb','fish'], maybe:['chicken'], stage:'all', tr:'Orijen Regional Red Kuru Mama 2 kg', en:'Orijen Regional Red Dry Food 2 kg', img:'img/orijen-regional-red.webp'},
   // Original: Trendyol price; Tundra: PetBurada price. December 2026. Tundra lists whole eggs, so it is not offered for a chicken allergy.
-  dryOrig:  {kind:'dry', kcalg:3.9, g:2000, price:2089.14, contains:['chicken'], stage:'all', tr:'Orijen Original Kuru Mama 2 kg', en:'Orijen Original Dry Food 2 kg', img:'img/orijen-original.webp'},
-  dryTundra:{kind:'dry', kcalg:3.9, g:2000, price:3024.00, contains:['beef','lamb'], maybe:['chicken'], stage:'all', tr:'Orijen Tundra Kuru Mama 2 kg', en:'Orijen Tundra Dry Food 2 kg', img:'img/orijen-tundra.webp'},
+  dryOrig:  {kind:'dry', kcalg:3.9, g:2000, price:2089.14, contains:['chicken','fish'], stage:'all', tr:'Orijen Original Kuru Mama 2 kg', en:'Orijen Original Dry Food 2 kg', img:'img/orijen-original.webp'},
+  dryTundra:{kind:'dry', kcalg:3.9, g:2000, price:3024.00, contains:['beef','lamb','fish'], maybe:['chicken'], stage:'all', tr:'Orijen Tundra Kuru Mama 2 kg', en:'Orijen Tundra Dry Food 2 kg', img:'img/orijen-tundra.webp'},
   /* Cat food. Wet: 1,122 kcal/kg from Farmina, so 79 kcal per 70 g can; price is a Turkish retailer's single-can price x 12.
      Dry: 4,070 kcal/kg is from Orijen's EU product page; price from a Turkish retailer. December 2026. */
-  catWet:   {kind:'wet', kcal:79, price:1260.00, contains:['lamb'], egg:true, stage:'adult', tr:'N&D Pumpkin Kuzu, Bal Kabağı & Yaban Mersini Kedi Yaş Mama 12x70 g', en:'N&D Pumpkin Lamb, Pumpkin & Blueberry Cat Wet Food 12x70 g', img:'img/nd-pumpkin-lamb-cat.webp'},
-  catDry:   {kind:'dry', kcalg:4.07, g:1800, price:2557.49, contains:[], stage:'all', tr:'Orijen Six Fish Kedi Kuru Mama 1,8 kg', en:'Orijen Six Fish Cat Dry Food 1.8 kg', img:'img/orijen-six-fish-cat-eu.webp'},
+  catWet:   {kind:'wet', kcal:79, price:1260.00, contains:['lamb','fish'], egg:true, stage:'adult', tr:'N&D Pumpkin Kuzu, Bal Kabağı & Yaban Mersini Kedi Yaş Mama 12x70 g', en:'N&D Pumpkin Lamb, Pumpkin & Blueberry Cat Wet Food 12x70 g', img:'img/nd-pumpkin-lamb-cat.webp'},
+  catDry:   {kind:'dry', kcalg:4.07, g:1800, price:2557.49, contains:['fish'], stage:'all', tr:'Orijen Six Fish Kedi Kuru Mama 1,8 kg', en:'Orijen Six Fish Cat Dry Food 1.8 kg', img:'img/orijen-six-fish-cat-eu.webp'},
   /* Shown on the product page only, never put in a plan. 4,120 kcal/kg is from the maker's 2024 US product sheet.
      No Turkish listing was found, so the price is an estimate: the Six Fish price per kilo x 2.9. */
   // One-off cat and dog foods. Prices from Turkish retailers, December 2026: zoo.com.tr, Markamama, KolayMama. Ingredients and energy from the makers' EU pages.
-  catOrig:  {kind:'dry', g:1800, price:2425.00, contains:['chicken'], stage:'all', tr:'Orijen Original Cat Kuru Mama 1,8 kg', en:'Orijen Original Cat Dry Food 1.8 kg', img:'img/orijen-original-cat.webp'},
-  catRed:   {kind:'dry', g:1800, price:3859.00, contains:['beef','lamb'], maybe:['chicken'], stage:'all', tr:'Orijen Regional Red Kedi Kuru Mama 1,8 kg', en:'Orijen Regional Red Cat Dry Food 1.8 kg', img:'img/orijen-regional-red-cat.webp'},
-  catPac:   {kind:'dry', g:1800, price:2660.00, contains:[], stage:'all', tr:'Acana Pacifica Kedi Kuru Mama 1,8 kg', en:'Acana Pacifica Cat Dry Food 1.8 kg', img:'img/acana-pacifica-cat.webp'},
-  catGrass: {kind:'dry', g:1800, price:2565.00, contains:['chicken'], stage:'all', tr:'Acana Grasslands Kedi Kuru Mama 1,8 kg', en:'Acana Grasslands Cat Dry Food 1.8 kg', img:'img/acana-grasslands-cat.webp'},
-  dryAcSmall:{kind:'dry', g:2000, price:1710.00, contains:['chicken'], stage:'adult', tr:'Acana Adult Small Breed Kuru Mama 2 kg', en:'Acana Adult Small Breed Dry Food 2 kg', img:'img/acana-small-breed.webp'},
-  dryAcRed: {kind:'dry', g:2000, price:1710.00, contains:['beef','lamb'], stage:'all', tr:'Acana Red Meat Kuru Mama 2 kg', en:'Acana Red Meat Dry Food 2 kg', img:'img/acana-red-meat.webp'},
-  catWild:  {kind:'dry', kcalg:4.12, g:2900, price:4120.40, contains:[], stage:'all', tr:'Orijen Wild Reserve Kedi Kuru Mama 2,9 kg', en:'Orijen Wild Reserve Cat Dry Food 2.9 kg', img:'img/orijen-wild-reserve-cat.webp'}
+  catOrig:  {kind:'dry', g:1800, price:2425.00, contains:['chicken','fish'], stage:'all', tr:'Orijen Original Cat Kuru Mama 1,8 kg', en:'Orijen Original Cat Dry Food 1.8 kg', img:'img/orijen-original-cat.webp'},
+  catRed:   {kind:'dry', g:1800, price:3859.00, contains:['beef','lamb','fish'], maybe:['chicken'], stage:'all', tr:'Orijen Regional Red Kedi Kuru Mama 1,8 kg', en:'Orijen Regional Red Cat Dry Food 1.8 kg', img:'img/orijen-regional-red-cat.webp'},
+  catPac:   {kind:'dry', g:1800, price:2660.00, contains:['fish'], stage:'all', tr:'Acana Pacifica Kedi Kuru Mama 1,8 kg', en:'Acana Pacifica Cat Dry Food 1.8 kg', img:'img/acana-pacifica-cat.webp'},
+  catGrass: {kind:'dry', g:1800, price:2565.00, contains:['chicken','fish'], stage:'all', tr:'Acana Grasslands Kedi Kuru Mama 1,8 kg', en:'Acana Grasslands Cat Dry Food 1.8 kg', img:'img/acana-grasslands-cat.webp'},
+  dryAcSmall:{kind:'dry', g:2000, price:1710.00, contains:['chicken','fish'], stage:'adult', tr:'Acana Adult Small Breed Kuru Mama 2 kg', en:'Acana Adult Small Breed Dry Food 2 kg', img:'img/acana-small-breed.webp'},
+  dryAcRed: {kind:'dry', g:2000, price:1710.00, contains:['beef','lamb','fish'], stage:'all', tr:'Acana Red Meat Kuru Mama 2 kg', en:'Acana Red Meat Dry Food 2 kg', img:'img/acana-red-meat.webp'},
+  catWild:  {kind:'dry', kcalg:4.12, g:2900, price:4120.40, contains:['fish'], stage:'all', tr:'Orijen Wild Reserve Kedi Kuru Mama 2,9 kg', en:'Orijen Wild Reserve Cat Dry Food 2.9 kg', img:'img/orijen-wild-reserve-cat.webp'}
 };
 const SELLER = {name:'AKSUVETERİNERLİK', score:'9,7'};
 const ALT_SELLER = {name:'PatiDepo', score:'9,4', delta:24.90};
-const ALLERGEN = {chicken:{tr:'tavuk',en:'chicken'}, beef:{tr:'sığır',en:'beef'}, grain:{tr:'tahıl',en:'grain'}, game:{tr:'av eti',en:'game meat'}, lamb:{tr:'kuzu',en:'lamb'}};
+const ALLERGEN = {chicken:{tr:'tavuk',en:'chicken'}, beef:{tr:'sığır',en:'beef'}, grain:{tr:'tahıl',en:'grain'}, fish:{tr:'balık',en:'fish'}, game:{tr:'av eti',en:'game meat'}, lamb:{tr:'kuzu',en:'lamb'}};
 // Bella (demo persona) has a photo; any other pet keeps the generic icon
 const dogPic = d => d && d.name === 'Bella' && d.breed === 'Jack Russell Terrier' ? '<img src="img/bella.webp" alt="">' : speciesOf(d) === 'cat' ? IC.cat : IC.dog;
 /* Gallery from Orijen's and Acana's own product pages (EU). shots(file, name, [extra views]) */
@@ -787,7 +833,7 @@ const SAME = {dryPuppy:'dry', dryPuppyAlt:'dryAlt'};
 const canon = id => SAME[id] || id;
 const unitPrice = id => PRODUCTS[id].price + (S.sc.stock === 'changed' ? ALT_SELLER.delta : 0);
 /* Does this food suit this pet? Same species, no listed allergen, right life stage. */
-const suits = (P, d) => { const p = PRODUCTS[P.pid]; return P.pet === speciesOf(d) && ![...p.contains, ...(p.maybe||[]), ...(p.egg ? ['chicken'] : [])].some(a => d.all.includes(a)) && !(lifeStage(d) === 'puppy' && p.stage === 'adult'); };
+const suits = (P, d) => { const p = PRODUCTS[P.pid]; return !d.all.includes('other') && P.pet === speciesOf(d) && ![...p.contains, ...(p.maybe||[]), ...(p.egg ? ['chicken'] : [])].some(a => d.all.includes(a)) && !(lifeStage(d) === 'puppy' && p.stage === 'adult'); };
 const bagKg = id => { const g = PRODUCTS[id].g; return (g/1000).toLocaleString(S.lang==='tr'?'tr-TR':'en-US') + ' kg'; };
 
 /* ---------------- state ---------------- */
@@ -804,6 +850,7 @@ try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}'));
 if (!S.cart || typeof S.cart !== 'object') S.cart = {}; // older visits stored only a count
 Object.keys(S.cart).forEach(id => { if (!PRODUCTS[id]) delete S.cart[id]; });
 try { const l = new URLSearchParams(location.search).get('lang'); if (l === 'tr' || l === 'en') S.lang = l; } catch(e){}
+if (S.sub && !S.sub.wetId && S.plan) { S.sub.wetId = S.plan.wetId; S.sub.dryId = S.plan.dryId; } // subscriptions saved before foods were stored on them
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
 
 /* ---------------- helpers ---------------- */
@@ -832,9 +879,25 @@ const activeWeeks = () => new Set(S.events.filter(e => ENG.has(e.name)).map(e =>
 
 /* ---------------- plan math (sample) ---------------- */
 function lifeStage(d){ const m = d.ageY*12 + d.ageM; if (speciesOf(d) === 'cat') return 'adult'; return m < 12 ? 'puppy' : (d.ageY >= 10 ? 'senior' : 'adult'); }
-function computePlan(d, share){
-  const stage = lifeStage(d);
-  const rer = 70 * Math.pow(d.kg, 0.75);
+/* Portion weight (planKg) can lag behind the last weigh-in (kg): worrying changes are held until the owner has asked a vet.
+   refKg is the weight at set-up or at the last vet check, so slow drift adds up. The 10% limit is an assumption a vet should confirm. */
+const HOLD = 0.10;
+const planKg = d => d.planKg ?? d.kg;
+const isHeld = d => planKg(d) !== d.kg;
+function applyWeight(d, v){
+  const ref = d.refKg ?? d.kg, diff = v - ref, body = d.body || 'ideal', growing = lifeStage(d) === 'puppy' && diff > 0;
+  const hold = !growing && diff !== 0 && (Math.abs(diff) / ref >= HOLD - 1e-9 || (body === 'slim' && diff < 0) || (body === 'heavy' && diff > 0));
+  d.planKg = hold ? planKg(d) : v; d.refKg = ref; d.kg = v;
+  if (hold) track('weight_change_held', {from:ref, to:v});
+  return hold;
+}
+const holdBox = d => { if (!isHeld(d)) return ''; const ref = d.refKg ?? planKg(d);
+  return `<div class="alert warn" id="hold-box" tabindex="-1">${IC.warn}<div><b>${t(d.kg < ref ? 'holdLoss' : 'holdGain',{n:esc(d.name), x:fmtNum(Math.abs(d.kg - ref))})}</b>${t('holdP',{a:fmtNum(planKg(d)), b:fmtNum(d.kg), k:S.plan.kcal})}<div class="row" style="margin-top:6px"><button type="button" class="btn-text" id="hold-go">${t('holdGo')}</button></div></div></div>`; };
+function bindHold(){ const b = $('#hold-go'); if (b) b.onclick = () => { const old = S.plan.kcal, d = S.dog; d.planKg = d.refKg = d.kg; setPlan(true); S.lastWeightMsg = weightMsg(old); track('plan_recalculated',{kcal:S.plan.kcal, vet:true}); render(); announce(t('weightUpdated', S.lastWeightMsg.v)); const h = $('h1'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }; }
+const weightMsg = old => ({k:'weightUpdated', v:{a:S.plan.kcal, b:(S.plan.kcal>=old?'+':'')+(S.plan.kcal-old)+' kcal'}});
+function computePlan(d, share, keep){
+  const stage = keep || lifeStage(d);
+  const rer = 70 * Math.pow(planKg(d), 0.75);
   let f = stage === 'puppy' ? ((d.ageY*12 + d.ageM) < 4 ? 3.0 : 2.0) : stage === 'senior' ? 1.4 : (d.neut === 'yes' ? 1.6 : 1.8);
   // Cats: 1.2 neutered, 1.4 intact (Merck Veterinary Manual). The activity adjustment below is an assumption for both species.
   const cat = speciesOf(d) === 'cat'; if (cat) f = d.neut === 'yes' ? 1.2 : 1.4;
@@ -881,8 +944,8 @@ function addToCart(items, from){ items.forEach(([id,q]) => { id = canon(id); S.c
 const paintCartCount = () => { const c = $('#cart-count'), n = cartCount(); c.hidden = !n; c.textContent = n; };
 /* Food at home: a ledger that only deliveries fill. Consumption is settled before any plan change or delivery. */
 const invAt = day => { const v = S.inv, p = S.plan; if (!v || !p) return null; const n = Math.max(0, day - v.day); return Object.assign({}, v, {day, cans:Math.max(0, v.cans - p.cans*n), dry:Math.max(0, v.dry - p.dryG*n)}); };
-function receiveDelivery(day){ const v = invAt(day) || {cans:0, dry:0}; const cans = v.cans + S.sub.packs*12, dry = v.dry + S.sub.bags*PRODUCTS[S.plan.dryId].g; S.inv = {day, cans, dry, capCans:cans}; if (S.dog.newFood === 'yes' && S.transStart == null) S.transStart = day; }
-function setPlan(){ if (S.inv) S.inv = invAt(S.simDay); S.plan = computePlan(S.dog, S.wetShare); if (S.sub && S.sub.status !== 'cancelled') S.sub.refit = true; }
+function receiveDelivery(day){ const v = invAt(day) || {cans:0, dry:0}; const cans = v.cans + S.sub.packs*12, dry = v.dry + S.sub.bags*PRODUCTS[S.sub.dryId].g; S.inv = {day, cans, dry, capCans:cans}; if (S.dog.newFood === 'yes' && S.transStart == null) S.transStart = day; }
+function setPlan(keep){ if (S.inv) S.inv = invAt(S.simDay); S.plan = computePlan(S.dog, S.wetShare, keep && S.plan ? S.plan.stage : null); if (S.sub && S.sub.status !== 'cancelled') S.sub.refit = true; }
 const boxText = (p, packs, bags) => t('packs',{x:packs}) + (bags ? ' + ' + t('bags',{kg:bagKg(p.dryId),x:bags}) : '');
 const isLocked = () => !!S.sub && S.sub.status === 'active' && S.sub.next - S.simDay < 2;
 /* Moving a delivery: warn first if the food at home would run out before the new date. */
@@ -901,14 +964,29 @@ function doMove(kind, from){
 }
 function requestMove(kind, from){ if (isLocked()) return; if (!moveRisk(kind)) { doMove(kind, from); return; } pendingMove = kind; track('move_warning_shown',{kind}); render(); $('#mv-box').focus(); }
 function bindMove(from){ const g = $('#mv-go'), k = $('#mv-keep'); if (g) g.onclick = () => doMove(pendingMove, from); if (k) k.onclick = () => { const id = (from ? '#c-' : '#a-') + pendingMove; pendingMove = null; track('move_kept'); render(); const b = $(id); if (b) b.focus(); }; }
-function refitNeed(){ const s = S.sub, p = S.plan; if (!s || !s.refit || s.status !== 'active') return null; const o = cadenceOptions(p).find(o => o.w === s.w); return o.packs === s.packs && o.bags === s.bags ? null : o; }
-function refitBox(){ const o = refitNeed(); if (!o) return ''; const s = S.sub, p = S.plan;
-  if (isLocked()) return `<div class="alert info">${IC.lock}<div><b>${t('refitT')}</b>${t('refitLocked',{d:fmtDate(s.next)})}</div></div>`;
-  return `<div class="alert warn">${IC.warn}<div><b>${t('refitT')}</b>${t('refitText',{w:s.w, box:boxText(p,o.packs,o.bags), a:fmtMoney(priceFor(p,s.packs,s.bags).total), b:fmtMoney(priceFor(p,o.packs,o.bags).total)})}<div class="row" style="margin-top:6px"><button type="button" class="btn-text" id="refit-go">${t('refitGo')}</button><button type="button" class="btn-text" id="refit-keep">${t('keep')}</button></div></div></div>`; }
-function bindRefit(){ const g = $('#refit-go'), k = $('#refit-keep');
-  if (g) g.onclick = () => { const o = refitNeed(); S.sub.packs = o.packs; S.sub.bags = o.bags; S.sub.refit = false; track('quantity_changed',{from:'plan_change', packs:o.packs, bags:o.bags}); render(true); showToast(t('refitDone')); };
+/* A subscription keeps its own foods, so a changed plan never swaps them without a yes. */
+const foodsDiffer = () => canon(S.sub.wetId) !== canon(S.plan.wetId) || canon(S.sub.dryId) !== canon(S.plan.dryId);
+const allergensIn = () => { const all = S.dog.all, ids = [S.sub.wetId, S.sub.dryId], hit = [...new Set(ids.flatMap(id => PRODUCTS[id].contains))].filter(a => all.includes(a)); return hit.map(a => ALLERGEN[a][S.lang]); };
+const fitSub = o => { const s = S.sub, p = S.plan; s.packs = o.packs; s.bags = o.bags; s.wetId = p.wetId; s.dryId = p.dryId; s.refit = false; };
+function refitNeed(){ const s = S.sub, p = S.plan; if (!liveSub() || !p || grown()) return null; const o = cadenceOptions(p).find(o => o.w === s.w), foods = foodsDiffer(); if (!foods && (!s.refit || (o.packs === s.packs && o.bags === s.bags))) return null; return {...o, foods}; }
+function refitBox(){ const o = refitNeed(); if (!o) return ''; const s = S.sub, p = S.plan, bad = o.foods ? allergensIn() : [];
+  const title = bad.length ? t('foodsBadT',{a:bad.join(', ')}) : t(o.foods ? 'foodsT' : 'refitT'), kind = bad.length ? 'err' : 'warn';
+  if (isLocked()) return `<div class="alert ${bad.length ? 'err' : 'info'}">${bad.length ? IC.warn : IC.lock}<div><b>${title}</b>${t(bad.length ? 'foodsLock' : 'refitLocked',{n:esc(S.dog.name), d:fmtDate(s.next)})}</div></div>`;
+  const a = fmtMoney(priceFor(s,s.packs,s.bags).total), b = fmtMoney(priceFor(p,o.packs,o.bags).total);
+  return `<div class="alert ${kind}">${IC.warn}<div><b>${title}</b>${o.foods ? t('foodsP',{box:o.packs+' × '+prodName(p.wetId)+(o.bags ? ' + '+o.bags+' × '+prodName(p.dryId) : ''), a, b}) : t('refitText',{w:s.w, box:boxText(p,o.packs,o.bags), a, b})}<div class="row" style="margin-top:6px"><button type="button" class="btn-text" id="refit-go">${t('refitGo')}</button>${o.foods ? '' : `<button type="button" class="btn-text" id="refit-keep">${t('keep')}</button>`}</div></div></div>`; }
+function bindRefit(){ bindGrow(); const g = $('#refit-go'), k = $('#refit-keep');
+  if (g) g.onclick = () => { const o = refitNeed(); fitSub(o); track('quantity_changed',{from:'plan_change', packs:o.packs, bags:o.bags, foods_changed:o.foods}); render(true); showToast(t('refitDone')); };
   if (k) k.onclick = () => { S.sub.refit = false; track('plan_refit_declined'); render(true); }; }
-const ageText = d => { const st = lifeStage(d); return st === 'puppy' ? t('lifePuppy',{m:d.ageY*12+d.ageM}) : st === 'senior' ? t('lifeSenior',{y:d.ageY}) : t('lifeAdult',{y:d.ageY}); };
+/* The simulated clock ages the pet. The plan keeps its life stage until the owner accepts the new one. */
+const MONTH = 30.4;
+function agePet(){ const d = S.dog; if (!d) return; const from = d.ageDay ?? d.since ?? S.simDay, m = Math.floor((S.simDay - from) / MONTH);
+  if (m > 0) { const all = d.ageY*12 + +d.ageM + m; d.ageY = Math.floor(all/12); d.ageM = all % 12; d.ageDay = from + Math.round(m * MONTH); } }
+const foodNames = p => prodName(p.wetId) + (p.dryG ? ' ' + t('andF') + ' ' + prodName(p.dryId) : '');
+const grown = () => !!S.dog && !!S.plan && S.plan.stage !== lifeStage(S.dog);
+function growBox(){ if (!grown()) return ''; const d = S.dog, s = liveSub() ? S.sub : null, np = computePlan(d, S.wetShare), o = s && cadenceOptions(np).find(o => o.w === s.w);
+  return `<div class="alert info">${IC.info}<div><b>${t(np.stage === 'senior' ? 'growSeniorT' : 'growT',{n:esc(d.name), age:ageText(d)})}</b>${t('growP',{a:S.plan.kcal, b:np.kcal})} ${t('growFoods',{f:foodNames(np)})}${o ? ' ' + t('growCost',{a:fmtMoney(priceFor(s,s.packs,s.bags).total), b:fmtMoney(priceFor(np,o.packs,o.bags).total)}) : ''}${isLocked() ? ' ' + t('growLock',{d:fmtDate(s.next)}) : `<div class="row" style="margin-top:6px"><button type="button" class="btn-text" id="grow-go">${t('growGo')}</button></div>`}</div></div>`; }
+function bindGrow(){ const g = $('#grow-go'); if (g) g.onclick = () => { setPlan(); if (liveSub()) fitSub(cadenceOptions(S.plan).find(o => o.w === S.sub.w)); track('life_stage_changed',{stage:S.plan.stage, kcal:S.plan.kcal}); render(true); showToast(t('growDone')); }; }
+const ageText = d => { const st = lifeStage(d); return st === 'puppy' ? t('lifePuppy',{m:d.ageY*12+d.ageM}) : st === 'senior' ? t('lifeSenior',{y:d.ageY}) : d.ageY === 1 ? t('lifeAdult1') : t('lifeAdult',{y:d.ageY}); };
 const actText = a => t(a === 'low' ? 'actLow' : a === 'high' ? 'actHigh' : 'actNormal');
 const breedText = b => b === 'mixed' ? t('mixed') : (S.lang === 'tr' && CAT_BREED_TR[b]) || b;
 
@@ -945,7 +1023,7 @@ const setPath = p => {
   if (CUR === 'liste') { const l = listAt(); if (l.pet !== 'all') S.pdp = l.pet; SUB = listPath(l.pet, l.form).slice(6); }
 };
 const setHash = replace => { const h = '#/' + path(); try { if (replace || location.hash === h) history.replaceState(null, '', h); else history.pushState(null, '', h); } catch(e){} };
-const go = (p, replace) => { $('#toast').hidden = true; SCROLL[path()] = window.scrollY; setPath(p); setHash(replace); render(true); };
+const go = (p, replace) => { addrOpen = mCard = false; $('#toast').hidden = true; SCROLL[path()] = window.scrollY; setPath(p); setHash(replace); render(true); };
 try { history.scrollRestoration = 'manual'; } catch(e){}
 const syncHash = () => { const p = hashPath(); if (!p || p === path()) return; SCROLL[path()] = window.scrollY; setPath(p); render(true); window.scrollTo(0, SCROLL[path()] || 0); };
 window.addEventListener('popstate', syncHash);
@@ -955,8 +1033,10 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 /* ---------------- render ---------------- */
 let loading = false;
 function render(focus){
+  agePet();
   const r = route();
   // guards
+  if ((r === 'abonelik' || (r === 'odeme' && !once())) && liveSub()) { go('aboneliklerim', true); showToast(t('haveSub')); return; }
   if (r === 'odeme' && once()) { if (!cartCount()) { go('sepet', true); return; } }
   else if (['plan','abonelik','odeme','onay'].includes(r) && !S.dog) { go('profil', true); return; }
   if (r === 'odeme' && !once() && !S.subDraft) { go('abonelik', true); return; }
@@ -997,7 +1077,7 @@ const EXTRA = {
 const PLAN_IDS = ['dry','dryAlt','wet','catDry','catWet'];
 function listData(){
   const {pet, form} = listAt(), d = S.dog, scope = Object.values(PDPS).filter(P => pet === 'all' || P.pet === pet);
-  const canFit = !!d && (pet === 'all' || pet === speciesOf(d));
+  const canFit = !(S.dog && S.dog.all.includes('other')) && !!d && (pet === 'all' || pet === speciesOf(d));
   // a filter that would keep everything or nothing is not offered
   const useful = Object.keys(EXTRA).filter(k => { const n = scope.filter(EXTRA[k]).length; return n && n < scope.length; });
   const on = S.lf.extra.filter(k => useful.includes(k));
@@ -1010,7 +1090,7 @@ VIEWS.liste = () => {
   const {pet, form, d, canFit, useful, on, items} = listData(), fit = canFit && S.lf.fit, tr = trail(pet, form);
   const chip = (k, label, sel) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${sel}">${sel ? IC.check : ''}${label}</button>`;
   const active = S.sub && S.sub.status !== 'cancelled', mine = d && S.plan && canFit, p = S.plan;
-  const nudge = active || (d && !mine) ? '' : `<li class="nudge s${3 - items.length % 3}"><h2>${mine ? t('nudgeT2',{n:esc(d.name)}) : t('nudgeT')}</h2><p>${mine ? t('nudgeP2',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can') + (p.dryG ? ' '+t('andW')+' '+p.dryG+' g' : '')}) : t('nudgeP')}</p><a class="btn btn-primary" href="#/${mine ? 'plan' : 'profil'}" id="list-plan">${t(mine ? 'pmSeePlan' : 'nudgeGo')}</a></li>`;
+  const nudge = active || (d && !mine) ? '' : `<li class="nudge s${3 - items.length % 3}"><h2>${mine ? t('nudgeT2',{n:esc(d.name)}) : t('nudgeT')}</h2><p>${mine ? '' : t('limits')+' '}${mine ? t('nudgeP2',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can') + (p.dryG ? ' '+t('andW')+' '+p.dryG+' g' : '')}) : t('nudgeP')}</p><a class="btn btn-primary" href="#/${mine ? 'plan' : 'profil'}" id="list-plan">${t(mine ? 'pmSeePlan' : 'nudgeGo')}</a></li>`;
   return `${tr.length > 1 ? crumbsHTML(tr, true) : ''}
   <div class="stack">
     <div class="list-head"><div><h1>${form ? t('h_'+pet+'_'+form) : tr[tr.length-1][1]}</h1><p class="small muted">${countText(items.length)}</p></div>
@@ -1093,11 +1173,12 @@ VIEWS.urun = () => {
     const isWet = pr.kind === 'wet', other = P.dry !== canon(isWet ? p.wetId : p.dryId);
     const pdpLasts = other || (!isWet && !p.dryG) ? '' : t('pmLasts',{d:isWet ? p.wetDays : Math.floor(P.g/p.dryG)}) + ' · ';
     const flag = d.all.length && PRODUCTS[P.dry].contains.some(a => d.all.includes(a)) ? `<div class="alert warn" style="margin-top:10px">${IC.warn}<div>${t('allergyFlag',{n:esc(d.name),a:ALLERGEN[d.all.find(a=>PRODUCTS[P.dry].contains.includes(a))||d.all[0]][S.lang]})}</div></div>` : p.stage === 'puppy' && pr.stage === 'adult' ? `<div class="alert warn" style="margin-top:10px">${IC.warn}<div>${t('notPuppy',{n:esc(d.name)})}</div></div>` : pr.egg && d.all.includes('chicken') ? `<div class="alert warn" style="margin-top:10px">${IC.warn}<div><b>${t('eggT')}</b>${t('eggText',{n:esc(d.name)})}</div></div>` : (p.stage === 'puppy' ? `<div class="alert info" style="margin-top:10px">${IC.info}<div>${t('puppyFlag',{n:esc(d.name)})}</div></div>` : '');
-    mod = `<div class="dog-chip"><div class="avatar">${dogPic(d)}</div><div class="grow"><b>${t('pmFor',{n:esc(d.name)})}</b><p class="small muted">${other ? prodName(p.dryId) + ' · ' : pdpLasts}${p.dryG && (other || !isWet) ? t('perDay',{x:p.dryG+' g'}) : t('perDay',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can')})}</p>${pdpLasts && !isWet && P.g !== PRODUCTS[p.dryId].g ? `<p class="xs muted">${t('pmBag',{kg:bagKg(p.dryId), d:p.dryDays})}</p>` : ''}</div></div>${flag}
-      <div class="row" style="margin-top:12px"><a class="btn btn-ghost grow" href="#/plan">${t('pmSeePlan')}</a><a class="btn btn-primary grow" href="#/abonelik">${t('pmSubscribe')}</a></div>`;
+    mod = `<div class="dog-chip"><div class="avatar">${dogPic(d)}</div><div class="grow"><b>${t('pmFor',{n:esc(d.name)})}</b>${other ? '' : `<p class="small muted">${pdpLasts}${p.dryG && !isWet ? t('perDay',{x:p.dryG+' g'}) : t('perDay',{x:fmtNum(p.cans)+' '+t(p.cans===1?'canOne':'can')})}</p>`}${pdpLasts && !isWet && P.g !== PRODUCTS[p.dryId].g ? `<p class="xs muted">${t('pmBag',{kg:bagKg(p.dryId), d:p.dryDays})}</p>` : ''}</div></div>${flag}${other ? `<div class="alert info" style="margin-top:10px">${IC.info}<div><b>${t('pmOtherT')}</b>${t('pmOther',{n:esc(d.name), f:prodName(p.wetId) + (p.dryG ? ' ' + t('andF') + ' ' + prodName(p.dryId) : '')})}</div></div>` : ''}
+      <div class="row" style="margin-top:12px"><a class="btn btn-ghost grow" href="#/plan">${t('pmSeePlan')}</a><a class="btn btn-primary grow" href="#/abonelik">${t(other ? 'pmSubPlan' : 'pmSubscribe')}</a></div>`;
   } else {
-    mod = `<ul class="benefits"><li>${IC.check}<span>${t('pmBen1')}</span></li><li>${IC.check}<span>${t('pmBen2')}</span></li><li>${IC.check}<span>${t('pmBen3')} ${sampleTag()} · <span class="premium-tag">PREMIUM</span> ${t('pmBen3p')}</span></li></ul>
-      <a class="btn btn-primary btn-block" href="#/profil" id="pm-cta">${t('pmCta')}</a><p class="xs muted" style="text-align:center;margin-top:6px">${t('pmTime')}</p>`;
+    const inPlans = ['dry','wet','catDry','catWet'].includes(P.dry); // the food a plan starts from; others may be swapped
+    mod = `${inPlans ? '' : `<p class="small" style="margin-bottom:8px">${t('pmOtherPre')}</p>`}<ul class="benefits"><li>${IC.check}<span>${t(inPlans ? 'pmBen1' : 'pmBen1x')}</span></li><li>${IC.check}<span>${t('pmBen2')}</span></li><li>${IC.check}<span>${t('pmBen3')} ${sampleTag()} · <span class="premium-tag">PREMIUM</span> ${t('pmBen3p')}</span></li></ul>
+      <a class="btn btn-primary btn-block" href="#/profil" id="pm-cta">${t('pmCta')}</a><p class="xs muted" style="text-align:center;margin-top:6px">${t('pmTime')}</p><p class="small muted" style="text-align:center;margin-top:4px">${t('limits')}</p>`;
   }
   return `${crumbsHTML(trail(K, pr.kind))}
   <div class="pdp">
@@ -1138,7 +1219,7 @@ BIND.urun = () => {
 
 /* Wizard */
 VIEWS.profil = () => {
-  const d = Object.assign({species:pdpKey(), name:'', breed:'', ageY:'', ageM:0, kg:'', act:'normal', neut:'yes', all:[], newFood:'no'}, S.dog || {}, S.draft);
+  const d = Object.assign({species:pdpKey(), name:'', breed:'', ageY:'', ageM:0, kg:'', act:'normal', body:'ideal', neut:'yes', all:[], newFood:'no'}, S.dog || {}, S.draft);
   const n = S.wizStep;
   const steps = [t('s1'), t('s2'), t('s3')];
   let body = '';
@@ -1148,18 +1229,20 @@ VIEWS.profil = () => {
     <div class="field"><label for="f-breed">${t('fBreed')}</label><select id="f-breed" aria-describedby="h-breed">${breedsFor(speciesOf(d)).map(b => `<option value="${b}" ${d.breed===b?'selected':''}>${breedText(b)}</option>`).join('')}</select><p class="hint" id="h-breed">${t('fBreedHint')}</p></div>
     <div class="two"><div class="field"><label for="f-agey">${t('fAgeY')}</label><input type="number" inputmode="numeric" id="f-agey" min="0" max="20" value="${esc(d.ageY)}" aria-describedby="e-age"></div>
     <div class="field"><label for="f-agem">${t('fAgeM')}</label><select id="f-agem">${[...Array(12).keys()].map(m => `<option ${+d.ageM===m?'selected':''}>${m}</option>`).join('')}</select></div></div>
-    <p class="err-msg" id="e-age" hidden>${t('fAgeErr')}</p>`;
+    <div class="field" style="margin-top:0"><p class="err-msg" id="e-age" hidden>${t('fAgeErr')}</p></div><div id="wiz-stop"></div>`;
   if (n === 2) body = `
-    <div class="field"><label for="f-kg">${t('fWeight')}</label><input type="number" inputmode="decimal" step="0.1" id="f-kg" min="1" max="10" value="${esc(d.kg)}" aria-describedby="h-kg e-kg"><p class="hint" id="h-kg">${t(speciesOf(d)==='cat'?'fWeightHintCat':'fWeightHint')}</p><p class="err-msg" id="e-kg" hidden>${t('fWeightErr')}</p></div>
+    <div class="field"><label for="f-kg">${t('fWeight')}</label><input type="number" inputmode="decimal" step="0.1" id="f-kg" min="1" max="10" value="${esc(d.kg)}" aria-describedby="h-kg e-kg"><p class="hint" id="h-kg">${t(speciesOf(d)==='cat'?'fWeightHintCat':'fWeightHint')}</p><p class="err-msg" id="e-kg" hidden>${t('fWeightErr')}</p></div><div id="wiz-stop"></div>
+    <fieldset class="field" aria-describedby="h-body"><legend>${t('fBody')}</legend><p class="hint" id="h-body">${t('fBodyHint')}</p><div class="seg">${[['slim','bodySlim'],['ideal','bodyIdeal'],['heavy','bodyHeavy']].map(([v,k]) => `<label><input type="radio" name="body" value="${v}" ${(d.body||'ideal')===v?'checked':''}><span>${t(k)}</span></label>`).join('')}</div></fieldset>
     <fieldset class="field"><legend>${t('fAct')}</legend><div class="seg">${['low','normal','high'].map(a => `<label><input type="radio" name="act" value="${a}" ${d.act===a?'checked':''}><span>${actText(a)}</span></label>`).join('')}</div></fieldset>
     <fieldset class="field"><legend>${t('fNeut')}</legend><div class="seg">${['yes','no'].map(a => `<label><input type="radio" name="neut" value="${a}" ${d.neut===a?'checked':''}><span>${t(a)}</span></label>`).join('')}</div></fieldset>`;
   if (n === 3) body = `
-    <fieldset class="field"><legend>${t('fAll')}</legend><div class="checks">${['chicken','beef','grain'].map(a => `<label class="check"><input type="checkbox" name="all" value="${a}" ${d.all.includes(a)?'checked':''}><span>${t('all'+a[0].toUpperCase()+a.slice(1))}</span></label>`).join('')}</div></fieldset>
-    <fieldset class="field"><legend>${t('fNew')}</legend><p class="hint" id="h-new">${t('fNewHint')}</p><div class="seg" aria-describedby="h-new">${['yes','no'].map(a => `<label><input type="radio" name="newFood" value="${a}" ${d.newFood===a?'checked':''}><span>${t(a)}</span></label>`).join('')}</div></fieldset>`;
+    <fieldset class="field"><legend>${t('fAll')}</legend><div class="checks">${['chicken','beef','grain','fish','other'].map(a => `<label class="check"><input type="checkbox" name="all" value="${a}" ${d.all.includes(a)?'checked':''}><span>${t('all'+a[0].toUpperCase()+a.slice(1))}</span></label>`).join('')}</div></fieldset>
+    <fieldset class="field"><legend>${t('fNew')}</legend><p class="hint" id="h-new">${t('fNewHint')}</p><div class="seg" aria-describedby="h-new">${['yes','no'].map(a => `<label><input type="radio" name="newFood" value="${a}" ${d.newFood===a?'checked':''}><span>${t(a)}</span></label>`).join('')}</div></fieldset><div id="wiz-stop"></div>`;
   return `<div class="narrow">
     <p class="small muted">${t('step',{a:n,b:3})} · ${steps[n-1]}</p>
-    <h1>${t('wizTitle')}</h1>
+    <h1>${t('wizTitle')}</h1>${n === 1 ? `<p class="small muted" style="margin-top:4px">${t('limits')}</p>` : ''}
     <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${n}" aria-label="${t('step',{a:n,b:3})}">${[1,2,3].map(i => `<span class="${i<=n?'on':''}"></span>`).join('')}</div>
+    ${n > 1 && S.draft.petChange === 'replace' && liveSub() ? `<div class="alert info" style="margin-bottom:12px">${IC.info}<div>${t('repNote',{a:esc(S.dog.name)})}</div></div>` : ''}
     <form class="card stack-l" id="wiz" novalidate>${body}
       <div class="actions">${n>1 ? `<button type="button" class="btn btn-ghost" id="wiz-back">${t('back')}</button>` : `<a class="btn btn-ghost" href="#/urun">${t('back')}</a>`}
       <button type="submit" class="btn btn-primary">${n<3 ? t('next') : t('makePlan')}</button></div>
@@ -1168,9 +1251,27 @@ VIEWS.profil = () => {
 function readWiz(){
   const f = $('#wiz'); const dr = S.draft;
   if ($('#f-name', f)) { dr.species = f.querySelector('[name=species]:checked').value; dr.name = $('#f-name').value.trim(); dr.breed = $('#f-breed').value; dr.ageY = $('#f-agey').value === '' ? '' : +$('#f-agey').value; dr.ageM = +$('#f-agem').value; }
-  if ($('#f-kg', f)) { dr.kg = $('#f-kg').value === '' ? '' : +$('#f-kg').value; dr.act = (f.querySelector('[name=act]:checked')||{}).value || 'normal'; dr.neut = (f.querySelector('[name=neut]:checked')||{}).value || 'yes'; }
+  if ($('#f-kg', f)) { dr.kg = $('#f-kg').value === '' ? '' : +$('#f-kg').value; dr.body = (f.querySelector('[name=body]:checked')||{}).value || 'ideal'; dr.act = (f.querySelector('[name=act]:checked')||{}).value || 'normal'; dr.neut = (f.querySelector('[name=neut]:checked')||{}).value || 'yes'; }
   if (f.querySelector('[name=all]')) { dr.all = $$('[name=all]:checked', f).map(i => i.value); dr.newFood = (f.querySelector('[name=newFood]:checked')||{}).value || 'no'; }
 }
+/* Dead ends get a reason and somewhere to go. */
+function stopBox(kind, sp){ const el = $('#wiz-stop'); if (!kind) { el.innerHTML = ''; return; }
+  const k = kind === 'kitten' ? ['kittenT','kittenP','kittenGo'] : ['bigT','bigP', sp === 'cat' ? 'bigGoCat' : 'bigGoDog'];
+  el.innerHTML = `<div class="alert info" id="stop-box" tabindex="-1">${IC.info}<div><b>${t(k[0])}</b>${t(k[1])}<div class="row" style="margin-top:6px"><button type="button" class="btn-text" id="stop-go">${t(k[2])}</button></div></div></div>`;
+  if (kind === 'fish') { const live = liveSub(), n = esc(S.draft.name || (S.dog || {}).name || '');
+    $('#stop-box').lastElementChild.innerHTML = `<b>${t('fishT')}</b>${t('fishP',{n})}${live ? ' ' + t('fishSub') : ''}<div class="row" style="margin-top:6px"><button type="button" class="btn-text" id="stop-go">${t(live ? 'fishGoSub' : 'fishGo')}</button></div>`;
+    $('#stop-go').onclick = () => go(live ? 'aboneliklerim' : 'liste'); track('plan_limit_reached', {kind}); $('#stop-box').focus(); return; }
+  $('#stop-go').onclick = () => { S.lf.extra = kind === 'kitten' ? ['young'] : []; S.lf.fit = false; S.draft = {}; S.wizStep = 1; track('plan_limit_browse', {kind}); go(listPath(sp, null)); };
+  track('plan_limit_reached', {kind}); $('#stop-box').focus(); }
+/* One pet per account: ask before a new pet ends the subscription of the current one. */
+const liveSub = () => !!S.sub && S.sub.status !== 'cancelled';
+const otherPet = d => !!S.dog && (speciesOf(d) !== speciesOf(S.dog) || d.name !== S.dog.name);
+function replaceBox(d){ const v = {a:esc(S.dog.name), b:esc(d.name)}, lock = isLocked();
+  $('#wiz-stop').innerHTML = `<div class="alert warn" id="rep-box" role="group" aria-labelledby="rep-t" tabindex="-1">${IC.warn}<div><b id="rep-t">${t('repT',v)}</b>${lock ? t('repLock',{...v, d:fmtDate(S.sub.next)}) : t('repP',v)}<div class="row wrap" style="margin-top:6px"><button type="button" class="btn-text" id="rep-keep">${t('repKeep',v)}</button>${speciesOf(d) === speciesOf(S.dog) ? `<button type="button" class="btn-text" id="rep-same">${t('repSame')}</button>` : ''}${lock ? '' : `<button type="button" class="btn-text" id="rep-go">${t('repGo',v)}</button>`}</div></div></div>`;
+  const on = (id, f) => { const b = $(id); if (b) b.onclick = f; }, next = how => { S.draft.petChange = how; track('pet_change_choice', {choice:how}); track('plan_step_completed', {step:1}); S.wizStep = 2; render(true); };
+  on('#rep-keep', () => { S.draft = {}; S.wizStep = 1; track('pet_change_choice', {choice:'keep'}); go('petim'); });
+  on('#rep-same', () => next('same')); on('#rep-go', () => next('replace'));
+  track('pet_change_warning'); $('#rep-box').focus(); }
 function fieldErr(input, errId, bad){ input.setAttribute('aria-invalid', String(bad)); $('#'+errId).hidden = !bad; return bad; }
 BIND.profil = () => {
   const f = $('#wiz');
@@ -1185,24 +1286,47 @@ BIND.profil = () => {
       const young = !ageBad && speciesOf(d) === 'cat' && d.ageY*12 + d.ageM < 12, ageMsg = t(young ? 'fAgeCatErr' : 'fAgeErr');
       $('#e-age').textContent = ageMsg;
       const b2 = fieldErr($('#f-agey'), 'e-age', ageBad || young);
+      stopBox(null);
+      if (young && !b1) { stopBox('kitten', 'cat'); return; }
       if (b1 || b2) { (b1 ? $('#f-name') : $('#f-agey')).focus(); $('#alert-live').textContent = b1 ? t('fNameErr') : ageMsg; return; }
+      delete S.draft.petChange;
+      if (liveSub() && otherPet(d)) { replaceBox(d); return; }
     }
     if (S.wizStep === 2) {
       const bad = !(d.kg >= 1 && d.kg <= 10);
+      stopBox(null);
+      if (d.kg > 10) { fieldErr($('#f-kg'), 'e-kg', true); stopBox('big', speciesOf(d)); return; }
       if (fieldErr($('#f-kg'), 'e-kg', bad)) { $('#f-kg').focus(); $('#alert-live').textContent = t('fWeightErr'); return; }
     }
     track('plan_step_completed', {step:S.wizStep});
     if (S.wizStep < 3) { S.wizStep++; render(true); return; }
-    S.dog = Object.assign({ageM:0, all:[], newFood:'no'}, d); S.dog.since = S.simDay; S.draft = {}; S.wizStep = 1;
+    stopBox(null); if (d.all.includes('fish')) { stopBox('fish'); return; }
+    const how = d.petChange, old = S.dog; delete d.petChange;
+    // Safety net: never let another pet inherit a live subscription.
+    if (liveSub() && otherPet(d) && !how) { S.wizStep = 1; render(true); return; }
+    if (liveSub() && how === 'replace') {
+      if (isLocked()) { S.wizStep = 1; render(true); replaceBox(d); return; }
+      S.sub = null; track('subscription_cancelled', {reason:'pet_replaced'}); replacedName = old.name; }
+    const isNew = !old || (otherPet(d) && how !== 'same');
+    if (isNew) { S.inv = null; S.transStart = null; S.subDraft = null; S.lastWeightMsg = null; d.planKg = d.refKg = d.kg; }
+    else { const v = d.kg; d.kg = old.kg; if (v !== old.kg) applyWeight(d, v); }
+    S.dog = Object.assign({ageM:0, all:[], newFood:'no'}, d); S.dog.since = S.dog.ageDay = S.simDay; S.draft = {}; S.wizStep = 1;
     calculateAndShowPlan();
   };
 };
+let replacedName = null;
 function calculateAndShowPlan(){
   loading = true; go('plan');
 }
 
 /* Plan */
-const priceLine = p => { const w = recommendCadence(p), o = cadenceOptions(p).find(o => o.w === w); return `<p class="plan-price"><b>${t('planPrice',{w})}</b><b id="plan-price">${t('planPriceVal',{p:fmtMoney(priceFor(p,o.packs,o.bags).total)})}</b><span>${t(S.sc.premium?'planPriceSubP':'planPriceSub')}</span></p>`; };
+const foodRow = (id, icon, text) => `<div class="prod">${thumb(id, icon)}<div class="grow small"><b>${prodName(id)}</b><br><span class="muted">${text}</span></div></div>`;
+const foodRows = (p, packs, bags) => foodRow(p.wetId, IC.can, t('packs',{x:packs})) + (bags ? foodRow(p.dryId, IC.bag, t('bags',{kg:bagKg(p.dryId),x:bags})) : '');
+const foodList = (p, packs, bags) => `<ul style="list-style:none;margin:0;padding:0;display:grid;gap:6px"><li>${packs} × ${prodName(p.wetId)}</li>${bags ? `<li>${bags} × ${prodName(p.dryId)}</li>` : ''}</ul>`;
+/* What the owner is charged, spread over the days between deliveries. Uses the recommended frequency, or the running subscription. */
+const dayCost = (p, sub) => { if (sub) return priceFor(sub, sub.packs, sub.bags).total / (sub.w * 7); const w = recommendCadence(p), o = cadenceOptions(p).find(o => o.w === w); return priceFor(p, o.packs, o.bags).total / o.days; };
+const fmtRound = v => '₺' + Math.round(v).toLocaleString(S.lang==='tr'?'tr-TR':'en-US');
+const priceLine = p => { const w = recommendCadence(p), o = cadenceOptions(p).find(o => o.w === w), c = dayCost(p); return `<section class="card plan-price"><b>${t('planPrice',{w})}</b><b id="plan-price">${t('planPriceVal',{p:fmtMoney(priceFor(p,o.packs,o.bags).total)})}</b><span id="day-cost" style="font-size:14px;color:var(--ink-2)">${t('costDay',{d:fmtRound(c), m:fmtRound(c*30)})}</span><span>${t(S.sc.premium?'planPriceSubP':'planPriceSub')}</span></section>`; };
 VIEWS.plan = () => {
   if (loading) return `<div class="narrow stack-l" aria-busy="true"><h1>${t('calc')}</h1><div class="kpis"><div class="sk" style="height:72px"></div><div class="sk" style="height:72px"></div><div class="sk" style="height:72px"></div></div><div class="sk" style="height:120px"></div><div class="sk" style="height:160px"></div></div>`;
   if (S.planError) return `<div class="narrow"><h1>${t('calcErr')}</h1><div class="card stack"><div class="alert err">${IC.warn}<div>${t('calcErrSub')}</div></div><div class="row"><a class="btn btn-ghost" href="#/profil">${t('editProfile')}</a><button type="button" class="btn btn-primary" id="retry">${t('retry')}</button></div></div></div>`;
@@ -1210,10 +1334,14 @@ VIEWS.plan = () => {
   const pct = n => S.lang==='en' ? n+'%' : '%'+n;
   const wetPct = Math.round(p.cans * W.kcal / p.kcal * 100);
   const shareKey = S.wetShare <= 0.2 && !p.mixOff.less ? 'less' : S.wetShare >= 0.5 && !p.mixOff.more ? 'more' : 'bal';
-  const alerts = [];
+  const alerts = [], live = liveSub();
   if (p.swapped) alerts.push(`<div class="alert warn">${IC.warn}<div><b>${t('allergyAlert')}</b>${t('allergyAlertText')}</div></div>`);
   if (p.stage === 'puppy') alerts.push(`<div class="alert info">${IC.info}<div><b>${t('puppyAlert')}</b>${t('puppyAlertText',{n:esc(d.name)})}</div></div>`);
   if (p.stage === 'senior') alerts.push(`<div class="alert info">${IC.info}<div><b>${t('seniorAlert')}</b>${t('seniorAlertText',{n:esc(d.name)})}</div></div>`);
+  if (isHeld(d)) alerts.push(holdBox(d));
+  else if (d.body === 'heavy' || d.body === 'slim') alerts.push(`<div class="alert warn">${IC.warn}<div><b>${t(d.body+'T')}</b>${t(d.body+'P',{n:esc(d.name)})}</div></div>`);
+  if (speciesOf(d) === 'cat' && d.ageY >= 10) alerts.push(`<div class="alert info">${IC.info}<div><b>${t('oldCatT')}</b>${t('oldCatP',{n:esc(d.name)})}</div></div>`);
+  if (d.all.includes('other')) alerts.push(`<div class="alert warn">${IC.warn}<div><b>${t('otherT')}</b>${t('otherP',{n:esc(d.name)})}</div></div>`);
   if (W.egg && d.all.includes('chicken')) alerts.push(`<div class="alert warn">${IC.warn}<div><b>${t('eggT')}</b>${t('eggText',{n:esc(d.name)})}</div></div>`);
   if (p.cans % 1) alerts.push(`<div class="alert info">${IC.info}<div><b>${t('openCan')}</b>${t('openCanText')}</div></div>`);
   if (p.cans > 3) alerts.push(`<div class="alert warn">${IC.warn}<div><b>${t('bigPortion')}</b>${t('bigPortionText')}</div></div>`);
@@ -1227,11 +1355,12 @@ VIEWS.plan = () => {
       <div class="kpi" role="listitem"><b>${fmtNum(p.cans)} ${t(p.cans===1?'canOne':'can')}</b><span>${t('wetDay')}</span></div>
       <div class="kpi" role="listitem"><b>${p.dryG} ${t('g')}</b><span>${t('dryDay')}</span></div>
     </div>
-    ${alerts.join('')}
+    ${live ? '' : priceLine(p)}
+    ${growBox()}${refitBox()}${alerts.join('')}
     <section class="card" aria-labelledby="mix-h"><h2 id="mix-h">${t('mixTitle')}</h2>
       <div class="bowl" aria-hidden="true"><span class="w" style="width:${wetPct}%"></span><span class="d" style="width:${100-wetPct}%"></span></div>
       <div class="legend"><span><i style="background:#FF6000"></i>${t('wet')} ${pct(wetPct)}</span><span><i style="background:#42424A"></i>${t('dry')} ${pct(100-wetPct)}</span></div>
-      <fieldset style="margin-top:12px"><legend class="sr-only">${t('mixTitle')}</legend><div class="seg">${[['less',0.2],['bal',0.3],['more',0.5]].map(([k,v]) => `<label><input type="radio" name="mix" value="${v}" ${shareKey===k?'checked':''} ${p.mixOff[k]?'disabled':''}><span>${t('mix'+k[0].toUpperCase()+k.slice(1))}</span></label>`).join('')}</div></fieldset>
+      <fieldset style="margin-top:12px"><legend class="sr-only">${t('mixTitle')}</legend><div class="seg">${[['less',0.2],['bal',0.3],['more',0.5]].map(([k,v]) => `<label><input type="radio" name="mix" value="${v}" ${shareKey===k?'checked':''} ${p.mixOff[k]?'disabled':''}><span>${t('mix'+k[0].toUpperCase()+k.slice(1))}${p.mixOff[k] ? '' : `<span class="cost">${t('perDayShort',{p:fmtRound(dayCost(computePlan(d, v, p.stage)))})}</span>`}</span></label>`).join('')}</div></fieldset>
       ${p.mixOff.less || p.mixOff.more ? `<p class="xs muted" style="margin-top:8px">${[p.mixOff.less?t('mixNoLess'):'', p.mixOff.more?t('mixNoMore'):''].filter(Boolean).join(' ')}</p>` : ''}
     </section>
     <section class="card stack" aria-labelledby="ip-h"><h2 id="ip-h">${t('inPlan')}</h2>
@@ -1240,9 +1369,8 @@ VIEWS.plan = () => {
     </section>
     ${trans}
     <p class="disclaimer">${t('disclaimer')}</p>
-    <div class="sticky-cta stack">
-      ${S.sub && S.sub.status !== 'cancelled' ? `<a class="btn btn-primary btn-block" href="#/aboneliklerim">${t('toManage')}</a>` : `${priceLine(p)}<a class="btn btn-primary btn-block" href="#/abonelik" id="to-sub">${t('toSub')}</a><button type="button" class="btn btn-ghost btn-block" id="buy-once">${t('buyOnce')}</button>`}
-    </div></div>`;
+    ${live ? '' : `<button type="button" class="btn btn-ghost btn-block" id="buy-once">${t('buyOnce')}</button>`}
+    <div class="sticky-cta">${live ? `<a class="btn btn-primary btn-block" href="#/aboneliklerim">${t('toManage')}</a>` : `<a class="btn btn-primary btn-block" href="#/abonelik" id="to-sub">${t('toSub')}</a>`}</div></div>`;
 };
 BIND.plan = () => {
   if (loading) {
@@ -1254,12 +1382,14 @@ BIND.plan = () => {
       S.planError = false; setPlan();
       track('plan_completed', {kcal:S.plan.kcal, stage:S.plan.stage, allergy_swap:S.plan.swapped});
       render(true);
+      if (replacedName) { showToast(t('repDone',{a:replacedName})); replacedName = null; }
     }, delay());
     return;
   }
   const rt = $('#retry'); if (rt) { rt.onclick = () => { S.planError = false; loading = true; render(true); }; return; }
   if (!BIND.plan.lastView || BIND.plan.lastView !== S.simDay + ':' + S.events.length) {}
-  $$('[name=mix]').forEach(r => r.onchange = () => { S.wetShare = +r.value; setPlan(); track('plan_mix_changed', {wet_share:S.wetShare}); render(); $('[name=mix]:checked').focus(); announce(`${S.plan.kcal} kcal · ${fmtNum(S.plan.cans)} ${t('can')} · ${S.plan.dryG} g`); });
+  $$('[name=mix]').forEach(r => r.onchange = () => { S.wetShare = +r.value; setPlan(true); track('plan_mix_changed', {wet_share:S.wetShare}); render(); $('[name=mix]:checked').focus(); announce(`${S.plan.kcal} kcal · ${fmtNum(S.plan.cans)} ${t('can')} · ${S.plan.dryG} g`); });
+  bindHold(); bindRefit();
   const b = $('#buy-once'); if (b) b.onclick = () => { const p = S.plan, o = cadenceOptions(p).find(o => o.w === recommendCadence(p)); addToCart([[p.wetId, o.packs], ...(o.bags ? [[p.dryId, o.bags]] : [])], 'plan'); };
   const ts = $('#to-sub'); if (ts) ts.onclick = () => track('subscription_setup_started');
   const ep = $('#edit-prof'); if (ep) ep.onclick = () => { S.wizStep = 1; };
@@ -1279,18 +1409,19 @@ VIEWS.abonelik = () => {
     : `<p class="small"><b>${SELLER.name}</b> <span class="score">${scoreText(SELLER.score)}</span></p>${low ? `<div class="alert warn">${IC.warn}<div>${t('sellerLowNote')}<br><span class="xs">${t('sellerAlt',{s:ALT_SELLER.name, p:'+'+fmtMoney(ALT_SELLER.delta)})}</span></div></div>` : ''}`;
   return `<div class="narrow stack-l">
     <div><h1>${t('subTitle')}</h1><p class="muted small">${t('subSub',{n:esc(d.name)})}</p></div>
+    <section class="card stack" aria-labelledby="bf-h"><h2 id="bf-h">${t('boxFoods')}</h2>${foodRows(p, packs, bags)}</section>
     <section class="card" aria-labelledby="cad-h"><h2 id="cad-h">${t('cadence')}</h2>
       <div class="opt-grid" role="radiogroup" aria-labelledby="cad-h">${opts.map(o => `<label class="opt"><input type="radio" name="cad" value="${o.w}" ${o.w===sd.w?'checked':''}><span><b>${t('every',{w:o.w})}</b><br><span class="xs muted">${t('packs',{x:o.packs})}${o.bags?' + '+t('bags',{kg:bagKg(p.dryId),x:o.bags}):''} · ${o.spare>=0?t('leftover',{x:o.spare}):t('shortfall',{x:-o.spare})}</span></span>${o.w===rec?`<span class="tag">${t('recommended')}</span>`:''}</label>`).join('')}</div>
     </section>
     <section class="card" aria-labelledby="dt-h"><h2 id="dt-h">${t('firstDate')}</h2>
       <div class="seg" role="radiogroup" aria-labelledby="dt-h">${[3,5,7].map(n => `<label><input type="radio" name="start" value="${n}" ${sd.start===n?'checked':''}><span>${fmtDate(S.simDay+n)}</span></label>`).join('')}</div>
     </section>
-    <section class="card stack" aria-labelledby="ad-h"><h2 id="ad-h">${t('addr')}</h2><p class="small">${t('addrVal')}${sampleTag()}</p></section>
+    ${addrCard(sd.addr||0)}
     <section class="card stack" aria-labelledby="sl-h"><h2 id="sl-h">${t('sellerTitle')}</h2>${sellerBox}</section>
     <section class="card" aria-labelledby="sum-h"><h2 id="sum-h">${t('sumTitle')} ${sampleTag()}</h2>
       <div class="summary">
-        <div class="line"><span>${t('packs',{x:packs})}</span><span>${fmtMoney(packs*(PRODUCTS[p.wetId].price + (changed?ALT_SELLER.delta:0)))}</span></div>
-        ${bags?`<div class="line"><span>${t('bags',{kg:bagKg(p.dryId),x:bags})}</span><span>${fmtMoney(bags*PRODUCTS[p.dryId].price)}</span></div>`:''}
+        <div class="line"><span>${packs} × ${prodName(p.wetId)}</span><span>${fmtMoney(packs*(PRODUCTS[p.wetId].price + (changed?ALT_SELLER.delta:0)))}</span></div>
+        ${bags?`<div class="line"><span>${bags} × ${prodName(p.dryId)}</span><span>${fmtMoney(bags*PRODUCTS[p.dryId].price)}</span></div>`:''}
         <div class="line disc"><span>${t('subDisc')}</span><span>−${fmtMoney(pr.d1)}</span></div>
         ${S.sc.premium?`<div class="line disc"><span><span class="premium-tag">PREMIUM</span> ${t('premDisc')}</span><span>−${fmtMoney(pr.d2)}</span></div>`:''}
         <div class="line"><span>${t('ship')}</span><span>${pr.ship?fmtMoney(pr.ship):t('free')}</span></div>
@@ -1303,6 +1434,7 @@ VIEWS.abonelik = () => {
   </div>`;
 };
 BIND.abonelik = () => {
+  bindAddr(i => { S.subDraft.addr = i; track('address_changed'); render(); });
   const tp = $('#to-pay'); if (tp) tp.onclick = () => { S.payFor = 'sub'; S.payStep = null; S.payError = false; };
   $$('[name=cad]').forEach(r => r.onchange = () => { S.subDraft.w = +r.value; track('cadence_selected',{weeks:S.subDraft.w, recommended: S.subDraft.w === recommendCadence(S.plan)}); render(); $('[name=cad]:checked').focus(); });
   $$('[name=start]').forEach(r => r.onchange = () => { S.subDraft.start = +r.value; render(); $('[name=start]:checked').focus(); });
@@ -1323,7 +1455,19 @@ const HP = () => S.useHp ? Math.min(HP_BAL, payTotal()) : 0;
 const methodLabel = m => m==='card' ? t('cardVal') : m==='card2' ? t('card2Val') : m==='newcard' && S.newCard ? `${S.newCard.brand} •••• ${S.newCard.last4}` : t('hepsipay');
 const bankOf = m => m==='card' ? 'Bonus (Garanti BBVA)' : m==='card2' ? 'Maximum (İş Bankası)' : t('yourBank');
 const cardPast = ex => { const [m,y] = ex.split('/').map(Number), d = dayDate(S.simDay); return 2000 + y < d.getFullYear() || (2000 + y === d.getFullYear() && m < d.getMonth() + 1); };
-const cardFormHTML = () => `<form class="card stack" id="card-form" novalidate aria-labelledby="cf-h">
+/* Addresses: two saved samples plus whatever the visitor adds. */
+let addrOpen = false;
+const addrText = i => { const a = (S.addrs || [])[i - 2]; return i === 1 ? t('addrWork') : a ? esc(a) : t('addrVal'); };
+const addrCard = (sel, lockedTo) => `<section class="card stack" aria-labelledby="ad-h"><h2 id="ad-h">${t('addr')}</h2><div class="row between small"><span>${addrText(sel)}</span>${lockedTo != null ? '' : `<button type="button" class="btn-text" id="ad-change" aria-expanded="${addrOpen}" aria-label="${t(addrOpen?'addrClose':'addrChange')}: ${t('addr')}">${t(addrOpen?'addrClose':'addrChange')}</button>`}</div>
+    ${lockedTo != null ? `<p class="xs muted">${t('addrLocked',{d:fmtDate(lockedTo)})}</p>` : !addrOpen ? '' : `<div class="opt-grid" role="radiogroup" aria-labelledby="ad-h">${[0,1,...(S.addrs||[]).map((_,i) => i+2)].map(i => `<label class="opt"><input type="radio" name="addr" value="${i}" ${i===sel?'checked':''}><span class="small">${addrText(i)}</span></label>`).join('')}</div>
+    <form class="stack" id="ad-form" novalidate><h3 class="small" style="margin:0">${t('addrNew')}</h3><div class="field"><label for="ad-name">${t('addrName')}</label><input type="text" id="ad-name" maxlength="30" autocomplete="off" aria-describedby="ad-err"></div><div class="field"><label for="ad-line">${t('addrLine')}</label><input type="text" id="ad-line" maxlength="120" autocomplete="off" aria-describedby="ad-err"><p class="err-msg" id="ad-err" hidden>${IC.warn}${t('addrErr')}</p></div><p class="xs muted">${t('protoNote')}</p><button class="btn btn-ghost">${t('addrAdd')}</button></form>`}</section>`;
+function bindAddr(pick){ const c = $('#ad-change'), f = $('#ad-form');
+  if (c) c.onclick = () => { addrOpen = !addrOpen; render(); (addrOpen ? $('[name=addr]:checked') : $('#ad-change')).focus({preventScroll:true}); };
+  $$('[name=addr]').forEach(x => x.onchange = () => { pick(+x.value); const e = $('[name=addr]:checked'); if (e) e.focus({preventScroll:true}); });
+  if (f) f.onsubmit = e => { e.preventDefault(); const n = $('#ad-name'), l = $('#ad-line'), a = n.value.trim(), b = l.value.trim();
+    $('#ad-err').hidden = !!(a && b); n.setAttribute('aria-invalid', !a); l.setAttribute('aria-invalid', !b); if (!a || !b) { (a ? l : n).focus(); return; }
+    S.addrs = [...(S.addrs || []), a + ' · ' + b]; addrOpen = false; pick(S.addrs.length + 1); $('#ad-change').focus({preventScroll:true}); }; }
+const cardFormHTML = (one = once()) => `<form class="card stack" id="card-form" novalidate aria-labelledby="cf-h">
     <h2 id="cf-h">${t('addCard')}</h2>
     <div class="field"><label for="cf-no">${t('cardNo')}</label><input type="text" id="cf-no" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19" aria-describedby="cf-no-e"><p class="err-msg" id="cf-no-e" hidden>${IC.warn}${t('cardNoErr')}</p></div>
     <div class="field"><label for="cf-name">${t('cardName')}</label><input type="text" id="cf-name" autocomplete="cc-name" aria-describedby="cf-name-e"><p class="err-msg" id="cf-name-e" hidden>${IC.warn}${t('cardNameErr')}</p></div>
@@ -1331,7 +1475,7 @@ const cardFormHTML = () => `<form class="card stack" id="card-form" novalidate a
       <div class="field" style="flex:1"><label for="cf-exp">${t('cardExp')}</label><input type="text" id="cf-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="${t('expPh')}" maxlength="5" aria-describedby="cf-exp-e"><p class="err-msg" id="cf-exp-e" hidden>${IC.warn}${t('cardExpErr')}</p></div>
       <div class="field" style="flex:1"><label for="cf-cvc">${t('cardCvc')}</label><input type="text" id="cf-cvc" inputmode="numeric" autocomplete="cc-csc" maxlength="3" aria-describedby="cf-cvc-e"><p class="err-msg" id="cf-cvc-e" hidden>${IC.warn}${t('cardCvcErr')}</p></div>
     </div>
-    <label class="check"><input type="checkbox" id="cf-save" checked disabled><span>${t('cardSave')}<br><span class="xs muted">${t(once()?'cardSaveHintOnce':'cardSaveHint')}</span></span></label>
+    <label class="check"><input type="checkbox" id="cf-save" checked disabled><span>${t('cardSave')}<br><span class="xs muted">${t(one?'cardSaveHintOnce':'cardSaveHint')}</span></span></label>
     <p class="xs muted">${t('protoNote')}</p>
     <div class="row" style="gap:8px"><button type="submit" class="btn btn-primary">${t('cardAdd')}</button><button type="button" class="btn btn-ghost" id="cf-cancel">${t('cardCancel')}</button></div>
   </form>`;
@@ -1351,7 +1495,7 @@ VIEWS.odeme = () => {
       <label class="opt"><input type="radio" name="pm" value="hepsipay" ${S.payMethod==='hepsipay'?'checked':''}><span><b>${t('hepsipay')}</b><br><span class="xs muted">${t('hepsipaySub')}</span></span></label>
     </div>
     ${S.cardForm?'':`<div><button type="button" class="btn-text" id="add-card" aria-expanded="false" aria-controls="card-form">+ ${t('addCard')}</button></div>`}
-    ${exp?`<div class="alert warn">${IC.warn}<div>${t('expiredNote')} <button type="button" class="btn-text" id="fix-card">${t('updateCard')}</button></div></div>`:''}
+    ${exp && S.payMethod !== 'newcard'?`<div class="alert warn">${IC.warn}<div>${t('expiredNote')} <button type="button" class="btn-text" id="fix-card">${t('updateCard')}</button></div></div>`:''}
     </section>
     ${S.cardForm?cardFormHTML():''}
     <section class="card"><label class="check" style="border:0;padding:0"><input type="checkbox" id="hp-use" ${S.useHp?'checked':''}><span><b>${t('hpUse')}</b><br><span class="xs muted">${t('hpBal')}</span></span></label></section>
@@ -1359,8 +1503,10 @@ VIEWS.odeme = () => {
     <section class="card"><dl class="kv">
       ${one ? `<dt>${t('orderItems')}</dt><dd><ul style="list-style:none;margin:0;padding:0">${itemsText(S.cart)}</ul></dd>
       <dt>${t('orderDel')}</dt><dd>${fmtDate(S.simDay+1)}</dd>
-      <dt>${t('total')}</dt><dd>${fmtMoney(total)}</dd>` : `<dt>${t('freq')}</dt><dd>${t('every',{w:sd.w})}</dd>
+      <dt>${t('total')}</dt><dd>${fmtMoney(total)}</dd>` : `<dt>${t('box')}</dt><dd>${(o => foodList(S.plan, o.packs, o.bags))(cadenceOptions(S.plan).find(o => o.w === sd.w))}</dd>
+      <dt>${t('freq')}</dt><dd>${t('every',{w:sd.w})}</dd>
       <dt>${t('nextDel')}</dt><dd>${fmtDate(S.simDay+sd.start)}</dd>
+      <dt>${t('addr')}</dt><dd>${addrText(sd.addr||0)}</dd>
       <dt>${t('perDelivery')}</dt><dd>${fmtMoney(total)}</dd>`}
       ${S.useHp?`<dt>${t('hpLine')}</dt><dd>−${fmtMoney(HP())}</dd>`:''}
       <dt><b>${S.payMethod==='hepsipay'?t('chargeW'):t('charge')}</b></dt><dd><b>${fmtMoney(total-HP())}</b></dd>
@@ -1388,12 +1534,29 @@ const finishSub = () => {
   S.payError = false; S.payStep = null;
   if (once()) { S.order = {cart:S.cart, day:S.simDay, method:methodLabel(S.payMethod), paid:payTotal()-HP()}; track('order_placed', {items:cartCount(), method:S.payMethod}); S.cart = {}; S.payFor = 'sub'; go('siparis', true); return; }
   const p = S.plan, sd = S.subDraft, cur = cadenceOptions(p).find(o => o.w === sd.w);
-  S.sub = {status:'active', w:sd.w, next:S.simDay+sd.start, packs:cur.packs, bags:cur.bags, startDay:S.simDay, method:S.payMethod, altSeller:S.sc.stock==='changed', history:[]};
+  S.sub = {status:'active', w:sd.w, next:S.simDay+sd.start, packs:cur.packs, bags:cur.bags, wetId:p.wetId, dryId:p.dryId, addr:sd.addr||0, startDay:S.simDay, method:S.payMethod, altSeller:S.sc.stock==='changed', history:[]};
   S.subDraft = null;
   track('subscription_created',{weeks:sd.w, packs:cur.packs, bags:cur.bags, method:S.payMethod, hepsipara:S.useHp, premium:S.sc.premium});
   go('onay');
 };
 const failPay = () => { S.payError = true; S.payStep = null; track('payment_failed',{reason:'declined'}); render(); $('#alert-live').textContent = t('declined'); };
+function bindCardForm(done, cancel){
+  const cf = $('#card-form'); if (!cf) return;
+    $('#cf-cancel').onclick = cancel;
+    cf.addEventListener('input', e => { const m = $('#'+e.target.id+'-e'); if (m) { m.hidden = true; e.target.removeAttribute('aria-invalid'); } });
+    $('#cf-no').oninput = e => { const d = e.target.value.replace(/\D/g,'').slice(0,16); e.target.value = d.replace(/(.{4})(?=.)/g,'$1 '); };
+    $('#cf-exp').oninput = e => { const d = e.target.value.replace(/\D/g,'').slice(0,4); e.target.value = d.length > 2 ? d.slice(0,2)+'/'+d.slice(2) : d; };
+    cf.onsubmit = e => { e.preventDefault();
+      const no = $('#cf-no').value.replace(/\D/g,''), nm = $('#cf-name').value.trim(), ex = $('#cf-exp').value, cv = $('#cf-cvc').value.replace(/\D/g,'');
+      const errs = {no: no.length !== 16, name: !nm, exp: !/^(0[1-9]|1[0-2])\/\d\d$/.test(ex) || cardPast(ex), cvc: cv.length !== 3};
+      $('#cf-exp-e').innerHTML = IC.warn + t(/^(0[1-9]|1[0-2])\/\d\d$/.test(ex) && cardPast(ex) ? 'cardExpPast' : 'cardExpErr');
+      let first = null;
+      Object.entries(errs).forEach(([k,bad]) => { $('#cf-'+k+'-e').hidden = !bad; $('#cf-'+k).setAttribute('aria-invalid', bad); if (bad && !first) first = '#cf-'+k; });
+      if (first) { $(first).focus(); return; }
+      S.newCard = {last4: no.slice(-4), exp: ex, brand: no[0]==='4' ? 'Visa' : no[0]==='5' ? 'Mastercard' : 'Troy'};
+      track('card_added',{brand:S.newCard.brand}); done();
+    };
+}
 BIND.odeme = () => {
   if (S.payStep === '3ds') {
     $('#tds-h').focus();
@@ -1407,24 +1570,10 @@ BIND.odeme = () => {
     return;
   }
   const ac = $('#add-card'); if (ac) ac.onclick = () => { S.cardForm = true; track('add_card_opened'); render(); $('#cf-no').focus(); };
-  const cf = $('#card-form'); if (cf) {
-    $('#cf-cancel').onclick = () => { S.cardForm = false; render(); $('#add-card').focus(); };
-    $('#cf-no').oninput = e => { const d = e.target.value.replace(/\D/g,'').slice(0,16); e.target.value = d.replace(/(.{4})(?=.)/g,'$1 '); };
-    $('#cf-exp').oninput = e => { const d = e.target.value.replace(/\D/g,'').slice(0,4); e.target.value = d.length > 2 ? d.slice(0,2)+'/'+d.slice(2) : d; };
-    cf.onsubmit = e => { e.preventDefault();
-      const no = $('#cf-no').value.replace(/\D/g,''), nm = $('#cf-name').value.trim(), ex = $('#cf-exp').value, cv = $('#cf-cvc').value.replace(/\D/g,'');
-      const errs = {no: no.length !== 16, name: !nm, exp: !/^(0[1-9]|1[0-2])\/\d\d$/.test(ex) || cardPast(ex), cvc: cv.length !== 3};
-      $('#cf-exp-e').innerHTML = IC.warn + t(/^(0[1-9]|1[0-2])\/\d\d$/.test(ex) && cardPast(ex) ? 'cardExpPast' : 'cardExpErr');
-      let first = null;
-      Object.entries(errs).forEach(([k,bad]) => { $('#cf-'+k+'-e').hidden = !bad; $('#cf-'+k).setAttribute('aria-invalid', bad); if (bad && !first) first = '#cf-'+k; });
-      if (first) { $(first).focus(); return; }
-      S.newCard = {last4: no.slice(-4), exp: ex, brand: no[0]==='4' ? 'Visa' : no[0]==='5' ? 'Mastercard' : 'Troy'};
-      S.cardForm = false; S.payMethod = 'newcard'; track('card_added',{brand:S.newCard.brand}); save(); render(); showToast(t('cardAdded')); $('[name=pm]:checked').focus();
-    };
-  }
+  bindCardForm(() => { S.cardForm = false; S.payMethod = 'newcard'; S.payError = false; save(); render(); showToast(t('cardAdded')); $('[name=pm]:checked').focus(); }, () => { S.cardForm = false; render(); $('#add-card').focus(); });
   const hp = $('#hp-use'); hp.onchange = () => { S.useHp = hp.checked; track('hepsipara_toggled',{on:S.useHp}); save(); render(); $('#hp-use').focus(); };
   $$('[name=pm]').forEach(r => r.onchange = () => { S.payMethod = r.value; S.payError = false; track('payment_method_selected',{method:r.value}); save(); render(); $('[name=pm]:checked').focus(); });
-  const fc = $('#fix-card'); if (fc) fc.onclick = () => { S.cardFixed = true; S.payMethod = 'card'; track('card_updated'); render(); showToast(t('cardUpdated')); $('#pay-btn').focus(); };
+  const fc = $('#fix-card'); if (fc) fc.onclick = () => { S.cardForm = true; track('add_card_opened'); render(); $('#cf-no').focus(); };
   const pe = $('#pay-err'); if (pe) pe.focus();
   $('#pay-btn').onclick = e => {
     const b = e.currentTarget; b.disabled = true; b.textContent = t('paying'); announce(t('paying'));
@@ -1437,14 +1586,15 @@ BIND.odeme = () => {
 
 /* Confirmation */
 VIEWS.onay = () => {
-  const s = S.sub, d = S.dog, p = S.plan; const pr = priceFor(p, s.packs, s.bags);
+  const s = S.sub, d = S.dog, p = s; const pr = priceFor(s, s.packs, s.bags);
   return `<div class="narrow stack-l">
     <div class="card success-hero"><div class="ring">${IC.check}</div><h1>${t('doneTitle')}</h1><p class="muted">${t('doneSub',{n:esc(d.name), d:fmtDate(s.next)})}</p></div>
     <section class="card"><dl class="kv">
       <dt>${t('nextDel')}</dt><dd>${fmtDate(s.next)}</dd>
+      <dt>${t('addr')}</dt><dd>${addrText(s.addr||0)}</dd>
       <dt>${t('changeUntil')}</dt><dd>${fmtDate(s.next-2)}</dd>
       <dt>${t('freq')}</dt><dd>${t('every',{w:s.w})}</dd>
-      <dt>${t('box')}</dt><dd>${t('packs',{x:s.packs})}${s.bags?'<br>'+t('bags',{kg:bagKg(p.dryId),x:s.bags}):''}</dd>
+      <dt>${t('box')}</dt><dd>${foodList(p, s.packs, s.bags)}</dd>
       <dt>${t('perDelivery')}</dt><dd>${fmtMoney(pr.total)}</dd>
     </dl></section>
     <section class="card" aria-labelledby="rem-h"><h2 id="rem-h">${t('remTitle')}</h2><div class="checks">
@@ -1481,12 +1631,13 @@ VIEWS.petim = () => {
       ${p.dryG ? `<div><div class="row between small"><span>${t('dryLeft')}</span><b>${t('gramsLeft',{x:st.dryLeft})}</b></div><p class="xs muted" style="margin-top:4px">${t('runsOut',{d:fmtDate(S.simDay+st.dryDays)})}</p></div>` : ''}
       ${activeSub ? (short ? `<div class="alert warn">${IC.warn}<div>${t('runsBefore',{x:untilNext-st.daysLeft})} ${isLocked()?'':`<button type="button" class="btn-text" id="bring">${t('bringForward')}</button>`}</div></div>` : `<div class="alert ok">${IC.truck}<div>${t('nextArrives',{d:fmtDate(s.next)})}</div></div>`) : ''}`
       : activeSub ? `<div class="alert info">${IC.truck}<div>${t('firstArrives',{d:fmtDate(s.next)})}</div></div>` : `<p class="small muted">${t('noStock')}</p>`}
-      ${refitBox()}
     </section>
+    ${growBox()}${refitBox()}
     ${d.newFood==='yes' ? `<section class="card" aria-labelledby="t-h"><h2 id="t-h">${!switching?t('switchWaits'):switchDone?t('transDone'):t('todayTrans',{a:dayInTrans})}</h2>${!switching?`<p class="small muted">${activeSub?t('switchWaitsText',{d:fmtDate(s.next)}):t('switchNoSub')}</p>`:switchDone?'':`<p class="small muted">${t('todayTransSub',{p:transPct})}</p><div class="mix" style="margin-top:8px" aria-hidden="true"><span class="n" style="width:${transPct}%"></span></div>`}</section>` : ''}
     <section class="card stack" aria-labelledby="wt-h"><h2 id="wt-h">${t('weightQ')}</h2><p class="small muted">${t('weightQSub',{kg:fmtNum(d.kg)})}</p>
       <form class="weight-row" id="wform" novalidate><div class="field"><label for="w-in" class="sr-only">${t('fWeight')}</label><input type="number" step="0.1" min="1" max="10" id="w-in" value="${d.kg}" inputmode="decimal" aria-describedby="w-err"></div><button class="btn btn-ghost">${t('update')}</button></form>
       <p class="err-msg" id="w-err" hidden>${t('fWeightErr')}</p>
+      ${holdBox(d)}
       ${S.lastWeightMsg && S.lastWeightMsg.k?`<div class="alert ok">${IC.check}<div>${esc(t(S.lastWeightMsg.k, S.lastWeightMsg.v))}</div></div>`:''}
     </section>
     <div class="row"><a class="btn btn-ghost grow" href="#/plan">${t('viewPlan')}</a>${activeSub||s?`<a class="btn btn-ghost grow" href="#/aboneliklerim">${t('navSubs')}</a>`:`<a class="btn btn-primary grow" href="#/abonelik">${t('pmSubscribe')}</a>`}</div>
@@ -1495,20 +1646,22 @@ VIEWS.petim = () => {
 BIND.petim = () => {
   if (!S.dog || !S.plan) return;
   if (BIND.petim.lastDay !== S.simDay) { BIND.petim.lastDay = S.simDay; track('pet_hub_viewed'); if (S.dog.newFood==='yes' && S.transStart != null && S.simDay - S.transStart < 7) track('transition_step_viewed'); render(); return; }
-  bindRefit();
+  bindRefit(); bindHold();
   $('#wform').onsubmit = e => {
     e.preventDefault(); const v = +$('#w-in').value;
     if (fieldErr($('#w-in'), 'w-err', !(v >= 1 && v <= 10))) { $('#w-in').focus(); return; }
     const old = S.plan.kcal;
     if (v === S.dog.kg) { S.lastWeightMsg = {k:'weightSame', v:{}}; }
-    else { S.dog.kg = v; setPlan(); S.lastWeightMsg = {k:'weightUpdated', v:{a:S.plan.kcal, b:(S.plan.kcal>=old?'+':'')+(S.plan.kcal-old)+' kcal'}}; track('plan_recalculated',{kcal:S.plan.kcal}); }
+    else if (applyWeight(S.dog, v)) S.lastWeightMsg = null;
+    else { setPlan(true); S.lastWeightMsg = weightMsg(old); track('plan_recalculated',{kcal:S.plan.kcal}); }
     track('weight_updated',{kg:v});
-    render(); announce(t(S.lastWeightMsg.k, S.lastWeightMsg.v));
+    render(); if (S.lastWeightMsg) announce(t(S.lastWeightMsg.k, S.lastWeightMsg.v)); else $('#hold-box').focus();
   };
   const b = $('#bring'); if (b) b.onclick = () => { const st = stock(); S.sub.next = S.simDay + Math.max(1, st.daysLeft); track('delivery_brought_forward',{to_day:S.sub.next}); render(); showToast(t('broughtFwd',{d:fmtDate(S.sub.next)})); };
 };
 
 /* Manage */
+let openPanel = false, mCard = false;
 let undoFn = null, toastTimer = null;
 function showToast(msg, undo, label){
   const bar = $('.sticky-cta'), top = bar ? bar.getBoundingClientRect().top : Infinity; // stay clear of a pinned button
@@ -1523,7 +1676,7 @@ $('#toast-undo').onclick = () => { if (undoFn) { const f = undoFn; undoFn = null
 VIEWS.aboneliklerim = () => {
   const s = S.sub;
   if (!s) return `<div class="narrow"><h1>${t('manageTitle')}</h1><div class="card empty">${IC.empty}<h2>${t('noSubTitle')}</h2><p class="muted small">${t('noSubText')}</p><a class="btn btn-primary" href="#/urun" style="margin-top:16px">${t('goPdp')}</a></div></div>`;
-  const p = S.plan, pr = priceFor(p, s.packs, s.bags);
+  const p = S.plan, pr = priceFor(s, s.packs, s.bags);
   const payExpired = S.sc.pay === 'expired' && !S.cardFixed && s.method === 'card';
   const status = s.status === 'cancelled' ? 'cancelled' : s.status === 'paused' ? 'paused' : payExpired ? 'failed' : 'active';
   const stLabel = {active:t('stActive'), paused:t('stPaused'), cancelled:t('stCancelled'), failed:t('stFailed')}[status];
@@ -1533,12 +1686,12 @@ VIEWS.aboneliklerim = () => {
   return `<div class="narrow stack-l">
     <h1>${t('manageTitle')}</h1>
     ${payExpired && s.status!=='cancelled' ? `<div class="alert err">${IC.warn}<div><b>${t('payWarn')}</b>${t('payWarnText')} <button type="button" class="btn-text" id="fix-card">${t('updateCard')}</button></div></div>` : ''}
-    ${refitBox()}
+    ${growBox()}${refitBox()}
     ${expiry ? `<div class="alert warn">${IC.warn}<div><b>${t('expiryWarn')}</b>${t('expiryWarnText',{d:p.wetDays})}<div class="row" style="margin-top:6px"><button type="button" class="btn-text" id="keep-stock">${t('keep')}</button><button type="button" class="btn-text" id="alt-seller">${t('otherSeller')}</button></div></div></div>` : ''}
     <section class="card stack" aria-labelledby="sub-h">
       <div class="row between"><h2 id="sub-h" style="margin:0">${esc(S.dog.name)} · ${t('every',{w:s.w})}</h2><span class="status ${status}">${stLabel}</span></div>
-      <div class="prod">${thumb(p.wetId,IC.can)}<div class="grow small"><b>${prodName(p.wetId)}</b><br><span class="muted">${t('packs',{x:s.packs})}</span></div></div>
-      ${s.bags?`<div class="prod">${thumb(p.dryId,IC.bag)}<div class="grow small"><b>${prodName(p.dryId)}</b>${sampleTag()}<br><span class="muted">${t('bags',{kg:bagKg(p.dryId),x:s.bags})}</span></div></div>`:''}
+      <div class="prod">${thumb(s.wetId,IC.can)}<div class="grow small"><b>${prodName(s.wetId)}</b><br><span class="muted">${t('packs',{x:s.packs})}</span></div></div>
+      ${s.bags?`<div class="prod">${thumb(s.dryId,IC.bag)}<div class="grow small"><b>${prodName(s.dryId)}</b>${sampleTag()}<br><span class="muted">${t('bags',{kg:bagKg(s.dryId),x:s.bags})}</span></div></div>`:''}
       ${s.status!=='cancelled' ? `<dl class="kv"><dt>${t(s.status==='paused'?'nextIfPaused':'nextDelivery')}</dt><dd>${fmtDate(s.next)}</dd><dt>${t('perDelivery')}</dt><dd>${fmtMoney(pr.total)} ${sampleTag()}</dd><dt>${t('sellerTitle')}</dt><dd>${s.altSeller?ALT_SELLER.name:SELLER.name}</dd></dl>
       ${s.status==='active' ? `<p class="locked">${IC.lock} ${locked?t('lockedUntil',{d:fmtDate(s.next)}):t('editableUntil',{d:fmtDate(s.next-2)})}</p>` : `<p class="small muted">${t('pausedUntil',{d:fmtDate(s.pausedUntil)})}</p>`}` : `<p class="small muted">${s.finalDay!=null && s.finalDay > S.simDay ? t('finalDel',{d:fmtDate(s.finalDay)})+' ' : ''}${t('cancelled')}</p>`}
     </section>
@@ -1546,23 +1699,29 @@ VIEWS.aboneliklerim = () => {
     <div class="action-grid">
       <button type="button" class="btn btn-ghost" id="a-post" ${dis}>${t('postpone')}</button>
       <button type="button" class="btn btn-ghost" id="a-skip" ${dis}>${t('skip')}</button>
-      <button type="button" class="btn btn-ghost" id="a-qty" aria-expanded="false" aria-controls="qty-panel" ${dis}>${t('changeQty')}</button>
+      <button type="button" class="btn btn-ghost" id="a-qty" aria-expanded="false" aria-controls="qty-panel" ${dis}>${t('changeDel')}</button>
       <button type="button" class="btn btn-ghost" id="a-pause" ${locked?'disabled':''}>${s.status==='paused'?t('resume'):t('pause')}</button>
     </div>
     ${moveBox()}
-    <section class="card stack" id="qty-panel" hidden aria-labelledby="q-h"><h2 id="q-h">${t('qtyTitle')}</h2>
+    <section class="card stack" id="qty-panel" hidden aria-labelledby="q-h"><h2 id="q-h">${t('delTitle')}</h2>
+      <fieldset><legend class="small" style="margin-bottom:6px">${t('cadence')}</legend><div class="seg">${[2,3,4].map(w => `<label><input type="radio" name="q-w" value="${w}" ${s.w===w?'checked':''}><span>${t('every',{w})}</span></label>`).join('')}</div></fieldset>
       <div class="row between"><span class="small">${t('wet')} (${t('wet12')})</span><span class="stepper"><button type="button" data-q="packs" data-d="-1" aria-label="${t('wet')} −">−</button><output id="q-packs" aria-live="polite">${s.packs}</output><button type="button" data-q="packs" data-d="1" aria-label="${t('wet')} +">+</button></span></div>
-      ${p.dryG?`<div class="row between"><span class="small">${t('dry')} (${bagKg(p.dryId)})</span><span class="stepper"><button type="button" data-q="bags" data-d="-1" aria-label="${t('dry')} −">−</button><output id="q-bags" aria-live="polite">${s.bags}</output><button type="button" data-q="bags" data-d="1" aria-label="${t('dry')} +">+</button></span></div>`:''}
+      ${p.dryG?`<div class="row between"><span class="small">${t('dry')} (${bagKg(s.dryId)})</span><span class="stepper"><button type="button" data-q="bags" data-d="-1" aria-label="${t('dry')} −">−</button><output id="q-bags" aria-live="polite">${s.bags}</output><button type="button" data-q="bags" data-d="1" aria-label="${t('dry')} +">+</button></span></div>`:''}
+      <div class="small" aria-live="polite"><div class="row between"><span>${t('newTotal')}</span><b id="q-total"></b></div><p class="xs muted" id="q-now"></p><p class="xs muted" id="q-note"></p></div>
       <button type="button" class="btn btn-primary" id="q-save">${t('save')}</button>
     </section>
-    <section class="card stack" aria-labelledby="pm-h"><h2 id="pm-h">${t('payMethod')}</h2><div class="row between small"><span>${s.method==='card'?`${t('cardVal')} · ${payExpired?`<span style="color:var(--err)">${t('expired')}</span>`:t('exp')}`:methodLabel(s.method)}</span>${s.method==='card'?`<button type="button" class="btn-text" id="fix-card2">${t('updateCard')}</button>`:''}</div></section>
+    ${addrCard(s.addr||0, locked ? s.next : null)}
+    <section class="card stack" aria-labelledby="pm-h"><h2 id="pm-h">${t('payMethod')}</h2><div class="row between small"><span>${s.method==='card'?`${t('cardVal')} · ${payExpired?`<span style="color:var(--err)">${t('expired')}</span>`:t('exp')}`:methodLabel(s.method)}</span><button type="button" class="btn-text" id="fix-card2">${t(s.method==='hepsipay'?'addCard':'updateCard')}</button></div></section>
+    ${mCard ? cardFormHTML(false) : ''}
     <a class="btn btn-danger btn-block" href="#/iptal">${t('cancel')}</a>`}
   </div>`;
 };
 BIND.aboneliklerim = () => {
   const s = S.sub; if (!s) return;
   bindRefit();
-  const fixCard = () => { S.cardFixed = true; track('card_updated'); render(); showToast(t('cardUpdated')); };
+  const fixCard = () => { mCard = true; track('add_card_opened'); render(); $('#cf-no').focus(); };
+  bindCardForm(() => { mCard = false; s.method = 'newcard'; track('card_updated'); render(); showToast(t('cardUpdated')); $('#fix-card2').focus(); }, () => { mCard = false; render(); $('#fix-card2').focus(); });
+  bindAddr(i => { s.addr = i; track('address_changed'); render(); showToast(t('addrSaved')); });
   ['#fix-card','#fix-card2'].forEach(id => { const b = $(id); if (b) b.onclick = fixCard; });
   const ks = $('#keep-stock'); if (ks) ks.onclick = () => { S.sc.stock = 'normal'; track('near_expiry_accepted'); render(); };
   const as = $('#alt-seller'); if (as) as.onclick = () => { s.altSeller = true; track('seller_switched',{reason:'near_expiry'}); render(); showToast(t('sellerSwitched')); };
@@ -1571,11 +1730,16 @@ BIND.aboneliklerim = () => {
   ['post','skip'].forEach(k => { const b = $('#a-'+k); if (b) b.onclick = () => requestMove(k); });
   const pa = $('#a-pause'); if (pa) pa.onclick = () => { if (s.status !== 'paused') { requestMove('pause'); return; } s.status = 'active'; s.next = Math.max(s.next - 28, S.simDay + 3); delete s.pausedUntil; track('subscription_resumed'); render(); showToast(t('resumed')); };
   const q = $('#a-qty'); if (q) q.onclick = () => { const pn = $('#qty-panel'); pn.hidden = !pn.hidden; q.setAttribute('aria-expanded', String(!pn.hidden)); if (!pn.hidden) $('button', pn).focus(); };
-  const tmp = {packs:s.packs, bags:s.bags};
-  const upd = () => { $$('[data-q]').forEach(b => { const k = b.dataset.q, dd = +b.dataset.d; b.disabled = (dd<0 && tmp[k] <= (k==='packs'?1:1)) || (dd>0 && tmp[k] >= 6); }); const a = $('#q-packs'); if (a) a.textContent = tmp.packs; const c = $('#q-bags'); if (c) c.textContent = tmp.bags; };
+  const tmp = {packs:s.packs, bags:s.bags, w:s.w};
+  $$('[name=q-w]').forEach(r => r.onchange = () => { tmp.w = +r.value; const o = cadenceOptions(S.plan).find(o => o.w === tmp.w); tmp.packs = o.packs; tmp.bags = o.bags; upd(); });
+  if (openPanel && q && !q.disabled) q.click(); openPanel = false;
+  const upd = () => { $$('[data-q]').forEach(b => { const k = b.dataset.q, dd = +b.dataset.d; b.disabled = (dd<0 && tmp[k] <= (k==='packs'?1:1)) || (dd>0 && tmp[k] >= 6); }); const a = $('#q-packs'); if (a) a.textContent = tmp.packs; const c = $('#q-bags'); if (c) c.textContent = tmp.bags;
+    const tot = $('#q-total'); if (!tot) return; const p = S.plan, now = priceFor(s, s.packs, s.bags).total, nw = priceFor(s, tmp.packs, tmp.bags).total;
+    const spare = Math.min(Math.floor(tmp.packs*12/p.cans), p.dryG ? Math.floor(tmp.bags*PRODUCTS[s.dryId].g/p.dryG) : 999) - tmp.w*7;
+    tot.textContent = fmtMoney(nw); $('#q-now').textContent = (nw !== now ? t('nowTotal',{p:fmtMoney(now)}) + ' · ' : '') + t('covers',{x:t(spare >= 0 ? 'leftover' : 'shortfall',{x:Math.abs(spare)})}); $('#q-note').textContent = tmp.w !== s.w ? t('wNote',{d:fmtDate(s.next)}) : ''; };
   $$('[data-q]').forEach(b => b.onclick = () => { tmp[b.dataset.q] += +b.dataset.d; upd(); });
   upd();
-  const qs = $('#q-save'); if (qs) qs.onclick = () => { s.packs = tmp.packs; s.bags = tmp.bags; s.refit = false; track('quantity_changed',{packs:s.packs, bags:s.bags}); render(); showToast(t('qtySaved')); };
+  const qs = $('#q-save'); if (qs) qs.onclick = () => { if (tmp.w !== s.w) track('cadence_changed',{from:s.w, to:tmp.w}); s.w = tmp.w; s.packs = tmp.packs; s.bags = tmp.bags; s.refit = false; track('quantity_changed',{packs:s.packs, bags:s.bags}); render(); showToast(t('delSaved')); $('#a-qty').focus(); };
 };
 
 /* Cancel */
@@ -1583,13 +1747,15 @@ VIEWS.iptal = () => {
   if (!S.sub || S.sub.status === 'cancelled') { setTimeout(() => go('aboneliklerim')); return ''; }
   const r = S.cancelReason;
   const off = isLocked() || S.sub.status !== 'active' ? 'disabled' : '';
-  const tip = r === 'r1' ? t('r1Tip') : r === 'r2' ? t('r2Tip') : r === 'r3' ? t('r3Tip') : '';
+  const lp = computePlan(S.dog, 0.2, S.plan.stage), cheaper = lp.cans < S.plan.cans && dayCost(lp) < dayCost(null, S.sub);
+  const tip = r === 'r1' ? t('r1Tip') : r === 'r2' ? (cheaper ? t('r2Less',{a:fmtRound(dayCost(null, S.sub)), b:fmtRound(dayCost(lp))}) + ' ' : '') + (S.sc.premium ? '' : t('r2Tip')) : r === 'r3' ? t('r3Tip') : '';
+  const act = r === 'r1' && !off ? ['c-del','changeDel'] : r === 'r2' && cheaper ? ['c-plan','r2Go'] : r === 'r3' ? ['c-plan','r3Go'] : null;
   return `<div class="narrow stack-l">
     <div><h1>${t('cancelTitle')}</h1><p class="muted small">${t('cancelSub')}</p></div>
     <div class="action-grid"><button type="button" class="btn btn-ghost" id="c-skip" ${off}>${t('skip')}</button><button type="button" class="btn btn-ghost" id="c-pause" ${off}>${t('pause')}</button></div>
     ${moveBox()}${isLocked()?`<p class="locked">${IC.lock} ${t('finalDel',{d:fmtDate(S.sub.next)})}</p>`:''}
     <fieldset class="card field"><legend>${t('reasonQ')}</legend><div class="radio-list">${['r1','r2','r3','r4'].map(k => `<label class="check"><input type="radio" name="reason" value="${k}" ${r===k?'checked':''}><span>${t(k)}</span></label>`).join('')}</div>
-    ${tip?`<div class="alert info" style="margin-top:8px" role="status">${IC.info}<div>${tip}</div></div>`:''}</fieldset>
+    ${tip?`<div class="alert info" style="margin-top:8px" role="status">${IC.info}<div>${tip}${act ? `<div class="row" style="margin-top:6px"><button type="button" class="btn-text" id="${act[0]}">${t(act[1])}</button></div>` : ''}</div></div>`:''}</fieldset>
     <div class="stack"><a class="btn btn-primary btn-block" href="#/aboneliklerim" id="c-keep">${t('keepSub')}</a><button type="button" class="btn btn-danger btn-block" id="c-confirm">${t('confirmCancel')}</button></div>
   </div>`;
 };
@@ -1598,6 +1764,9 @@ BIND.iptal = () => {
   if (!BIND.iptal.seen) { BIND.iptal.seen = true; track('cancel_flow_started'); }
   $$('[name=reason]').forEach(x => x.onchange = () => { S.cancelReason = x.value; track('cancel_reason_selected',{reason:x.value}); render(); $('[name=reason]:checked').focus(); });
   bindMove('cancel_flow');
+  const cd = $('#c-del'), cl = $('#c-plan'), leave = by => { track('cancel_saved',{by}); BIND.iptal.seen = false; };
+  if (cd) cd.onclick = () => { leave('change_delivery'); openPanel = true; go('aboneliklerim'); };
+  if (cl) cl.onclick = () => { leave('change_plan'); go('plan'); };
   $('#c-skip').onclick = () => requestMove('skip','cancel_flow');
   $('#c-pause').onclick = () => requestMove('pause','cancel_flow');
   $('#c-keep').onclick = () => { track('cancel_saved',{by:'keep'}); BIND.iptal.seen = false; };
